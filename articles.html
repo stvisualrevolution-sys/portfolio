@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記事 — 医療 × AI 実装事例</title>
+<meta name="description" content="現役眼科医が書いた、患者さん向けのやさしい解説と、眼科の知識・論文紹介、AIと技術の話。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stvisualrevolution-sys.github.io/portfolio/articles.html">
+<meta property="og:site_name" content="医療 × AI 実装事例">
+<meta property="og:title" content="記事 — 医療 × AI 実装事例">
+<meta property="og:description" content="現役眼科医が書いた、患者さん向けのやさしい解説と、眼科の知識・論文紹介、AIと技術の話。">
+<meta property="og:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="記事 — 医療 × AI 実装事例">
+<meta name="twitter:description" content="現役眼科医が書いた、患者さん向けのやさしい解説と、眼科の知識・論文紹介、AIと技術の話。">
+<meta name="twitter:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%230B1220'/%3E%3Cpath%20d='M7%2035h9.5l4.5-14%206.5%2027%205.5-18%203.5%205h15'%20fill='none'%20stroke='%234C7BFF'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/article.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="page-head">
+    <div class="topline">
+      <p class="eyebrow">Clinical AI Implementation — Articles</p>
+      <div class="top-actions">
+        <a class="back-link" href="./">← 実装事例一覧</a>
+        <a class="back-link cta" href="contact.html">仕事の相談 →</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える">◐ THEME</button>
+      </div>
+    </div>
+    <h1 class="page-title">記事</h1>
+    <p class="page-lede">現役の眼科医が書いている読みものです。患者さんに向けたやさしい解説、眼科の知識や論文の紹介、それに医療の現場でAIをどう使っているかの話を置いています。特定の患者さんの情報は一切扱いません。</p>
+  </header>
+
+  <nav class="filters" aria-label="分類で絞り込む">
+    <span class="filters-label">Filter</span>
+    <button class="chip" aria-pressed="true"  data-cat="all">すべて</button>
+    <button class="chip" aria-pressed="false" data-cat="patient">患者さん向け</button>
+    <button class="chip" aria-pressed="false" data-cat="know">眼科の知識</button>
+    <button class="chip" aria-pressed="false" data-cat="ai">AI・技術</button>
+    <button class="chip" aria-pressed="false" data-cat="misc">雑記</button>
+  </nav>
+
+  <main>
+
+    <!-- ══ 記事一覧（新しい順に上から並べる） ══════════
+         記事を1本増やすときは、下の <article class="entry"> を
+         まるごとコピーして、いちばん上に貼り、中身を書き換えます。
+         data-cat に入れる文字は次の4つのどれか:
+           patient … 患者さん向け（やさしい解説）
+           know    … 眼科の知識（医学的な内容・論文紹介）
+           ai      … AI・技術
+           misc    … 雑記
+         section-head の count（件数）も忘れずに直してください。
+    ══════════════════════════════════════════════ -->
+    <section data-sec="log">
+      <div class="section-head">
+        <h2>これまでの記事</h2><span class="count">1</span><span class="fill"></span>
+      </div>
+
+      <article class="entry" data-cat="patient">
+        <div class="entry-meta">
+          <span class="date">2026.08.30</span>
+          <span class="cat">患者さん向け</span>
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">マンジャロと目のはなし</h3>
+          <p class="entry-sum">GLP-1薬と目の病気NAIONについて、いま分かっている最新のエビデンスを、患者さん向けにやさしく解説した資料です。</p>
+          <a class="entry-link" href="https://naion-patient-guide.vercel.app" target="_blank" rel="noopener">記事を読む <span class="arrow">↗</span></a>
+        </div>
+      </article>
+
+      <!-- 絞り込んだ結果、該当する記事が1本もないときだけ出ます -->
+      <p class="empty-note" style="display:none">この分類の記事は、まだありません。</p>
+    </section>
+
+  </main>
+
+  <footer class="note">
+    <p>記事はこれから少しずつ増やしていきます。患者さんへの説明で使えるもの、同業の先生に役立つもの、その両方を書いていく予定です。</p>
+    <p>↗ が付いている記事は、別のサイトで公開しているものです（新しいタブで開きます）。</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-sec]'));
+
+    // index.html の絞り込みと同じ流儀。
+    // data-cat は空白区切りで複数持てる（例 "patient know"）ので、
+    // 節の件数はそのつど数え直す。
+    function apply(cat) {
+      sections.forEach(function (sec) {
+        var shown = 0;
+        Array.prototype.forEach.call(sec.querySelectorAll('.entry'), function (el) {
+          var hit = cat === 'all' || el.dataset.cat.split(' ').indexOf(cat) !== -1;
+          el.style.display = hit ? '' : 'none';
+          if (hit) shown++;
+        });
+        var count = sec.querySelector('.section-head .count');
+        if (count) count.textContent = shown;
+        // 記事の節はひとつしかないので、節ごと隠さずに
+        // 「まだありません」の一文へ差し替える。
+        var empty = sec.querySelector('.empty-note');
+        if (empty) empty.style.display = shown ? 'none' : '';
+      });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        apply(chip.dataset.cat);
+      });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn  = document.getElementById('themeToggle');
+    var saved = null;
+    try { saved = localStorage.getItem('ledger-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    btn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      if (!cur) {
+        cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ledger-theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

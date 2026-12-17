@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ═══════════════════════════════════════════════════════════
+     記事の下地（テンプレート）
+
+     【使い方】
+     1. このファイルをコピーして、同じ articles フォルダの中に
+        新しい名前で保存します（例: articles/manjaro-eye.html）。
+        ファイル名は、半角の英数字とハイフンだけにしてください。
+     2. 下の「★ここを書き換える」が付いている行を、全部直します。
+     3. 本文（＜本文ここから＞ の下）を、自分の文章に差し替えます。
+     4. 最後に articles.html の一覧に1行足せば公開できます。
+
+     ※ このファイル自体は下地なので、検索には出ないようにしてあります。
+       コピーして作った記事のほうでは、下の noindex の行を必ず消してください。
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- ★これは下地専用。コピーして記事を作ったら、この1行を削除する -->
+<meta name="robots" content="noindex">
+
+<!-- ★ここを書き換える：ブラウザのタブに出る題名（記事名 — 医療 × AI 実装事例） -->
+<title>記事のタイトル — 医療 × AI 実装事例</title>
+
+<!-- ★ここを書き換える：検索結果に出る2〜3行の説明 -->
+<meta name="description" content="この記事が何の話なのかを、120文字くらいで書きます。">
+
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="article">
+<!-- ★ここを書き換える：この記事のURL（articles/ のあとをファイル名に） -->
+<meta property="og:url" content="https://stvisualrevolution-sys.github.io/portfolio/articles/_template.html">
+<meta property="og:site_name" content="医療 × AI 実装事例">
+<!-- ★ここを書き換える：↑の title と同じ文言でよい -->
+<meta property="og:title" content="記事のタイトル — 医療 × AI 実装事例">
+<!-- ★ここを書き換える：↑の description と同じ文言でよい -->
+<meta property="og:description" content="この記事が何の話なのかを、120文字くらいで書きます。">
+<meta property="og:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<!-- ★ここを書き換える：↑の title と同じ文言でよい -->
+<meta name="twitter:title" content="記事のタイトル — 医療 × AI 実装事例">
+<!-- ★ここを書き換える：↑の description と同じ文言でよい -->
+<meta name="twitter:description" content="この記事が何の話なのかを、120文字くらいで書きます。">
+<meta name="twitter:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
+
+<!-- サイト共通のアイコン。触らなくて大丈夫 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%230B1220'/%3E%3Cpath%20d='M7%2035h9.5l4.5-14%206.5%2027%205.5-18%203.5%205h15'%20fill='none'%20stroke='%234C7BFF'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- 見た目の設定。記事ページはこの1本を読むだけ。触らなくて大丈夫 -->
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- 上の帯。触らなくて大丈夫 -->
+  <div class="topline">
+    <p class="eyebrow">Clinical AI Implementation — Article</p>
+    <div class="top-actions">
+      <a class="back-link" href="../articles.html">← 記事一覧</a>
+      <a class="back-link" href="../">実装事例一覧 →</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える">◐ THEME</button>
+    </div>
+  </div>
+
+  <!-- パンくず（今どこにいるかの案内）。触らなくて大丈夫 -->
+  <a class="crumb" href="../articles.html">← 記事一覧へもどる</a>
+
+  <article>
+
+    <header class="article-head">
+      <!-- ★ここを書き換える：記事のタイトル -->
+      <h1>記事のタイトルをここに書く</h1>
+
+      <div class="article-meta">
+        <!-- ★ここを書き換える：公開した日（2026.09.09 の形） -->
+        <span class="date">2026.09.09</span>
+        <!-- ★ここを書き換える：分類。次の4つのどれか1つに直す
+             患者さん向け ／ 眼科の知識 ／ AI・技術 ／ 雑記 -->
+        <span class="cat">患者さん向け</span>
+      </div>
+
+      <!-- ★ここを書き換える：導入の2〜3行。何の話かを最初に伝える -->
+      <p class="article-lede">この記事で何を書くのかを、2〜3行でまとめます。ここだけ読んでも、だいたいの内容が分かるように書くと親切です。</p>
+    </header>
+
+    <!-- ═══ ＜本文ここから＞ ═══════════════════════════════
+         下は「こう書けばこう出る」という見本です。
+         使う分だけ残して、使わないものは消してかまいません。
+         （見本の文章はダミーです。必ず自分の文章に置き換えてください）
+         ═══════════════════════════════════════════════ -->
+    <div class="article-body">
+
+      <!-- 大きい見出し（章の区切り）は h2 -->
+      <h2>大きい見出し</h2>
+
+      <!-- ふつうの段落は <p> ではさむ。1つの段落 = 1つの <p> -->
+      <p>ふつうの文章はこのように書きます。1つのかたまりごとに &lt;p&gt; ではさんでください。行を空けたいときは、新しい &lt;p&gt; をもう1つ作ります。</p>
+
+      <!-- 小さい見出し（節の区切り）は h3 -->
+      <h3>小さい見出し</h3>
+
+      <!-- 強調したいところは <strong>。うすい下線が引かれます -->
+      <p>ここぞという言葉は <strong>このように強調</strong> できます。使いすぎると効き目がなくなるので、1つの段落に1か所くらいが目安です。<em>色を変えるだけの弱い強調</em> もあります。</p>
+
+      <!-- 順番のない箇条書き -->
+      <ul>
+        <li>箇条書きの1つ目</li>
+        <li>箇条書きの2つ目</li>
+        <li>箇条書きの3つ目</li>
+      </ul>
+
+      <!-- 順番のある箇条書き（手順など）は ol に変える -->
+      <ol>
+        <li>手順の1つ目</li>
+        <li>手順の2つ目</li>
+      </ol>
+
+      <!-- 引用（他の文章を引くとき）。左に線が付きます -->
+      <blockquote>
+        <p>引用したい文章をここに入れます。出典は、あとの「参考文献」に番号で書いておくと分かりやすいです。</p>
+      </blockquote>
+
+      <!-- 囲みの補足。「ここが大事」「注意」などに使う -->
+      <div class="callout">
+        <span class="callout-title">ポイント</span>
+        <p>とくに伝えたいことは、この囲みに入れると目立ちます。タイトル（ポイント／注意 など）も書き換えられます。</p>
+      </div>
+
+      <!-- 表。<div class="table-scroll"> で必ずはさむこと。
+           狭いスマホの画面で、表だけを横にスクロールさせるためです -->
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>項目</th><th>説明</th><th>備考</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1つ目</td><td>説明が入ります</td><td>—</td></tr>
+            <tr><td>2つ目</td><td>説明が入ります</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 区切り線。話題が大きく変わるところに -->
+      <hr>
+
+      <!-- リンク。外のサイトへ飛ばすときは target と rel を付ける -->
+      <p>サイトの中の別ページは <a href="../articles.html">このように</a>、外のサイトは <a href="https://example.com" target="_blank" rel="noopener">このように ↗</a> 書きます。</p>
+
+      <!-- 画像。images フォルダなどに置いて、alt に説明を書く -->
+      <!--
+      <figure>
+        <img src="../assets/images/ファイル名.png" alt="画像の内容を説明する文">
+        <figcaption>画像の説明文をここに。</figcaption>
+      </figure>
+      -->
+
+      <!-- 注釈（小さい字の但し書き） -->
+      <p class="note-small">※ 注釈や但し書きは、このように小さい字で書けます。この記事は一般的な情報の提供が目的で、個別の診断や治療の指示ではありません。気になる症状があるときは、かかりつけの医療機関にご相談ください。</p>
+
+    </div>
+    <!-- ═══ ＜本文ここまで＞ ═══════════════════════════════ -->
+
+    <!-- 参考文献。使わない記事では、この <section> ごと消してよい -->
+    <section class="refs">
+      <h2>参考文献</h2>
+      <ol>
+        <li>著者名. 論文や記事の題名. 掲載誌名. 発行年. <a href="https://example.com" target="_blank" rel="noopener">リンク ↗</a></li>
+        <li>著者名. 論文や記事の題名. 掲載誌名. 発行年.</li>
+      </ol>
+    </section>
+
+  </article>
+
+  <footer class="note">
+    <a class="back-link" href="../articles.html">← 記事一覧へもどる</a>
+  </footer>
+
+</div>
+
+<!-- 配色の切り替え。サイト共通の仕組み。触らなくて大丈夫 -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn  = document.getElementById('themeToggle');
+    var saved = null;
+    try { saved = localStorage.getItem('ledger-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    btn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      if (!cur) {
+        cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ledger-theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
