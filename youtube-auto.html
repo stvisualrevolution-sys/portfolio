@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テーマを決めたら、動画は毎日できていく — YouTube動画の自動運用デモ</title>
+<meta name="description" content="YouTube動画の企画、台本、声、映像、サムネイル、アップロードまでを毎日ひとりでに進める仕組みのデモ。登録不要で、設定画面をそのまま触れます。導入のご相談も受け付けています。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stvisualrevolution-sys.github.io/portfolio/youtube-auto.html">
+<meta property="og:site_name" content="医療 × AI 実装事例">
+<meta property="og:title" content="テーマを決めたら、動画は毎日できていく — YouTube動画の自動運用デモ">
+<meta property="og:description" content="YouTube動画の企画、台本、声、映像、サムネイル、アップロードまでを毎日ひとりでに進める仕組みのデモ。登録不要で、設定画面をそのまま触れます。導入のご相談も受け付けています。">
+<meta property="og:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="医療 × AI 実装事例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="テーマを決めたら、動画は毎日できていく — YouTube動画の自動運用デモ">
+<meta name="twitter:description" content="YouTube動画の企画、台本、声、映像、サムネイル、アップロードまでを毎日ひとりでに進める仕組みのデモ。登録不要で、設定画面をそのまま触れます。導入のご相談も受け付けています。">
+<meta name="twitter:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%230B1220'/%3E%3Cpath%20d='M7%2035h9.5l4.5-14%206.5%2027%205.5-18%203.5%205h15'%20fill='none'%20stroke='%234C7BFF'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  img, svg { max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+</style>
+
+<style>
+  /* ─────────────────────────────────────────────
+     医療 × AI 実装事例 / Clinical AI Implementation
+     色: 細隙灯顕微鏡のコバルトブルーフィルタ由来
+     字: 明朝(見出し) × ゴシック(本文) × 等幅(数値)
+     組: カードを使わない、罫線だけの診療録組み
+     ───────────────────────────────────────────── */
+
+  :root {
+    --ground:      #F4F6F8;
+    --ground-sub:  #E9EDF1;
+    --ink:         #0F1620;
+    --ink-soft:    #3C4654;
+    --slate:       #63707F;
+    --rule:        #C9D2DB;
+    --rule-soft:   #DDE4EA;
+    --cobalt:      #1A46C8;
+    --cobalt-soft: #E4EAFA;
+    --fluor:       #7A9410;
+    --amber:       #A56A00;
+    --alert:       #B3261E;
+
+    --f-display: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Songti SC", serif;
+    --f-body:    "Hiragino Sans", "Yu Gothic", "YuGothic", system-ui, -apple-system, sans-serif;
+    --f-data:    ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+
+    --s1: .25rem;  --s2: .5rem;   --s3: .75rem;  --s4: 1rem;
+    --s5: 1.5rem;  --s6: 2.25rem; --s7: 3.5rem;  --s8: 5.5rem;
+
+    --measure: 34rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:      #0C1219;
+      --ground-sub:  #131C26;
+      --ink:         #E7EDF3;
+      --ink-soft:    #B4C0CD;
+      --slate:       #8593A2;
+      --rule:        #27333F;
+      --rule-soft:   #1B242E;
+      --cobalt:      #7D9CFF;
+      --cobalt-soft: #16233F;
+      --fluor:       #B9D93F;
+      --amber:       #D9A03C;
+      --alert:       #F2837B;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #0C1219;
+    --ground-sub:  #131C26;
+    --ink:         #E7EDF3;
+    --ink-soft:    #B4C0CD;
+    --slate:       #8593A2;
+    --rule:        #27333F;
+    --rule-soft:   #1B242E;
+    --cobalt:      #7D9CFF;
+    --cobalt-soft: #16233F;
+    --fluor:       #B9D93F;
+    --amber:       #D9A03C;
+    --alert:       #F2837B;
+  }
+
+  :root[data-theme="light"] {
+    --ground:      #F4F6F8;
+    --ground-sub:  #E9EDF1;
+    --ink:         #0F1620;
+    --ink-soft:    #3C4654;
+    --slate:       #63707F;
+    --rule:        #C9D2DB;
+    --rule-soft:   #DDE4EA;
+    --cobalt:      #1A46C8;
+    --cobalt-soft: #E4EAFA;
+    --fluor:       #7A9410;
+    --amber:       #A56A00;
+    --alert:       #B3261E;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt" 1;
+  }
+
+  .wrap {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 var(--s5) var(--s8);
+  }
+
+  /* ── 上部ナビ ───────────────────────────────── */
+
+  .topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s4);
+  }
+
+  .top-actions { display: flex; flex-wrap: wrap; gap: var(--s3); flex-shrink: 0; }
+
+  .theme-toggle {
+    flex-shrink: 0;
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-family: var(--f-data);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    padding: .4rem .7rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color .15s, color .15s;
+  }
+  .theme-toggle:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+  /* ── 導入部 ────────────────────────────────── */
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s5);
+    padding: var(--s8) 0 var(--s7);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .eyebrow {
+    font-family: var(--f-data);
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin: 0;
+  }
+
+  .chart { display: flex; flex-direction: column; gap: var(--s3); }
+
+  .chart-1 {
+    font-family: var(--f-display);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: .04em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .chart-2 {
+    font-family: var(--f-display);
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: var(--measure);
+    text-wrap: balance;
+  }
+
+  .chart-3 {
+    font-size: .9rem;
+    line-height: 1.9;
+    color: var(--slate);
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  /* ── 見出し ────────────────────────────────── */
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    padding: var(--s7) 0 var(--s4);
+  }
+
+  .section-head h2 {
+    font-family: var(--f-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    margin: 0;
+  }
+
+  .section-head .fill { flex: 1; height: 1px; background: var(--rule); }
+
+  /* ── 受付範囲の一覧 ─────────────────────────── */
+
+  .scope {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0 var(--s6);
+  }
+
+  .scope-col { border-top: 1px solid var(--rule); padding-top: var(--s4); }
+
+  .scope-col h3 {
+    font-family: var(--f-data);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 var(--s3);
+    font-weight: 400;
+  }
+
+  .scope-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .scope-col li {
+    font-size: .88rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    display: flex;
+    gap: var(--s3);
+  }
+
+  .scope-col li::before {
+    content: "—";
+    color: var(--slate);
+    flex-shrink: 0;
+  }
+
+  .scope-col.no li { color: var(--slate); }
+
+  /* ── 注意書き ──────────────────────────────── */
+
+  .caution {
+    margin-top: var(--s6);
+    border-left: 2px solid var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: var(--s4) var(--s5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .caution p {
+    margin: 0;
+    font-size: .86rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    max-width: 44rem;
+  }
+
+  .caution strong { color: var(--ink); font-weight: 600; }
+
+  /* ── プリセット案内 ────────────────────────── */
+
+  .preset {
+    display: none;
+    flex-direction: column;
+    gap: var(--s2);
+    border-left: 2px solid var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: var(--s4) var(--s5);
+    margin-bottom: var(--s6);
+  }
+
+  .preset[data-shown="1"] { display: flex; }
+
+  .preset-title {
+    margin: 0;
+    font-family: var(--f-data);
+    font-size: .7rem;
+    letter-spacing: .12em;
+    color: var(--cobalt);
+  }
+
+  .preset-body {
+    margin: 0;
+    font-size: .89rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    max-width: 40rem;
+  }
+
+  /* ── フォーム ──────────────────────────────── */
+
+  .form { display: flex; flex-direction: column; gap: var(--s5); }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--s5);
+  }
+
+  .field { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+
+  .field > label {
+    font-family: var(--f-data);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .req {
+    color: var(--cobalt);
+    font-size: .62rem;
+    letter-spacing: .08em;
+    border: 1px solid currentColor;
+    padding: 0 3px;
+    line-height: 1.5;
+  }
+
+  .hint { font-size: .78rem; color: var(--slate); line-height: 1.7; }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    font-family: var(--f-body);
+    font-size: .95rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--ground-sub);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    padding: var(--s3) var(--s4);
+    width: 100%;
+    transition: border-color .15s, background .15s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.15rem) center, calc(100% - .85rem) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: var(--s7);
+    cursor: pointer;
+  }
+
+  textarea { resize: vertical; min-height: 11rem; }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cobalt);
+    background-color: var(--ground);
+  }
+
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 1px;
+  }
+
+  input:user-invalid, textarea:user-invalid { border-color: var(--alert); }
+
+  /* ハニーポット — 人間には見えない。埋まっていれば送信は破棄される */
+  .trap {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .consent {
+    display: flex;
+    gap: var(--s3);
+    align-items: flex-start;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--s5);
+  }
+
+  .consent input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: .38rem 0 0;
+    accent-color: var(--cobalt);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .consent label {
+    font-size: .86rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s5);
+    flex-wrap: wrap;
+  }
+
+  .submit {
+    font-family: var(--f-data);
+    font-size: .78rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ground);
+    background: var(--cobalt);
+    border: 1px solid var(--cobalt);
+    padding: var(--s3) var(--s6);
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+
+  .submit:hover { opacity: .85; }
+  .submit:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+  .submit[disabled] { opacity: .45; cursor: default; }
+
+  .status {
+    font-family: var(--f-data);
+    font-size: .74rem;
+    line-height: 1.8;
+    letter-spacing: .02em;
+    color: var(--slate);
+  }
+  .status.err { color: var(--alert); }
+  .status.ok  { color: var(--fluor); }
+  .status a { color: inherit; }
+
+  /* ── 送信完了 ──────────────────────────────── */
+
+  .done {
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: var(--s7) 0;
+    display: none;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .done[data-shown="1"] { display: flex; }
+
+  .done h2 {
+    font-family: var(--f-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    margin: 0;
+  }
+
+  .done p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    max-width: 40rem;
+  }
+
+  .done .back {
+    font-family: var(--f-data);
+    font-size: .72rem;
+    letter-spacing: .03em;
+    color: var(--cobalt);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    align-self: flex-start;
+    margin-top: var(--s3);
+    padding-bottom: 1px;
+  }
+  .done .back:hover { border-color: var(--cobalt); }
+
+  /* ── 注記 ──────────────────────────────────── */
+
+  .note {
+    margin-top: var(--s8);
+    padding: var(--s5) 0 0;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .note h2 {
+    font-family: var(--f-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    margin: 0;
+  }
+
+  .note p {
+    font-size: .86rem;
+    line-height: 1.9;
+    color: var(--slate);
+    margin: 0;
+    max-width: 44rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<style>
+  /* ── このページだけの部品 ─────────────────────
+     デモの画面（.app）は、実際に使っている設定画面の組みを写したもの。
+     色はサイト全体のものをそのまま使う
+     ───────────────────────────────────────────── */
+
+  .chart-1 { font-size: min(7.2vw, 3.9rem); line-height: 1.2; }
+  .chart-2 { max-width: 44rem; word-break: auto-phrase; }
+
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: center; }
+  .btn-main, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+    font-family: var(--f-body); font-size: .92rem; font-weight: 600; line-height: 1.4;
+    padding: .78em 1.5em; border: 1px solid var(--cobalt); border-radius: 3px;
+    text-decoration: none; cursor: pointer; transition: opacity .15s, background .15s, color .15s;
+  }
+  .btn-main  { background: var(--cobalt); color: var(--ground); }
+  .btn-ghost { background: transparent; color: var(--cobalt); }
+  .btn-main:hover { opacity: .88; }
+  .btn-ghost:hover { background: var(--cobalt); color: var(--ground); }
+  .btn-main:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+  .btn-main[disabled] { opacity: .45; cursor: default; }
+
+  /* ── 流れ（人がすること／仕組みがすること） ── */
+  .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--s5) var(--s6); }
+  .split h3 {
+    font-family: var(--f-data); font-size: .72rem; font-weight: 400; letter-spacing: .1em;
+    color: var(--slate); margin: 0 0 var(--s3);
+  }
+  .split ol { list-style: none; margin: 0; padding: 0; }
+  .split .you { border-top: 2px solid var(--cobalt); padding-top: var(--s4); }
+  .split .auto { border-top: 2px solid var(--ink); padding-top: var(--s4); }
+  .split .you li { font-family: var(--f-display); font-size: 1.12rem; font-weight: 600; line-height: 1.7; }
+  .split .auto ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: var(--s3) var(--s5); }
+  .split .auto li { font-size: .84rem; line-height: 1.75; color: var(--slate); }
+  .split .auto b { display: block; font-size: .94rem; color: var(--ink); }
+
+  /* ── デモの画面 ── */
+  .app {
+    border: 1px solid var(--ink); border-radius: 10px; overflow: hidden;
+    background: var(--ground-sub); scroll-margin-top: var(--s4);
+  }
+  .app-bar {
+    display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap;
+    padding: var(--s3) var(--s4); background: var(--ink); color: var(--ground);
+  }
+  .app-bar b { font-size: .92rem; letter-spacing: .04em; }
+  .app-bar .tagline { font-size: .76rem; opacity: .8; }
+  .app-bar button {
+    margin-left: auto; background: transparent; border: 1px solid currentColor; border-radius: 3px;
+    color: inherit; font-size: .78rem; padding: .35em .9em; cursor: pointer; min-height: 2.1rem;
+  }
+  .app-bar button:focus-visible { outline: 2px solid var(--ground); outline-offset: 2px; }
+  .app-body { padding: var(--s5); min-height: 27rem; }
+  .app h3 { font-size: 1.12rem; line-height: 1.5; margin: 0 0 var(--s1); }
+  .app h3:focus { outline: none; }
+  .app h4 { font-size: .98rem; margin: 0 0 var(--s1); }
+  .app .hint { margin: 0 0 var(--s4); font-size: .84rem; }
+
+  .steps { display: flex; list-style: none; margin: 0 0 var(--s5); padding: 0; gap: var(--s2); }
+  .steps li {
+    flex: 1; border-top: 3px solid var(--rule); padding-top: var(--s2);
+    font-size: .82rem; line-height: 1.5; color: var(--slate);
+  }
+  .steps li[data-on="1"] { border-color: var(--cobalt); color: var(--ink); font-weight: 600; }
+  .steps li[data-on="2"] { border-color: var(--fluor); }
+
+  .panel { background: var(--ground); border: 1px solid var(--rule); border-radius: 8px; padding: var(--s5); }
+  .panel + .panel { margin-top: var(--s4); }
+  #runPanel { scroll-margin-top: var(--s4); }
+  .panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s5); }
+
+  .samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--s2); margin-bottom: var(--s5); }
+  .sample {
+    text-align: left; background: var(--ground); border: 1px solid var(--rule); border-radius: 6px;
+    padding: var(--s3) var(--s4); font-size: .9rem; line-height: 1.5; cursor: pointer; min-height: 3rem;
+  }
+  .sample:hover { border-color: var(--cobalt); }
+  .sample[aria-pressed="true"] { border-color: var(--cobalt); background: var(--cobalt-soft); font-weight: 600; box-shadow: inset 0 0 0 1px var(--cobalt); }
+  .sample:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+  .app .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); }
+  .app .f.wide { grid-column: 1 / -1; }
+  .app .f { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+  .app .f > label, .app .f > .lb { font-size: .84rem; font-weight: 600; color: var(--ink); }
+  .app input[type="text"], .app select, .app input[type="time"] {
+    font-size: 1rem; padding: .5rem .7rem; border-radius: 4px; background-color: var(--ground);
+  }
+  .app select { padding-right: 2.2rem; }
+  .app input[type="time"] {
+    border: 1px solid var(--rule); color: var(--ink); font-family: var(--f-body); width: 9rem; min-height: 2.7rem;
+  }
+  .times { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+  .link-box { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); border: 1px dashed var(--rule); border-radius: 8px; padding: var(--s5); }
+  .link-box[data-on="1"] { border: 1px solid var(--fluor); }
+  .avatar {
+    width: 3.2rem; height: 3.2rem; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    background: var(--cobalt-soft); color: var(--cobalt);
+  }
+  .avatar svg { width: 1.9rem; height: 1.9rem; }
+  .link-box .tx { flex: 1 1 14rem; min-width: 0; }
+  .link-box .tx b { display: block; line-height: 1.5; overflow-wrap: anywhere; }
+  .link-box .tx span { font-size: .84rem; color: var(--slate); }
+  .perm { margin: var(--s4) 0 0; padding-left: 1.2em; font-size: .86rem; line-height: 1.85; color: var(--ink-soft); }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+  .bar .nm { font-weight: 600; margin-right: var(--s2); overflow-wrap: anywhere; min-width: 0; }
+  .pill { display: inline-block; font-size: .78rem; line-height: 1.5; padding: .12em .8em; border-radius: 99px; background: var(--ground); border: 1px solid var(--rule); color: var(--ink-soft); }
+  .pill.ok { border-color: var(--fluor); }
+  .pill.warn { border-color: var(--amber); color: var(--amber); }
+
+  .tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-bottom: var(--s4); }
+  .tabs button {
+    background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    padding: .6rem .95rem; font-size: .92rem; color: var(--slate); cursor: pointer; min-height: 2.75rem;
+  }
+  .tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--cobalt); }
+  .tabs button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+
+  .queue { list-style: none; margin: 0; padding: 0; }
+  .queue li { display: flex; align-items: center; gap: var(--s3) var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--rule-soft); }
+  .queue li:first-child { border-top: 0; }
+  .queue .when { flex: 0 0 6.6rem; font-size: .82rem; line-height: 1.5; color: var(--slate); font-variant-numeric: tabular-nums; }
+  .queue .ttl { flex: 1; min-width: 0; font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .queue .ttl small { display: block; font-size: .8rem; color: var(--slate); }
+  .queue .btns { display: flex; gap: var(--s1); flex-shrink: 0; }
+  .mini {
+    background: var(--ground-sub); border: 1px solid var(--rule); border-radius: 5px; font-size: .84rem;
+    min-width: 2.5rem; min-height: 2.5rem; padding: .2rem .7rem; cursor: pointer;
+  }
+  .mini:hover { border-color: var(--cobalt); }
+  .mini:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+  .mini[disabled] { opacity: .35; cursor: default; }
+  .addrow { display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .addrow input { flex: 1 1 14rem; width: auto !important; }
+
+  /* 作業の早送り */
+  .run-top { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; margin-bottom: var(--s4); }
+  .run { list-style: none; margin: 0; padding: 0; }
+  .run li { display: grid; grid-template-columns: 1.7rem 9.5rem 1fr; gap: 0 var(--s3); padding: var(--s2) 0; font-size: .9rem; line-height: 1.7; color: var(--slate); border-top: 1px solid var(--rule-soft); }
+  .run li:first-child { border-top: 0; }
+  .run .mk { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid var(--rule); margin-top: .22rem; display: grid; place-items: center; }
+  .run .mk svg { width: .8rem; height: .8rem; display: none; }
+  .run b { font-weight: 600; }
+  .run li[data-s="now"] { color: var(--ink); }
+  .run li[data-s="now"] .mk { border-color: var(--cobalt); border-right-color: transparent; animation: spin .8s linear infinite; }
+  .run li[data-s="done"] { color: var(--ink-soft); }
+  .run li[data-s="done"] .mk { border-color: var(--fluor); color: var(--fluor); }
+  .run li[data-s="done"] .mk svg { display: block; }
+  .run li[data-s="stop"] { color: var(--amber); }
+  .run li[data-s="stop"] .mk { border-color: var(--amber); background: var(--amber); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .result { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .result .vt { font-size: 1.05rem; font-weight: 600; line-height: 1.6; margin: 0 0 var(--s2); overflow-wrap: anywhere; }
+  .result .meta { font-size: .84rem; color: var(--slate); margin: 0 0 var(--s3); }
+  .desc {
+    font-size: .84rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-soft);
+    background: var(--ground-sub); border-radius: 6px; padding: var(--s3) var(--s4); margin: 0;
+  }
+
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: var(--s5); list-style: none; margin: 0; padding: 0; }
+  .works .vt { font-size: .92rem; font-weight: 600; line-height: 1.55; margin: var(--s2) 0 var(--s1); overflow-wrap: anywhere; }
+  .works .meta { font-size: .8rem; color: var(--slate); margin: 0; }
+
+  /* サムネイル。絵は文字なしで描き、文字は上から重ねる（実際の作り方と同じ） */
+  .thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; container-type: inline-size; border: 1px solid var(--rule); padding: 0; background: #fff; }
+  button.thumb { cursor: pointer; }
+  button.thumb:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  .thumb .art { position: absolute; right: 3%; bottom: 5%; width: 41%; height: 74%; }
+  .thumb .art svg { width: 100%; height: 100%; }
+  .thumb .tx { position: absolute; left: 5%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 2cqw; font-family: var(--f-body); font-weight: 800; line-height: 1.15; text-align: left; }
+  .thumb .tx span { font-size: 9.4cqw; white-space: nowrap; }
+  .thumb .tx span + span { color: #fff; padding: .16em .34em; border-radius: .12em; }
+  .thumb .play { position: absolute; right: 4%; top: 6%; font-family: var(--f-data); font-size: max(10px, 4.2cqw); background: rgba(12, 18, 25, .82); color: #fff; padding: .2em .6em; border-radius: 3px; }
+  .thumb[data-tone="0"] { background: #FFF4D6; color: #191919; } .thumb[data-tone="0"] .tx span + span { background: #B9281F; } .thumb[data-tone="0"] .art { color: #B9281F; }
+  .thumb[data-tone="1"] { background: #E2F1FF; color: #0E1E33; } .thumb[data-tone="1"] .tx span + span { background: #0B4FA8; } .thumb[data-tone="1"] .art { color: #0B4FA8; }
+  .thumb[data-tone="2"] { background: #E8F5E4; color: #10240F; } .thumb[data-tone="2"] .tx span + span { background: #1F6B32; } .thumb[data-tone="2"] .art { color: #1F6B32; }
+  .thumb[data-tone="3"] { background: #1C2433; color: #fff; } .thumb[data-tone="3"] .tx span + span { background: #FFD23F; color: #14181f; } .thumb[data-tone="3"] .art { color: #FFD23F; }
+
+  /* 見本の再生 */
+  .player { border: 0; padding: 0; width: min(94vw, 52rem); background: #0C1219; color: #fff; border-radius: 10px; overflow: hidden; }
+  .player::backdrop { background: rgba(8, 12, 18, .72); }
+  .stage { position: relative; aspect-ratio: 16 / 9; background: #fff; color: #17202b; container-type: inline-size; overflow: hidden; }
+  .stage .no { position: absolute; left: 5%; top: 7%; font-family: var(--f-data); font-size: max(11px, 2.4cqw); color: #1A46C8; }
+  .stage .hd { position: absolute; left: 5%; top: 15%; width: 50%; font-weight: 700; font-size: 5.4cqw; line-height: 1.4; }
+  .stage .hd.long { font-size: 4.2cqw; }
+  .stage .art { position: absolute; right: 5%; top: 12%; width: 36%; height: 56%; color: #17202b; }
+  .stage .art svg { width: 100%; height: 100%; stroke-width: 2.2; }
+  .stage .art svg .a { stroke: #1A46C8; }
+  .stage .cap { position: absolute; left: 4%; right: 4%; bottom: 5%; text-align: center; }
+  .stage .cap span { display: inline-block; background: rgba(12, 18, 25, .88); color: #fff; font-size: max(12.5px, 3.1cqw); line-height: 1.55; padding: .35em .8em; border-radius: 4px; text-align: left; }
+  .stage.in .hd, .stage.in .art, .stage.in .cap { animation: rise .45s ease-out both; }
+  .stage.in .art { animation-delay: .12s; } .stage.in .cap { animation-delay: .22s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .player-ctl { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); flex-wrap: wrap; }
+  .player-ctl button { background: transparent; border: 1px solid #5b6a7c; border-radius: 4px; color: #fff; font-size: .86rem; min-height: 2.6rem; padding: .3rem .95rem; cursor: pointer; }
+  .player-ctl button:hover { border-color: #fff; }
+  .player-ctl button:focus-visible { outline: 2px solid #7D9CFF; outline-offset: 2px; }
+  .player-ctl .pg { display: flex; gap: 4px; flex: 1 1 6rem; }
+  .player-ctl .pg i { flex: 1; height: 4px; background: #33404f; border-radius: 2px; }
+  .player-ctl .pg i[data-on="1"] { background: #7D9CFF; }
+  .player-note { margin: 0; padding: 0 var(--s4) var(--s4); font-size: .8rem; line-height: 1.7; color: #b4c0cd; }
+
+  .qa { margin: 0; }
+  .qa dt { font-weight: 600; font-size: .98rem; line-height: 1.7; border-top: 1px solid var(--rule); padding-top: var(--s4); }
+  .qa dd { margin: var(--s1) 0 var(--s4); font-size: .9rem; line-height: 1.9; color: var(--ink-soft); max-width: 44rem; }
+
+  .lead { margin: 0 0 var(--s5); font-size: .95rem; line-height: 1.95; color: var(--ink-soft); max-width: 44rem; }
+  .bring { margin: 0 0 var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  .bring p { margin: 0; font-size: .86rem; color: var(--slate); }
+  #ask { scroll-margin-top: var(--s4); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 44rem) {
+    .split { grid-template-columns: 1fr; }
+    .app-body { padding: var(--s4) var(--s3); }
+    .panel { padding: var(--s4); }
+    .queue li { flex-wrap: wrap; }
+    .queue .when { flex-basis: 100%; }
+    .queue .ttl { flex-basis: 100%; }
+    .queue .btns { margin-left: auto; }
+    .result { grid-template-columns: 1fr; }
+    .run li { grid-template-columns: 1.7rem 1fr; }
+    .run li span:last-child { grid-column: 2; }
+    .tabs button { flex: 1 1 45%; padding: .5rem .4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="topline">
+      <p class="eyebrow">Demo — YouTube動画の自動運用</p>
+      <div class="top-actions">
+        <a class="theme-toggle" href="index.html">← 実装事例</a>
+        <a class="theme-toggle" href="#ask">相談する ↓</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える">◐ THEME</button>
+      </div>
+    </div>
+    <div class="chart">
+      <h1 class="chart-1">テーマを決めたら、<br>動画は毎日できていく。</h1>
+      <p class="chart-2">YouTube動画の企画、台本、声、映像、サムネイル、アップロードまでを、毎日ひとりでに進める仕組みです。</p>
+      <p class="chart-3">いま自分の3つのチャンネルで動かしています。ふだんは自分しか見られない設定画面を、だれでも触れるデモにしました。登録もログインも要りません。</p>
+    </div>
+    <div class="jump">
+      <a class="btn-main" href="#demo">デモを触ってみる</a>
+      <a class="btn-ghost" href="#ask">使ってみたい・相談する</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <h2>人と仕組みの分担</h2><span class="fill"></span>
+    </div>
+    <div class="split">
+      <div class="you">
+        <h3>人が決める</h3>
+        <ol>
+          <li>だれに、何を話すか</li>
+          <li>どのチャンネルに上げるか</li>
+          <li>1日に何本、何時に出すか</li>
+        </ol>
+      </div>
+      <div class="auto">
+        <h3>あとは仕組みが毎日やる</h3>
+        <ol>
+          <li><b>題材えらび</b>テーマに合う候補を出し、予定に並べる</li>
+          <li><b>下調べと台本</b>資料を集め、出典を控えてから書く</li>
+          <li><b>点検</b>台本と資料を突き合わせ、書きすぎを直す</li>
+          <li><b>声と映像</b>AIの声、図、字幕を組み合わせて動画にする</li>
+          <li><b>サムネイルと説明欄</b>題名、目次、説明文まで用意する</li>
+          <li><b>アップロード</b>決めた時刻に合わせて公開を予約する</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>触れるデモ</h2><span class="fill"></span>
+    </div>
+    <p class="lead">実際の設定画面をもとにした見本です。YouTubeにはつながらず、動画も上がりません。題材や台本は、あらかじめ用意した架空のチャンネルのものです。デモに入力した内容はどこにも送られず、ページを閉じると消えます。</p>
+
+    <div class="app" id="demo">
+      <div class="app-bar">
+        <b>動画チャンネル</b><span class="tagline">デモ</span>
+        <button type="button" data-act="reset">最初からやり直す</button>
+      </div>
+      <div class="app-body" id="app">
+        <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+      </div>
+    </div>
+    <p class="trap" id="live" role="status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>先にお伝えしておくこと</h2><span class="fill"></span>
+    </div>
+    <dl class="qa">
+      <dt>まちがった内容が、そのまま公開されませんか？</dt>
+      <dd>台本を書く役と点検する役を分け、点検に通らない動画は公開せずに止めて、メールで知らせます。それでもまちがいがゼロになるとは言えません。心配な分野では「限定公開」で上げておき、人が見てから公開に切りかえる使い方ができます。</dd>
+      <dt>登録者や収益は増えますか？</dt>
+      <dd>お約束はできません。似た動画を大量に上げると、YouTubeの収益化の対象から外れることもあります。本数を増やすことより、だれに何を伝えるかを一緒に決めるところから始めます。</dd>
+      <dt>すぐに使えるサービスですか？</dt>
+      <dd>登録すればその日から使える形にはなっていません。いまはMacの上で、自分のチャンネルのために動かしています。使いたい方には、テーマと運用に合わせて組み立て直す形でお手伝いします。</dd>
+      <dt>費用はどのくらいですか？</dt>
+      <dd>テーマ、本数、点検をどこまで厳しくするかで変わります。うかがったうえでお見積りします。</dd>
+    </dl>
+  </section>
+
+  <section id="ask">
+    <div class="section-head">
+      <h2>使ってみたい方へ</h2><span class="fill"></span>
+    </div>
+    <p class="lead">「自分のチャンネルでも動かしたい」という方は、こちらからご相談ください。テーマがまだ決まっていなくてもかまいません。診療の合間に確認しているため、返信までに数日いただくことがあります。</p>
+
+    <div class="bring" id="bring">
+      <button class="btn-ghost" type="button" id="bringBtn">デモで決めた内容を相談文に入れる</button>
+      <p id="bringNote" role="status">チャンネル名、テーマ、見てほしい相手、長さ、本数が、下の「ご相談内容」に入ります。</p>
+    </div>
+
+    <form class="form" id="contactForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="f-name">お名前 <span class="req">必須</span></label>
+          <input type="text" id="f-name" name="name" required maxlength="100" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-org">所属</label>
+          <input type="text" id="f-org" name="org" maxlength="120" autocomplete="organization" placeholder="会社名・医院名・個人など">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-email">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="f-email" name="email" required maxlength="200" autocomplete="email" inputmode="email">
+          <span class="hint">こちらに返信します。お間違いのないようご確認ください。</span>
+        </div>
+        <div class="field">
+          <label for="f-ch">YouTubeチャンネル</label>
+          <select id="f-ch" name="channel">
+            <option value="">選択してください</option>
+            <option>すでに持っている</option>
+            <option>これから作る</option>
+            <option>まだ決めていない</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-message">ご相談内容 <span class="req">必須</span></label>
+        <textarea id="f-message" name="message" required maxlength="4900">YouTube動画の自動運用を、自分のチャンネルでも使ってみたいです。詳しい内容と費用を教えてください。
+
+■ 話したいテーマ（分かる範囲で）：
+
+■ だれに見てほしいか：
+</textarea>
+        <span class="hint">このままでも送れます。<strong>患者さんやお客さまの個人情報は含めないでください。</strong></span>
+      </div>
+
+      <!-- 自動投稿よけ。人間には見えず、埋まっていれば送信は破棄される -->
+      <div class="trap" aria-hidden="true">
+        <label for="f-website">この欄は入力しないでください</label>
+        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="f-consent" name="consent" required>
+        <label for="f-consent">患者さんやお客さまの個人情報を含めていないことを確認しました。また、いただいた内容をご連絡のために利用することに同意します。</label>
+      </div>
+
+      <div class="actions">
+        <button class="submit" id="submitBtn" type="submit">相談を送る</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="done" id="done" data-shown="0">
+      <h2 tabindex="-1">送信しました</h2>
+      <p>ありがとうございます。内容を確認のうえ、ご記入いただいたメールアドレスに返信します。診療の合間に見ているため、数日いただくことがあります。</p>
+      <p>3日ほど経っても返信が届かない場合、迷惑メールフォルダに振り分けられている可能性があります。お手数ですが一度ご確認ください。</p>
+      <a class="back" href="index.html">← 実装事例の一覧に戻る</a>
+    </div>
+  </section>
+
+  <footer class="note">
+    <h2>このページについて</h2>
+    <p>いただいた内容は本件のご連絡以外には使いません。第三者への提供もしません。YouTubeはGoogle LLCの商標です。このページはGoogleやYouTubeが提供、後援するものではありません。</p>
+  </footer>
+
+</div>
+
+<dialog class="player" id="player" aria-label="できあがった動画の見本">
+  <div class="stage" id="stage"></div>
+  <div class="player-ctl">
+    <button type="button" data-p="prev">前へ</button>
+    <button type="button" data-p="toggle">一時停止</button>
+    <button type="button" data-p="next">次へ</button>
+    <div class="pg" id="pg" aria-hidden="true"></div>
+    <button type="button" data-p="close">閉じる</button>
+  </div>
+  <p class="player-note">雰囲気をつかむための見本です。音は出ません。実際の動画には、AIの声と動く図、字幕が入ります。</p>
+</dialog>
+
+<script>
+  /* ─────────────────────────────────────────────
+     デモの中身。すべてこのページの中だけで動き、
+     YouTube にも AI にもつながらない。入力は保存も送信もしない。
+
+     見本のチャンネルを増やすときは SAMPLES に1つ足す。
+     topics の hold は「点検で止まる」見本。直したあとは fixed の文になる。
+     ───────────────────────────────────────────── */
+  var DEMO = (function () {
+    'use strict';
+
+    /* 線画の部品（viewBox 0 0 96 96）。class="a" が強調の色 */
+    var ART = {
+      cuff:   '<rect x="12" y="34" width="40" height="30" rx="6"/><path class="a" d="M52 50c12 0 10 20 20 20s10-8 10-14"/><circle class="a" cx="82" cy="46" r="9"/><path d="M20 44h24M20 54h16"/>',
+      sheet:  '<rect x="22" y="12" width="52" height="72" rx="5"/><path d="M32 30h32M32 42h32M32 54h18"/><path class="a" d="M50 66l7 7 14-15"/>',
+      pill:   '<rect x="14" y="36" width="68" height="26" rx="13"/><path d="M48 36v26"/><path class="a" d="M24 20v8M48 16v12M72 20v8"/>',
+      glass:  '<path d="M28 16h40l-5 66H33z"/><path class="a" d="M31 44c8-6 14 6 22 0 5-4 9-2 12 0"/><path d="M58 8l-6 26"/>',
+      hand:   '<path d="M30 84V52l-8-12c-3-5 4-9 8-4l6 8V20c0-6 8-6 8 0v18-24c0-6 8-6 8 0v24-20c0-6 8-6 8 0v24-12c0-6 8-6 8 0v28c0 14-6 18-8 26z"/><path class="a" d="M10 22c4-6 8-6 12 0M76 20c4-6 8-6 12 0"/>',
+      sprout: '<path d="M48 82V44"/><path class="a" d="M48 50c-22 0-28-14-28-26 18 0 28 8 28 26zM48 42c0-16 10-24 28-24 0 14-10 24-28 24z"/><path d="M22 82h52"/>',
+      can:    '<path d="M30 42h34v34H30z"/><path d="M64 52l20-16M80 30l10 10"/><path d="M30 48c-16-4-18 22 0 20"/><path class="a" d="M88 50v6M80 54v6M92 62v6"/>',
+      bug:    '<ellipse cx="48" cy="54" rx="16" ry="22"/><circle cx="48" cy="26" r="8"/><path d="M48 34v42M32 44l-14-6M32 56H16M34 68l-12 8M64 44l14-6M64 56h16M62 68l12 8"/><path class="a" d="M42 19l-6-9M54 19l6-9"/>',
+      snow:   '<path d="M20 78h56l-6-24H26z"/><path d="M48 54V38"/><path class="a" d="M48 40c-10 0-14-6-14-12 10 0 14 4 14 12zM48 40c10 0 14-6 14-12-10 0-14 4-14 12z"/><path d="M14 18v12M8 24h12M82 16v12M76 22h12"/>',
+      soil:   '<path d="M18 40h60l-8 42H26z"/><path d="M26 54h44"/><path class="a" d="M34 66h2M48 70h2M60 64h2M42 62h2"/><path d="M34 30c4-10 24-10 28 0"/>',
+      cup:    '<path d="M20 36h46v28c0 10-8 16-18 16H38c-10 0-18-6-18-16z"/><path d="M66 42c16-2 16 22 0 20"/><path class="a" d="M32 26c-4-6 4-8 0-14M46 26c-4-6 4-8 0-14"/>',
+      map:    '<path d="M12 24l24-8 24 8 24-8v56l-24 8-24-8-24 8z"/><path d="M36 16v56M60 24v56"/><path class="a" d="M48 34c-8 0-8 10 0 20 8-10 8-20 0-20z"/>',
+      bed:    '<path d="M10 74V34M10 62h76v12M86 62c0-14-6-18-16-18H36v18"/><circle class="a" cx="24" cy="48" r="7"/>',
+      pass:   '<rect x="22" y="12" width="52" height="72" rx="5"/><circle class="a" cx="48" cy="40" r="14"/><path class="a" d="M34 40h28M48 26c8 8 8 20 0 28-8-8-8-20 0-28z"/><path d="M36 68h24"/>',
+      talk:   '<path d="M10 18h50v34H32L20 64V52H10z"/><path class="a" d="M40 62h30l12 12V62h4V34H70"/><path d="M22 30h26M22 40h16"/>',
+      window: '<rect x="16" y="14" width="64" height="66" rx="3"/><path d="M48 14v66M16 46h64"/><path class="a" d="M26 32c4-6 8 6 14 0M58 62c4-6 8 6 14 0"/>',
+      paper:  '<path d="M24 12h36l14 14v58H24z"/><path d="M60 12v14h14"/><path d="M34 40h28M34 52h28"/><path class="a" d="M34 66h12M54 66h10"/>',
+      coin:   '<circle cx="38" cy="50" r="26"/><path d="M28 38l10 14 10-14M38 52v16M28 54h20M28 61h20"/><path class="a" d="M70 20v24M58 32h24"/>',
+      drop:   '<path d="M48 12c14 20 24 32 24 46 0 14-10 24-24 24S24 72 24 58c0-14 10-26 24-46z"/><path class="a" d="M36 58c0 8 5 13 12 13"/>',
+      house:  '<path d="M12 48l36-32 36 32"/><path d="M22 42v40h52V42"/><path class="a" d="M42 82V58h14v24"/>',
+      search: '<circle cx="42" cy="42" r="26"/><path d="M62 62l22 22"/><path class="a" d="M32 42l8 8 14-16"/>',
+      ask:    '<circle cx="48" cy="48" r="36"/><path class="a" d="M36 38c0-16 24-16 24 0 0 10-12 10-12 20M48 70v1"/>',
+      clock:  '<circle cx="48" cy="48" r="36"/><path class="a" d="M48 26v22l16 10"/>',
+      star:   '<path d="M48 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/><path class="a" d="M38 50l8 8 14-16"/>'
+    };
+    function art(k) {
+      return '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ART[k] || ART.star) + '</svg>';
+    }
+
+    var SAMPLES = [
+      {
+        id: 'clinic', label: '内科クリニック', name: 'かかりつけ内科の健康メモ', art: 'cuff',
+        audience: '通院中の方と、そのご家族', theme: '毎日の体調管理と、受診のときに役立つこと',
+        topics: [
+          { t: '家での血圧のはかり方', r: '診察でよく聞かれる。はかり方で数字が変わる', v: '家での血圧、はかり方はこれで合っていますか？', tl: ['家の血圧', 'はかり方'], a: 'cuff',
+            s: [['朝と夜、同じ条件で', '朝は起きて1時間以内、トイレのあと、朝食と薬の前にはかります。'], ['座って1〜2分休んでから', '背もたれのある椅子に座り、腕帯は心臓の高さに合わせます。'], ['記録を診察に持っていく', '1回の数字にとらわれず、続けた記録を見せてください。']] },
+          { t: '健診の結果が届いたら', r: '年に一度、かならず来る話題', v: '健診の結果、最初に見るところ', tl: ['健診の結果', 'まず判定'], a: 'sheet',
+            s: [['まず判定の欄を見る', '細かい数字より先に、判定の欄を確かめます。'], ['「要精密検査」は先のばしにしない', '症状がなくても、案内にそって受診しましょう。'], ['去年の結果と並べてみる', '数字がどう動いているかが、相談の手がかりになります。']] },
+          { t: '薬を飲み忘れたと気づいたら', r: '患者さんからの質問が多い', v: '薬を飲み忘れた。気づいたときにすること', tl: ['飲み忘れ', 'どうする'], a: 'pill',
+            hold: '薬によって対処がちがうのに、「気づいたらすぐ飲む」とまとめて言い切っている文がありました。', fixed: '薬ごとにちがうことを先に伝え、薬剤師への確認をすすめる形に直しました。',
+            s: [['対処は、薬によってちがう', 'まず、薬の説明書か薬局で確かめます。'], ['2回分を一度に飲まない', '自分の判断でまとめて飲むのは避けましょう。'], ['飲み忘れを減らすくふう', '食卓に置く、曜日ごとに分ける。続けやすい形を選びます。']] },
+          { t: '冬の水分のとり方', r: '寒くなると飲む量が減りやすい', v: 'のどが渇かない冬こそ、水分を', tl: ['冬も注意', '水分不足'], a: 'glass',
+            s: [['冬も、水分は出ていく', '汗をかいた感じがなくても、息や皮ふから失われています。'], ['のどが渇く前に、少しずつ', '起きたとき、食事、入浴の前後を目安にします。'], ['制限がある方は、主治医の指示どおりに', '心臓や腎臓の病気で、水分を控えるよう言われている方もいます。']] },
+          { t: '手洗いで残りやすい場所', r: '感染症の季節に合わせて', v: '手洗い、ここが残っています', tl: ['手洗い', 'ここが残る'], a: 'hand',
+            s: [['指先、指の間、親指、手首', '洗い残しが出やすいのは、この4か所です。'], ['流水でよくすすぐ', '石けんで洗ったあと、十分にすすぎます。'], ['清潔なタオルでふく', '家族でも、タオルの共用は避けましょう。']] }
+        ]
+      },
+      {
+        id: 'garden', label: 'ベランダ菜園', name: '週末ベランダ菜園', art: 'sprout',
+        audience: 'はじめて野菜を育てる人', theme: 'ベランダで、むりなく続ける小さな野菜づくり',
+        topics: [
+          { t: 'はじめての1鉢に何を植える？', r: '最初の一歩で迷う人が多い', v: 'はじめての1鉢、まずは葉ものから', tl: ['最初の1鉢', '何を植える'], a: 'sprout',
+            s: [['葉ものは、育つのが早い', 'ベビーリーフは、種まきから1か月前後が収穫の目安です。'], ['日当たりを1日だけ見ておく', '朝、昼、夕方に、日の当たる場所を確かめます。'], ['鉢は、少し大きめに', '土が多いほうが、水切れしにくくなります。']] },
+          { t: '水やりは毎日でいい？', r: '枯らす原因になりやすい', v: '水やりは、毎日しなくていい', tl: ['水やりは', '毎日？'], a: 'can',
+            s: [['土の表面が乾いてから', '指でさわって、乾いていたらあげます。'], ['鉢の底から流れるまで', '少しずつではなく、一度にたっぷりと。'], ['受け皿の水は捨てる', 'ためたままにすると、根が傷みやすくなります。']] },
+          { t: '葉の裏に小さな虫を見つけたら', r: '春から秋に相談が増える', v: '葉の裏の小さな虫、見つけたらまずこれ', tl: ['葉の裏に', '小さな虫'], a: 'bug',
+            hold: '使える薬は野菜ごとに決まっているのに、「この薬で大丈夫」と書いている文がありました。', fixed: '薬の名前を外し、ラベルで使える野菜を確かめるよう書き直しました。',
+            s: [['まず、水で洗い流す', '数が少ないうちは、これで減らせることがあります。'], ['傷んだ葉を取りのぞく', '風通しがよくなり、広がりにくくなります。'], ['薬を使うなら、ラベルを読む', '使える野菜と回数は、薬ごとに決まっています。']] },
+          { t: '冬でも育つ小さな野菜', r: '冬に手が止まる人へ', v: '冬のベランダで育つ野菜', tl: ['冬でも', '育つ野菜'], a: 'snow',
+            s: [['寒さに強い葉ものを選ぶ', 'ほうれん草や小松菜は、寒さに強い野菜です。'], ['日の当たる場所へ寄せる', '冬は日が低く、当たる場所が変わります。'], ['不織布をかける', '霜や冷たい風から葉を守れます。']] },
+          { t: '去年の土は使い回せる？', r: '植え替えの前に知りたい', v: '去年の土、捨てる前に', tl: ['去年の土', '使える？'], a: 'soil',
+            s: [['古い根とごみを取りのぞく', 'ふるいにかけると、手早く終わります。'], ['同じ仲間の野菜を続けない', '連作で育ちが悪くなる野菜があります。'], ['減った栄養を足す', 'たい肥や肥料を混ぜて、少し休ませます。']] }
+        ]
+      },
+      {
+        id: 'english', label: '旅の英会話', name: 'ひとこと旅英語', art: 'talk',
+        audience: '海外旅行をひかえた、英語が苦手な人', theme: '旅先でそのまま使える、短い英語のひとこと',
+        topics: [
+          { t: 'カフェの注文は、このひとこと', r: '旅先で最初に使う場面', v: 'カフェの注文、これだけ言えれば大丈夫', tl: ['カフェ注文', 'この一言'], a: 'cup',
+            s: [['Can I get a coffee, please?', '「コーヒーをください」。飲みものの名前を入れかえて使えます。'], ['Small, medium, or large?', 'サイズを聞かれたら、そのまま一語で答えれば通じます。'], ['To go, please.', '「持ち帰りで」。イギリスでは takeaway もよく使います。']] },
+          { t: '道をたずねるとき', r: '地図アプリが使えないときに', v: '道に迷ったら、この3つ', tl: ['道に迷う', '3つの英語'], a: 'map',
+            s: [['How do I get to the station?', '「駅にはどう行けばいいですか」。station を行き先に入れかえます。'], ['Could you show me on the map?', '聞き取れなくても、地図で指してもらえば伝わります。'], ['Thank you for your help.', '最後に、助けてもらったお礼をひとこと。']] },
+          { t: '空港の入国審査', r: '旅行の前に、いちばん不安な場面', v: '入国審査で聞かれやすいこと', tl: ['入国審査', '聞かれる事'], a: 'pass',
+            hold: '国によって質問も書類もちがうのに、「かならず聞かれる3つ」と言い切っていました。', fixed: '「聞かれることが多い」に直し、渡航先の公式の案内を見るよう足しました。',
+            s: [['Sightseeing.', '旅の目的を聞かれたら「観光です」。一語で伝わります。'], ['For five days.', '何日いるかを聞かれたら、日数を入れて答えます。'], ['公式の案内を先に見る', '必要な書類は、国によってちがいます。']] },
+          { t: 'ホテルで困ったとき', r: '部屋の中で起きやすいこと', v: 'ホテルで困ったら、フロントにこう言う', tl: ['ホテルで', '困ったら'], a: 'bed',
+            s: [['The air conditioner isn’t working.', '「エアコンが動きません」。前の単語だけ入れかえれば使えます。'], ['Could I have another towel?', '「タオルをもう1枚ください」。'], ['Could I have a late checkout?', '「チェックアウトを遅くできますか」。料金も聞いておきます。']] },
+          { t: '聞き取れなかったとき', r: 'だまってしまう前に', v: '聞き取れない。そのときの英語', tl: ['聞き取れない', 'その時は'], a: 'talk',
+            s: [['Could you say that again?', '「もう一度お願いします」。Sorry をつけると、やわらかくなります。'], ['Could you speak more slowly?', '「もう少しゆっくり話してください」。'], ['Could you write it down?', '数字や地名は、書いてもらうのが確実です。']] }
+        ]
+      },
+      {
+        id: 'house', label: '工務店', name: '町の工務店の家づくり相談室', art: 'house',
+        audience: '家の手入れやリフォームを考えている人', theme: '家を長く気持ちよく使うための、手入れと直しの話',
+        topics: [
+          { t: '断熱リフォームはどこから？', r: '寒い時期に問い合わせが増える', v: '家が寒い。断熱はどこから直す？', tl: ['家が寒い', 'まず窓から'], a: 'window',
+            s: [['まず、窓から考える', '家の中で熱の出入りが大きいのは、窓です。'], ['内窓なら、いまの窓を残せる', '内側にもう1枚足す工事です。'], ['部屋ごとに進めてもいい', 'よくいる部屋から始めると、違いがわかりやすくなります。']] },
+          { t: '見積書の見くらべ方', r: '金額だけでは決めにくい', v: '見積書は、合計より先にここを見る', tl: ['見積書は', 'ここを見る'], a: 'paper',
+            s: [['「一式」の中身を聞く', '何がふくまれているかを、書いてもらいます。'], ['同じ条件で頼む', '条件がちがうと、金額をくらべられません。'], ['ふくまれない工事を確かめる', 'あとから増えやすいのは、ここです。']] },
+          { t: '使える補助金のはなし', r: '毎年変わるので関心が高い', v: 'リフォームの補助金、申し込む前に', tl: ['補助金', '申込む前に'], a: 'coin',
+            hold: '補助金の金額と締め切りが、今年度の公式の資料で確かめられませんでした。', fixed: '金額を外し、公式の案内で最新の条件を確かめるよう書き直しました。',
+            s: [['条件は、年度ごとに変わる', '去年の情報のまま進めないようにします。'], ['工事の前に申し込む制度が多い', '契約や着工の前に、順番を確かめましょう。'], ['最新の条件は、公式の案内で', '市区町村の窓口でも聞けます。']] },
+          { t: '結露を減らす毎日のくふう', r: '冬の困りごとの定番', v: '窓の結露、今日からできること', tl: ['窓の結露', '今日から'], a: 'drop',
+            s: [['短い換気を、こまめに', '湿った空気を外へ出します。'], ['家具は、壁から少し離す', '裏に空気が通ると、カビが出にくくなります。'], ['湿度計をひとつ置く', '数字で見えると、換気の目安になります。']] },
+          { t: '家の点検を頼む目安', r: '突然の訪問で困る人へ', v: '家の点検、いつ頼む？だれに頼む？', tl: ['家の点検', 'いつ頼む'], a: 'house',
+            s: [['年に一度、地上から見る', '外壁のひびや、雨どいの外れを確かめます。'], ['屋根には、自分で上らない', '落ちる事故につながります。業者に頼みましょう。'], ['その場で契約しない', '突然の訪問ですすめられても、いったん持ち帰ります。']] }
+        ]
+      }
+    ];
+
+    /* 自分で書いたテーマは、題名の型だけを当てはめる（AI は動いていない） */
+    function customTopics(x) {
+      var ph = '（実際は、ここに下調べした内容が入ります）';
+      function mk(t, r, tl, a, heads, hold, fixed) {
+        return { t: t, r: r, v: t, tl: tl, a: a, s: heads.map(function (h) { return [h, ph]; }), hold: hold, fixed: fixed };
+      }
+      return [
+        mk(x + '、最初に知りたい3つのこと', 'はじめての人が、いちばん先に知りたいこと', ['最初に知る', '3つのこと'], 'star', ['まず、全体をつかむ', 'つまずきやすいところ', '今日からできること']),
+        mk(x + 'の、よくある勘違い', '思い込みをほどく回', ['よくある', '勘違い'], 'ask', ['よく聞く話', '資料で確かめると', '覚えておきたいこと']),
+        mk(x + 'の最近の話題', '新しい話題を取り上げる回', ['最近の', '話題'], 'search', ['何が変わったか', 'まだわからないこと', '次に確かめること'],
+          '新しい話題で、もとになる資料が1つしか見つかりませんでした。', '資料を足し、まだはっきりしないことは「わかっていない」と書き直しました。'),
+        mk(x + 'にかかる時間と手間', '始める前の不安に答える', ['時間と手間', 'どのくらい'], 'clock', ['かかる時間の目安', '手間を減らすくふう', '続けるコツ']),
+        mk(x + 'でよく聞かれる質問', 'コメントや問い合わせに答える', ['よくある', '質問'], 'talk', ['いちばん多い質問', '次に多い質問', '迷ったときの考え方'])
+      ];
+    }
+
+    var LENS   = [['3', '約3分'], ['6', '約6分'], ['10', '約10分']];
+    var TONES  = ['やさしく、ていねいに', '友だちに話すように', '落ち着いて、簡潔に'];
+    var VOICES = ['落ち着いた女性の声', '明るい女性の声', '低めの男性の声'];
+    var RANGES = ['公開', '限定公開', '非公開'];
+    var STAGES = ['下調べ', '台本', '台本の点検', '声', '映像と字幕', '題名とサムネイル', '仕上がりの点検', '公開の予約'];
+    var WD = '日月火水木金土';
+
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var STEP_MS = reduce ? 350 : 950;
+
+    var app = document.getElementById('app');
+    var live = document.getElementById('live');
+    var S, uid = 0, timer = null, base = new Date();
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function sample(id) { return SAMPLES.filter(function (x) { return x.id === id; })[0]; }
+    function seed(list) {
+      return list.map(function (t, i) {
+        var o = {}; for (var k in t) o[k] = t[k];
+        o.id = 'q' + (++uid); o.tone = i % 4; return o;
+      });
+    }
+
+    function useSample(id) {
+      var x = sample(id);
+      S.sample = id;
+      if (x) {
+        S.p.name = x.name; S.p.audience = x.audience; S.p.theme = x.theme; S.art = x.art;
+      } else {
+        S.p.name = ''; S.p.audience = ''; S.p.theme = ''; S.art = 'star';
+      }
+      S.touched = false;
+    }
+    function fresh() {
+      S = {
+        view: 'theme', sample: null, art: 'star', touched: false, linked: false,
+        p: { name: '', audience: '', theme: '', tone: TONES[0], len: '6', voice: VOICES[0] },
+        per: 1, times: ['08:00', '18:00'], range: '公開',
+        tab: 'queue', queue: [], held: [], works: [], slot: 0, run: null, err: ''
+      };
+      useSample('clinic');
+    }
+
+    /* テーマを自分で書きかえたら、題材もその言葉で作り直す */
+    function shortTheme() {
+      var x = Array.from((S.p.theme.split(/[、。,.\n]/).filter(function (w) { return w.trim(); })[0] || '').trim());
+      return x.length > 18 ? x.slice(0, 18).join('') + '…' : x.join('');
+    }
+    function fillQueue() {
+      var x = sample(S.sample);
+      S.queue = seed(x && S.p.theme === x.theme ? x.topics : customTopics(shortTheme()));
+    }
+
+    /* ── 日付 ── */
+    function day(n) { var d = new Date(base); d.setDate(d.getDate() + n); return d; }
+    function md(d) { return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; }
+    function hm(t) { return String(t || '08:00').replace(/^0/, ''); }
+    function slotOf(i) {
+      var n = S.slot + i;
+      return { night: Math.floor(n / S.per), k: n % S.per };
+    }
+    function pubText(s) { return md(day(s.night + 1)) + ' ' + hm(S.times[s.k]); }
+
+    /* ── 部品 ── */
+    function thumbInner(w) {
+      return '<span class="art">' + art(w.a) + '</span><span class="tx">' +
+        w.tl.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>';
+    }
+    function thumbBtn(w) {
+      return '<button type="button" class="thumb" data-tone="' + w.tone + '" data-act="play" data-id="' + w.id + '" data-k="play-' + w.id + '" aria-label="「' + esc(w.v) + '」の見本を再生">' +
+        thumbInner(w) + '<span class="play" aria-hidden="true">▶ 見本</span></button>';
+    }
+    function sel(id, label, opts, val) {
+      return '<div class="f"><label for="' + id + '">' + label + '</label><select id="' + id + '" data-f="' + id + '">' +
+        opts.map(function (o) {
+          var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o;
+          return '<option value="' + esc(v) + '"' + (String(v) === String(val) ? ' selected' : '') + '>' + esc(l) + '</option>';
+        }).join('') + '</select></div>';
+    }
+    function txt(id, label, val, max, ph, wide) {
+      return '<div class="f' + (wide ? ' wide' : '') + '"><label for="' + id + '">' + label + '</label><input type="text" id="' + id + '" data-f="' + id + '" maxlength="' + max + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '" autocomplete="off"></div>';
+    }
+    function policyFields() {
+      return '<div class="grid2">' +
+        txt('d-theme', 'テーマ', S.p.theme, 60, '例：はじめての家計管理', true) +
+        txt('d-aud', 'だれに向けて', S.p.audience, 40, '例：一人暮らしを始めた人') +
+        txt('d-name', 'チャンネルの名前', S.p.name, 30, '例：ゆるっと家計ノート') +
+        sel('d-tone', '話し方', TONES, S.p.tone) +
+        sel('d-len', '1本の長さ', LENS, S.p.len) +
+        sel('d-voice', '声', VOICES, S.p.voice) + '</div>';
+    }
+    function amountFields() {
+      var t = '';
+      for (var i = 0; i < S.per; i++) {
+        t += '<input type="time" data-f="time" data-i="' + i + '" value="' + esc(S.times[i]) + '" aria-label="' + (i + 1) + '本目を公開する時刻">';
+      }
+      return '<div class="grid2">' + sel('d-per', '1日に作る本数', [['1', '1本'], ['2', '2本']], S.per) +
+        '<div class="f"><span class="lb">公開する時刻</span><div class="times">' + t + '</div></div>' +
+        sel('d-range', '公開の範囲', RANGES, S.range) + '</div>';
+    }
+    function steps(n) {
+      return '<ol class="steps">' + ['テーマ', 'チャンネル', '本数と時刻'].map(function (x, i) {
+        var on = i + 1 === n ? '1' : i + 1 < n ? '2' : '0';
+        return '<li data-on="' + on + '"' + (on === '1' ? ' aria-current="step"' : '') + '>' + (i + 1) + '. ' + x + '</li>';
+      }).join('') + '</ol>';
+    }
+    function errLine() { return S.err ? '<p class="status err" role="alert" style="margin:0">' + esc(S.err) + '</p>' : ''; }
+
+    /* ── 画面 ── */
+    var VIEW = {
+      theme: function () {
+        return steps(1) + '<div class="panel"><h3 tabindex="-1">どんなチャンネルにしますか？</h3>' +
+          '<p class="hint">見本を選ぶか、「自分で書く」から好きなテーマを入れてください。</p>' +
+          '<div class="samples">' + SAMPLES.concat([{ id: 'own', label: '自分で書く' }]).map(function (x) {
+            return '<button type="button" class="sample" data-act="sample" data-id="' + x.id + '" data-k="s-' + x.id + '" aria-pressed="' + (S.sample === x.id) + '">' + esc(x.label) + '</button>';
+          }).join('') + '</div>' + policyFields() +
+          '<div class="panel-foot"><button type="button" class="btn-main" data-act="toLink">つぎへ：チャンネルをつなぐ</button>' + errLine() + '</div></div>';
+      },
+      link: function () {
+        return steps(2) + '<div class="panel"><h3 tabindex="-1">YouTubeチャンネルをつなぎます</h3>' +
+          '<p class="hint">最初に一度だけ行う作業です。デモなので、押しても本物のアカウントにはつながりません。</p>' +
+          '<div class="link-box" data-on="' + (S.linked ? 1 : 0) + '"><span class="avatar">' + art(S.art) + '</span><div class="tx"><b>' + esc(S.p.name) + '</b><span>' +
+          (S.linked ? 'つながりました（デモ）' : 'まだつながっていません') + '</span></div>' +
+          (S.linked ? '' : '<button type="button" class="btn-main" data-act="link">このチャンネルをつなぐ</button>') + '</div>' +
+          '<ul class="perm"><li>本番で受けとる許可は、動画を上げること、チャンネルの情報を読むこと、再生数などの分析データを読むことの3つです。</li><li>つなぐ操作はチャンネルの持ち主が行います。パスワードをあずかることはありません。</li></ul>' +
+          '<div class="panel-foot"><button type="button" class="btn-ghost" data-act="back" data-to="theme">もどる</button>' +
+          (S.linked ? '<button type="button" class="btn-main" data-act="toAmount" data-k="toAmount">つぎへ：本数と時刻</button>' : '') + '</div></div>';
+      },
+      amount: function () {
+        return steps(3) + '<div class="panel"><h3 tabindex="-1">1日に何本、何時に出しますか？</h3>' +
+          '<p class="hint">動画は夜のうちに作り、決めた時刻に合わせて公開を予約します。</p>' + amountFields() +
+          '<div class="panel-foot"><button type="button" class="btn-ghost" data-act="back" data-to="link">もどる</button>' +
+          '<button type="button" class="btn-main" data-act="start">この設定で始める</button></div></div>';
+      },
+      dash: function () {
+        var tabs = [['queue', 'これからの予定'], ['policy', '方針'], ['amount', '本数と時刻'], ['works', '作った動画' + (S.works.length ? '（' + S.works.length + '）' : '')]];
+        return '<div class="bar"><span class="nm">' + esc(S.p.name) + '</span><span class="pill ok">毎晩動いています</span><span class="pill">YouTube：つながっています</span>' +
+          (S.range !== '公開' ? '<span class="pill">' + S.range + 'で上げます</span>' : '') +
+          (S.held.length ? '<span class="pill warn">要確認 ' + S.held.length + '本</span>' : '') + '</div>' +
+          '<div class="tabs" role="tablist" aria-label="設定画面">' + tabs.map(function (t) {
+            var on = S.tab === t[0];
+            return '<button type="button" role="tab" id="tab-' + t[0] + '" aria-controls="pane" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-act="tab" data-id="' + t[0] + '" data-k="tab-' + t[0] + '">' + t[1] + '</button>';
+          }).join('') + '</div><div id="pane" role="tabpanel" aria-labelledby="tab-' + S.tab + '">' + PANE[S.tab]() + '</div>';
+      }
+    };
+
+    var PANE = {
+      queue: function () {
+        var busy = !!S.run && !S.run.end;
+        var out = S.run ? runPanel() : '<div class="panel"><div class="run-top" style="margin:0"><div><h4>今夜の作業</h4><p class="hint" style="margin:0">先頭の題材で1本作ります。実際は数時間かかる作業を、10秒ほどに縮めて見られます。</p></div>' +
+          (S.queue.length ? '<button type="button" class="btn-main" data-act="run" data-k="run">早送りで見る</button>' : '') + '</div></div>';
+        if (S.held.length) {
+          out += '<div class="panel"><h4>要確認で止まっている題材</h4><p class="hint">点検に通らなかったので、公開していません。</p><ol class="queue">' + S.held.map(function (x) {
+            return '<li><span class="ttl">' + esc(x.t) + '<small>' + esc(x.hold) + '</small></span><span class="btns"><button type="button" class="mini" data-act="resume" data-id="' + x.id + '" data-k="resume-' + x.id + '"' + (busy ? ' disabled' : '') + '>直して続きから作る</button></span></li>';
+          }).join('') + '</ol></div>';
+        }
+        out += '<div class="panel"><h4>これからの予定</h4><p class="hint">上から順に作ります。順番はいつでも変えられます。</p>';
+        if (S.queue.length) {
+          out += '<ol class="queue">' + S.queue.map(function (x, i) {
+            var n = slotOf(i), last = i === S.queue.length - 1, d = busy ? ' disabled' : '';
+            return '<li><span class="when">' + (n.night === 0 ? '今夜' : md(day(n.night)) + 'の夜') + '</span><span class="ttl">' + esc(x.t) + '<small>' + esc(x.r) + '</small></span><span class="btns">' +
+              '<button type="button" class="mini" data-act="up" data-id="' + x.id + '" data-k="up-' + x.id + '" aria-label="「' + esc(x.t) + '」をひとつ上へ"' + (i === 0 ? ' disabled' : d) + '>↑</button>' +
+              '<button type="button" class="mini" data-act="down" data-id="' + x.id + '" data-k="down-' + x.id + '" aria-label="「' + esc(x.t) + '」をひとつ下へ"' + (last ? ' disabled' : d) + '>↓</button>' +
+              '<button type="button" class="mini" data-act="drop" data-id="' + x.id + '" data-k="drop-' + x.id + '" aria-label="「' + esc(x.t) + '」を予定から外す"' + d + '>外す</button></span></li>';
+          }).join('') + '</ol>';
+        } else {
+          out += '<p class="hint">予定がなくなりました。実際は、毎週AIが新しい候補を選んで並べます。</p><button type="button" class="btn-ghost" data-act="refill" data-k="refill"' + (busy ? ' disabled' : '') + '>見本の候補をもう一度並べる</button>';
+        }
+        out += '</div><div class="panel"><h4><label for="d-new">題材を自分で足す</label></h4><div class="addrow"><input type="text" id="d-new" maxlength="40" placeholder="例：よくある質問に答える回" autocomplete="off"><button type="button" class="btn-ghost" data-act="add" data-k="add"' + (busy ? ' disabled' : '') + '>先頭に足す</button></div></div>';
+        return out;
+      },
+      policy: function () {
+        return '<div class="panel"><h4>だれに、何を、どう話すか</h4><p class="hint">変えた内容は、次に作る動画から効きます。テーマを変えると、予定の題材も入れかわります。</p>' + policyFields() +
+          '<div class="panel-foot"><button type="button" class="btn-main" data-act="savePolicy" data-k="savePolicy"' + (S.run && !S.run.end ? ' disabled' : '') + '>保存する</button>' + errLine() + (S.saved ? '<p class="status" style="margin:0">保存しました</p>' : '') + '</div></div>';
+      },
+      amount: function () {
+        return '<div class="panel"><h4>作る量と時刻</h4><p class="hint">選ぶと、すぐに予定へ反映されます。</p>' + amountFields() + '</div>';
+      },
+      works: function () {
+        if (!S.works.length) return '<div class="panel"><p class="hint" style="margin:0">まだありません。「これからの予定」で「早送りで見る」を押すと、1本できあがります。</p></div>';
+        return '<div class="panel"><h4>作った動画</h4><p class="hint">サムネイルを押すと、見本を再生します。</p><ul class="works">' + S.works.map(function (w) {
+          return '<li>' + thumbBtn(w) + '<p class="vt">' + esc(w.v) + '</p><p class="meta">' + esc(w.when) + '</p></li>';
+        }).join('') + '</ul></div>';
+      }
+    };
+
+    /* ── 早送り ── */
+    function detail(i, x) {
+      var len = LENS.filter(function (l) { return l[0] === S.p.len; })[0][1];
+      return [
+        '資料を集めて、出典を控えました。',
+        '「' + S.p.audience + '」に向けて、' + len + 'の台本を書きました。',
+        x.ok ? x.fixed : '台本と資料を突き合わせ、言い切りすぎた文をやわらげました。',
+        S.p.voice + 'で読み上げました。',
+        x.s.length + 'つの場面に、図と字幕を付けました。',
+        '「' + x.v + '」',
+        '声と台本を聞きくらべ、音の大きさと字幕を確かめました。',
+        x.when
+      ][i];
+    }
+    function runPanel() {
+      var r = S.run, x = r.item, h;
+      h = '<div class="panel" id="runPanel"><div class="run-top"><h4 tabindex="-1" id="runTitle">' +
+        (r.end === 'ok' ? '1本できました' : r.end === 'hold' ? '点検で止まりました' : '作っています：' + esc(x.t)) + '</h4>' +
+        (r.end ? '' : '<button type="button" class="mini" data-act="skip" data-k="skip">最後まで飛ばす</button>') + '</div>';
+      if (r.end === 'ok') {
+        h += '<div class="result">' + thumbBtn(x) + '<div><p class="vt">' + esc(x.v) + '</p><p class="meta">' + esc(x.when) + '</p><p class="desc">' + esc(description(x)) + '</p></div></div>';
+      } else {
+        h += '<ol class="run">' + STAGES.map(function (n, i) {
+          var s = i < r.i ? 'done' : i > r.i ? 'wait' : r.end === 'hold' ? 'stop' : 'now';
+          return '<li data-s="' + s + '"><span class="mk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></span><b>' + n + '</b><span>' +
+            (s === 'done' ? esc(detail(i, x)) : s === 'now' ? '作業中です' : s === 'stop' ? esc(x.hold) + ' 公開せずに、メールで知らせます。' : '') + '</span></li>';
+        }).join('') + '</ol>';
+      }
+      if (r.end) {
+        h += '<div class="panel-foot">' +
+          (r.end === 'hold' ? '<button type="button" class="btn-main" data-act="resume" data-id="' + x.id + '" data-k="resumeMain">直して続きから作る</button>' : '') +
+          (S.queue.length ? '<button type="button" class="' + (r.end === 'hold' ? 'btn-ghost' : 'btn-main') + '" data-act="run" data-k="run">つぎの1本を作る</button>' : '') +
+          (r.end === 'ok' ? '<a class="btn-ghost" href="#ask">自分のチャンネルで使いたい</a>' : '') + '</div>';
+      }
+      return h + '</div>';
+    }
+    function mmss(sec) { return Math.floor(sec / 60) + ':' + ('0' + Math.floor(sec % 60)).slice(-2); }
+    function description(x) {
+      var total = Number(S.p.len) * 60, n = x.s.length + 1;
+      var toc = ['0:00 はじめに'].concat(x.s.map(function (s, i) { return mmss(Math.round(total * (i + .4) / n / 5) * 5) + ' ' + s[0]; }));
+      toc.push(mmss(Math.round(total * (n - .3) / n / 5) * 5) + ' まとめ');
+      return x.t + '。' + S.p.audience + 'に向けて、' + x.s.length + 'つにしぼってまとめました。\n\n■ 目次\n' + toc.join('\n') + '\n\n■ 参考にした資料\n（出典の一覧が入ります）';
+    }
+    function begin(x) {
+      S.queue = S.queue.filter(function (q) { return q.id !== x.id; });
+      var s = slotOf(0);
+      x.when = S.range === '公開' ? pubText(s) + ' に公開を予約' : S.range + 'でアップロード済み';
+      S.run = { item: x, i: 0, end: '' };
+      S.tab = 'queue';
+      render(); focusOn('#runTitle'); showRun(); say('「' + x.t + '」を作っています。');
+      tick();
+    }
+    function tick() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { advance(); if (S.run && !S.run.end) { drawRun(); tick(); } else finishView(); }, STEP_MS);
+    }
+    function drawRun() {
+      var el = document.getElementById('runPanel');
+      if (!el) return;
+      var skip = document.activeElement && document.activeElement.dataset.act === 'skip';
+      el.outerHTML = runPanel();
+      if (skip) focusOn('[data-act="skip"]');
+    }
+    function advance() {
+      var r = S.run, x = r.item;
+      if (r.i === 2 && x.hold && !x.ok) {
+        r.end = 'hold'; S.held.push(x); S.slot++; return;
+      }
+      r.i++;
+      if (r.i >= STAGES.length) { r.end = 'ok'; S.works.unshift(x); S.slot++; }
+    }
+    function finishView() {
+      // ほかの欄に入力している人の焦点は動かさない
+      var a = document.activeElement, free = !a || a === document.body || !!a.closest('#runPanel');
+      render(); if (free) { focusOn('#runTitle'); showRun(); }
+      say(S.run.end === 'ok' ? '1本できました。' + S.run.item.when : '点検で止まりました。' + S.run.item.hold);
+    }
+
+    /* ── 描き直しと、焦点の引きつぎ ── */
+    function showRun() {
+      var el = document.getElementById('runPanel'); if (!el) return;
+      var y = el.getBoundingClientRect().top;
+      if (y < 0 || y > window.innerHeight * .6) el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function say(t) { live.textContent = t; }
+    function focusOn(q) { var el = app.querySelector(q); if (el) el.focus({ preventScroll: true }); }
+    function render() {
+      var a = document.activeElement, k = a && app.contains(a) ? (a.getAttribute('data-k') || a.id) : null;
+      var pos = k && a.type === 'text' ? a.selectionStart : null;
+      var draft = document.getElementById('d-new'); draft = draft ? draft.value : '';
+      app.innerHTML = VIEW[S.view]();
+      var nd = document.getElementById('d-new'); if (nd) nd.value = draft;
+      if (k) {
+        var el = app.querySelector('[data-k="' + k + '"]') || document.getElementById(k);
+        if (el && !el.disabled) { el.focus({ preventScroll: true }); if (pos !== null && el.type === 'text') el.setSelectionRange(pos, pos); }
+      }
+    }
+    function go(view) {
+      S.view = view; S.err = ''; render(); focusOn('h3');
+      var top = document.getElementById('demo').getBoundingClientRect().top;
+      if (top < 0) document.getElementById('demo').scrollIntoView({ block: 'start' });
+    }
+    function profileError() {
+      if (!shortTheme()) return 'テーマを入れてください。';
+      if (!S.p.audience.trim()) return 'だれに向けた動画かを入れてください。';
+      if (!S.p.name.trim()) return 'チャンネルの名前を入れてください。';
+      return '';
+    }
+    function move(id, d) {
+      var i = S.queue.findIndex(function (x) { return x.id === id; }), j = i + d;
+      if (i < 0 || j < 0 || j >= S.queue.length) return;
+      var x = S.queue.splice(i, 1)[0]; S.queue.splice(j, 0, x);
+      say('「' + x.t + '」を' + (j + 1) + '番目に動かしました。');
+    }
+
+    var ACT = {
+      sample: function (b) { useSample(b.dataset.id); S.err = ''; render(); if (b.dataset.id === 'own') focusOn('#d-theme'); },
+      toLink: function () { S.err = profileError(); if (S.err) return render(); go('link'); },
+      back: function (b) { go(b.dataset.to); },
+      link: function () { S.linked = true; render(); focusOn('[data-act="toAmount"]'); say('つながりました（デモ）'); },
+      toAmount: function () { go('amount'); },
+      start: function () { fillQueue(); S.planned = S.p.theme; S.tab = 'queue'; go('dash'); focusOn('[data-act="run"]'); },
+      tab: function (b) { S.tab = b.dataset.id; S.err = ''; S.saved = false; render(); },
+      up: function (b) { move(b.dataset.id, -1); render(); },
+      down: function (b) { move(b.dataset.id, 1); render(); },
+      drop: function (b) {
+        var x = S.queue.filter(function (q) { return q.id === b.dataset.id; })[0];
+        var i = S.queue.indexOf(x); S.queue.splice(i, 1); render();
+        var nx = S.queue[Math.min(i, S.queue.length - 1)]; focusOn(nx ? '[data-k="drop-' + nx.id + '"]' : '[data-act="refill"]'); say('「' + x.t + '」を予定から外しました。');
+      },
+      add: function () {
+        var el = document.getElementById('d-new'), t = el.value.trim();
+        if (!t) { el.focus(); return; }
+        el.value = '';
+        var x = seed(customTopics(t).slice(0, 1))[0];
+        x.t = x.v = t; x.r = '自分で足した題材'; var c = Array.from(t); x.tl = c.length > 5 ? [c.slice(0, 5).join(''), c.slice(5, 10).join('')] : [t, '解説']; x.tone = uid % 4;
+        S.queue.unshift(x); render(); say('「' + t + '」を予定の先頭に足しました。');
+      },
+      refill: function () { fillQueue(); render(); focusOn('[data-act="run"]'); },
+      savePolicy: function () {
+        S.err = profileError(); S.saved = !S.err;
+        if (!S.err && S.p.theme !== S.planned) { fillQueue(); S.planned = S.p.theme; }
+        render();
+      },
+      run: function () { if (S.run && !S.run.end) return; if (S.queue.length) begin(S.queue[0]); },
+      skip: function () { clearTimeout(timer); while (!S.run.end) advance(); finishView(); },
+      resume: function (b) {
+        if (S.run && !S.run.end) return;
+        var x = S.held.filter(function (q) { return q.id === b.dataset.id; })[0]; if (!x) return;
+        S.held = S.held.filter(function (q) { return q !== x; }); x.ok = true; begin(x);
+      },
+      play: function (b) { var w = S.works.filter(function (q) { return q.id === b.dataset.id; })[0]; if (w) PLAYER.open(w, S.p.name); }
+    };
+
+    document.getElementById('demo').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-act]');
+      if (!b || b.disabled) return;
+      if (b.dataset.act === 'reset') { clearTimeout(timer); fresh(); go('theme'); say('最初に戻りました。'); return; }
+      ACT[b.dataset.act](b);
+    });
+
+    app.addEventListener('input', function (ev) {
+      var f = ev.target.dataset.f, v = ev.target.value;
+      if (!f) return;
+      S.saved = false;
+      if (f === 'd-theme') { S.p.theme = v; }
+      else if (f === 'd-aud') S.p.audience = v;
+      else if (f === 'd-name') S.p.name = v;
+      else if (f === 'd-tone') S.p.tone = v;
+      else if (f === 'd-len') S.p.len = v;
+      else if (f === 'd-voice') S.p.voice = v;
+      else if (f === 'd-range') { S.range = v; if (S.view === 'dash') render(); }
+      else if (f === 'time') { if (v) S.times[Number(ev.target.dataset.i)] = v; }
+      else if (f === 'd-per') { S.slot = Math.ceil(S.slot / S.per) * Number(v); S.per = Number(v); render(); }
+    });
+
+    app.addEventListener('keydown', function (ev) {
+      if (ev.target.id === 'd-new' && ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); ACT.add(); return; }
+      if (ev.target.getAttribute('role') === 'tab' && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) {
+        var t = Array.prototype.slice.call(app.querySelectorAll('[role="tab"]'));
+        var n = t[(t.indexOf(ev.target) + (ev.key === 'ArrowRight' ? 1 : t.length - 1)) % t.length];
+        ev.preventDefault(); ACT.tab(n); focusOn('#' + n.id);
+      }
+    });
+
+    /* ── 見本の再生 ── */
+    var PLAYER = (function () {
+      var dlg = document.getElementById('player'), stage = document.getElementById('stage'), pg = document.getElementById('pg');
+      var btn = dlg.querySelector('[data-p="toggle"]'), scenes = [], i = 0, on = false, t = null, w = null;
+      function draw() {
+        var s = scenes[i];
+        stage.classList.remove('in');
+        if (s.cover) {
+          stage.innerHTML = '<div class="thumb" data-tone="' + w.tone + '" style="border:0;border-radius:0;height:100%">' + thumbInner(w) + '</div>';
+        } else {
+          stage.innerHTML = '<span class="no">' + esc(s.no) + '</span><div class="hd' + (s.h.length > 18 ? ' long' : '') + '">' + esc(s.h) + '</div><div class="art">' + art(s.a) + '</div><div class="cap"><span>' + esc(s.c) + '</span></div>';
+        }
+        void stage.offsetWidth; stage.classList.add('in');
+        pg.innerHTML = scenes.map(function (_, n) { return '<i data-on="' + (n <= i ? 1 : 0) + '"></i>'; }).join('');
+      }
+      function sched() {
+        clearTimeout(t);
+        btn.textContent = on ? '一時停止' : i === scenes.length - 1 ? 'もう一度' : '再生';
+        if (on) t = setTimeout(function () { if (i < scenes.length - 1) { i++; draw(); if (i === scenes.length - 1) on = false; sched(); } }, 3600);
+      }
+      function step(d) { i = Math.max(0, Math.min(scenes.length - 1, i + d)); if (i === scenes.length - 1) on = false; draw(); sched(); }
+      dlg.addEventListener('click', function (ev) {
+        if (ev.target === dlg) return dlg.close();
+        var b = ev.target.closest('[data-p]'); if (!b) return;
+        if (b.dataset.p === 'close') dlg.close();
+        else if (b.dataset.p === 'prev') step(-1);
+        else if (b.dataset.p === 'next') step(1);
+        else { if (i === scenes.length - 1) { i = 0; draw(); } on = !on; sched(); }
+      });
+      dlg.addEventListener('close', function () { clearTimeout(t); on = false; });
+      return {
+        open: function (work, name) {
+          w = work; i = 0; on = !reduce;
+          scenes = [{ cover: 1 }].concat(w.s.map(function (s, n) { return { no: (n + 1) + ' / ' + w.s.length, h: s[0], c: s[1], a: w.a }; }));
+          scenes.push({ no: 'まとめ', h: w.t, c: '「' + name + '」でした。くわしい出典は、説明欄にあります。', a: w.a });
+          draw(); sched();
+          if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+        }
+      };
+    })();
+
+    fresh(); render();
+
+    return {
+      summary: function () {
+        return '■ チャンネルの名前（案）：' + S.p.name + '\n■ 話したいテーマ：' + S.p.theme + '\n■ だれに見てほしいか：' + S.p.audience +
+          '\n■ 1本の長さ：約' + S.p.len + '分\n■ 本数と公開の範囲：1日' + S.per + '本、' + S.range;
+      },
+      error: profileError
+    };
+  })();
+</script>
+<script>
+  /* ─────────────────────────────────────────────
+     相談フォーム。受け口は contact.html と同じ Google Apps Script。
+     URL を変えるときは、contact.html の ENDPOINT と両方を直すこと。
+     ───────────────────────────────────────────── */
+  (function () {
+    var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSK2xescsWfq_oslAh5ejwUVizrOITqqHw5MEVcGFICM7nO0cKApLd8axeKwSQqzntrg/exec';
+    var TYPE = 'YouTube動画の自動運用の相談';
+
+    var form   = document.getElementById('contactForm');
+    var btn    = document.getElementById('submitBtn');
+    var status = document.getElementById('status');
+    var done   = document.getElementById('done');
+    var msg    = document.getElementById('f-message');
+    var first  = msg.value;
+    var brought = null, own = '';   // own は、訪れた人が自分で書いた文
+
+    document.getElementById('bringBtn').addEventListener('click', function () {
+      var note = document.getElementById('bringNote');
+      if (DEMO.error()) { note.textContent = '先に、デモでテーマと名前を入れてください。'; return; }
+      // 自分で書いた文は消さず、下に足す。続けて押したときは、デモの部分だけを入れかえる
+      if (msg.value !== brought) own = msg.value === first ? '' : msg.value.trim();
+      var head = own || 'YouTube動画の自動運用を、自分のチャンネルでも使ってみたいです。詳しい内容と費用を教えてください。';
+      var next = head + '\n\n' + DEMO.summary() + '\n';
+      if (next.length > msg.maxLength) { note.textContent = 'ご相談内容が長いため、入りきりませんでした。少し短くしてからお試しください。'; return; }
+      msg.value = next;
+      brought = msg.value;
+      note.textContent = '「ご相談内容」に入れました。送る前に直せます。';
+    });
+
+    function say(text, cls) {
+      status.className = 'status' + (cls ? ' ' + cls : '');
+      status.textContent = text;
+    }
+
+    /* 失敗したときだけ、直接の連絡先を組み立てて出す（収集対策） */
+    function fallback() {
+      var addr = ['stvisualrevolution', '@', 'gmail', '.', 'com'].join('');
+      status.className = 'status err';
+      status.innerHTML = '送信できませんでした。お手数ですが直接ご連絡ください → <a href="mailto:' + addr + '">' + addr + '</a>';
+    }
+
+    function firstInvalid() {
+      var els = form.querySelectorAll('input, select, textarea');
+      for (var i = 0; i < els.length; i++) if (!els[i].checkValidity()) return els[i];
+      return null;
+    }
+
+    /* 送り方の理由は contact.html の send() と同じ */
+    function send(payload) {
+      var body = JSON.stringify(payload);
+      var headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+      return fetch(ENDPOINT, { method: 'POST', headers: headers, body: body })
+        .then(function (res) { return res.json(); })
+        .catch(function () {
+          return fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: headers, body: body })
+            .then(function () { return { ok: true, opaque: true }; });
+        });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var bad = firstInvalid();
+      if (bad) {
+        say('未入力か、形の合わない項目があります。', 'err');
+        bad.focus();
+        if (bad.reportValidity) bad.reportValidity();
+        return;
+      }
+      var data = new FormData(form);
+      function v(k) { return (data.get(k) || '').toString().trim(); }
+      var payload = {
+        name: v('name'), org: v('org'), email: v('email'), type: TYPE, budget: '', when: '',
+        message: (v('channel') ? '【YouTubeチャンネル】' + v('channel') + '\n\n' : '') + v('message'),
+        website: (data.get('website') || '').toString(),
+        page: location.href
+      };
+
+      btn.disabled = true;
+      say('送信しています…');
+      send(payload).then(function (res) {
+        if (res && res.ok) {
+          form.hidden = true;
+          document.getElementById('bring').hidden = true;
+          done.setAttribute('data-shown', '1');
+          done.querySelector('h2').focus({ preventScroll: true });
+          done.scrollIntoView({ block: 'center' });
+        } else {
+          btn.disabled = false;
+          say((res && res.error) || '送信できませんでした。少し時間をおいて、もう一度お試しください。', 'err');
+        }
+      }).catch(function () { btn.disabled = false; fallback(); });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn  = document.getElementById('themeToggle');
+    var saved = null;
+    try { saved = localStorage.getItem('ledger-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    btn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      if (!cur) {
+        cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ledger-theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

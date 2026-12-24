@@ -5,6 +5,8 @@
 - 公開URL: https://stvisualrevolution-sys.github.io/portfolio/
 - 進捗ダッシュボード: https://stvisualrevolution-sys.github.io/portfolio/progress.html
 - 仕事のご相談: https://stvisualrevolution-sys.github.io/portfolio/contact.html
+- YouTube動画の自動運用のデモ: https://stvisualrevolution-sys.github.io/portfolio/youtube-auto.html
+  （架空のチャンネルで動く見本。YouTube にも AI にもつながらない。相談フォームの受け口は `contact.html` と同じ URL）
 - `index.html`（一覧）、`progress.html`（ガントチャート）、`contact.html`（依頼フォーム）。
   ビルド不要、外部依存なし。
 - `ogp.png` はSNSカード用の画像（1200x630）。

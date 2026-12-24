@@ -628,6 +628,7 @@
             <option value="">選択してください</option>
             <option>クリニックAI化パック／無料AI化診断</option>
             <option>電子手術台帳の導入相談</option>
+            <option>YouTube動画の自動運用の相談</option>
             <option>既存プロダクトの導入相談</option>
             <option>新規開発のご依頼</option>
             <option>既存システムの改修・引き継ぎ</option>
@@ -707,6 +708,7 @@
      送信先 — Google Apps Script のウェブアプリURL
      apps-script/README.md の手順でデプロイし、
      発行された .../exec の URL をここに貼る
+     （youtube-auto.html の相談フォームも同じ URL を使っている。変えるときは両方直す）
      ───────────────────────────────────────────── */
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSK2xescsWfq_oslAh5ejwUVizrOITqqHw5MEVcGFICM7nO0cKApLd8axeKwSQqzntrg/exec';
 
@@ -776,6 +778,13 @@
       title:   '電子手術台帳 — 導入のご相談',
       note:    'ご相談の種類と本文は入力済みです。お名前とメールアドレスをご記入いただければ、そのまま送信できます。施設の規模や現在の管理方法が分かると、お見積りが具体的になります。',
       message: '電子手術台帳の導入を検討しています。詳しい内容と費用を教えてください。'
+    },
+    /* 専用の相談欄は youtube-auto.html の下にある。ここは直接開かれたときのため */
+    'youtube-auto': {
+      type:    'YouTube動画の自動運用の相談',
+      title:   'YouTube動画の自動運用 — 導入のご相談',
+      note:    'ご相談の種類と本文は入力済みです。お名前とメールアドレスをご記入いただければ、そのまま送信できます。話したいテーマと、見てほしい相手が分かると、お返事が具体的になります。',
+      message: 'YouTube動画の自動運用を、自分のチャンネルでも使ってみたいです。詳しい内容と費用を教えてください。\n\n■ 話したいテーマ（分かる範囲で）：\n\n■ だれに見てほしいか：\n'
     }
   };
 
