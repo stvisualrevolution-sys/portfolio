@@ -1,83 +1,55 @@
 /* ─────────────────────────────────────────────
-   眼科の入口ページ（eye/index.html）だけで使う追加の見た目
+   目のはなし（eye/index.html）だけで使う追加の見た目
 
    土台は ../assets/article.css（色・字体・余白の決まり）。
    ここには、このページにしかない部品だけを書く。
-   色はすべて article.css の変数（--cobalt など）を使うので、
-   ライト／ダークの切り替えにそのまま追従する。
+   色はすべて article.css の変数を使うので、明るい・暗いの切り替えにそのまま追従する。
    ───────────────────────────────────────────── */
 
 /* ── 道しるべ（トップ › 眼科） ───────────────── */
-
-.trail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .2em .5em;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--f-data);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  color: var(--slate);
-}
+.trail { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .5em; margin: 0; padding: 0; list-style: none; font-size: .9rem; color: var(--slate); }
 .trail li { display: inline-flex; align-items: center; gap: .5em; min-width: 0; }
-.trail li + li::before { content: "›"; color: var(--rule); }
-.trail a { color: var(--slate); text-decoration: none; transition: color .15s; }
-.trail a:hover { color: var(--cobalt); }
-.trail a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-.trail [aria-current] { color: var(--ink-soft); }
+.trail li + li::before { content: "›"; }
+.trail a { color: inherit; text-underline-offset: .3em; }
+.band .trail { color: #D3DBFF; }
 
-/* ── 記事のカード ───────────────────────────── */
-
-.eye-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: var(--s5);
-  padding: 0 0 var(--s6);
+/* ── さがす・種類で絞る（script が作る） ─────── */
+.eye-tools { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem 0; }
+.eye-search { flex: 1 1 100%; margin-bottom: .35rem; }
+.eye-search input {
+  display: block; width: 100%; max-width: 36rem; min-height: 3.5rem; padding: .6rem 1.4rem; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--ground); color: var(--ink); font: inherit; font-size: 1.05rem; font-weight: 600;
 }
+.eye-search input::placeholder { color: var(--slate); font-weight: 500; opacity: 1; }
+.eye-search input:focus { outline: 3px solid var(--cobalt); outline-offset: 2px; border-color: var(--cobalt); }
+.eye-none { margin: 0; padding: 1rem 0 3rem; color: var(--slate); }
 
+/* スマホで「すべて」を見ているときは、新しい20本まで出して、残りはこのボタンで開く */
+.eye-more { display: none; }
+
+/* ── 解説のカード ───────────────────────────── */
+.eye-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: .5rem 0 var(--s6); }
 .eye-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-  min-width: 0;
-  padding: var(--s5);
-  border: 1px solid var(--rule);
-  background: var(--ground);
-  transition: border-color .15s, background .15s;
+  position: relative; display: flex; flex-direction: column; gap: .6rem; min-width: 0;
+  padding: 1.5rem 1.5rem 1.35rem; border-radius: 14px; background: var(--ground-sub);
+  transition: background-color .15s, color .15s;
 }
-.eye-card:hover { border-color: var(--cobalt); background: var(--ground-sub); }
-
-.eye-card .card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-}
-
-.eye-card h3 {
-  font-family: var(--f-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: .02em;
-  margin: 0;
-}
-
-.eye-card p {
-  font-size: .9rem;
-  line-height: 1.85;
-  color: var(--ink-soft);
-  margin: 0;
-  flex: 1;
-}
-
-.eye-card .entry-link { margin-top: var(--s2); }
-
-/* ── 狭い画面 ─────────────────────────────── */
+.eye-card[hidden] { display: none; }
+.eye-card .card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; }
+.eye-card .cat { order: -1; }
+.eye-card h3 { margin: 0; font-size: 1.4rem; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; text-wrap: balance; }
+.eye-card h3 small { display: block; margin-top: .15rem; font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--slate); }
+.eye-card p { margin: 0; flex: 1; font-size: .95rem; line-height: 1.8; color: var(--ink-soft); }
+/* カードのどこを押しても開く */
+.eye-card .entry-link::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.eye-card .entry-link:focus-visible { outline: none; }
+.eye-card:focus-within:has(:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.eye-card:hover { background: var(--field); }
+.eye-card:hover :is(h3, h3 small, p, .cat, .date, .entry-link) { color: #FFFFFF; }
 
 @media (max-width: 40rem) {
-  .eye-card { padding: var(--s4); }
+  .eye-card { padding: 1.25rem; }
+  .eye-cards.is-short { padding-bottom: 1.25rem; }
+  .eye-cards.is-short .is-old { display: none; }
+  .eye-cards.is-short + .eye-more { display: flex; width: 100%; border: 0; cursor: pointer; font-size: 1rem; }
 }

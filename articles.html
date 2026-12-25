@@ -17,33 +17,69 @@
 <meta name="twitter:description" content="現役眼科医が書いた、患者さん向けのやさしい解説と、眼科の知識・論文紹介、AIと技術の話。">
 <meta name="twitter:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%230B1220'/%3E%3Cpath%20d='M7%2035h9.5l4.5-14%206.5%2027%205.5-18%203.5%205h15'%20fill='none'%20stroke='%234C7BFF'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1838D8">
+<script>
+  /* 表示がちらつかないよう、保存した配色は描く前に当てる */
+  try { var t = localStorage.getItem('ledger-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 <link rel="stylesheet" href="assets/article.css">
 </head>
 <body>
 
-<div class="wrap">
+<div class="wrap is-wide">
 
-  <header class="page-head">
-    <div class="topline">
-      <p class="eyebrow">Clinical AI Implementation — Articles</p>
-      <div class="top-actions">
-        <a class="back-link" href="./">← 実装事例一覧</a>
-        <a class="back-link cta" href="contact.html">仕事の相談 →</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える">◐ THEME</button>
+  <header class="page-head band">
+    <div class="bar">
+      <a class="home" href="./" aria-label="トップページへ"><svg class="c-mark" viewBox="0 0 50 50" aria-hidden="true"><path d="M49.495 20A25 25 0 1 0 49.495 30L39.142 30A15 15 0 1 1 39.142 20Z"/></svg></a>
+      <nav aria-label="ページの案内">
+        <a href="articles.html" aria-current="page">記事</a>
+        <a href="eye/">眼科</a>
+        <a href="progress.html">進捗</a>
+        <a href="contact.html">仕事の相談</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button>
+    </div>
+    <div class="band-grid">
+      <div>
+        <h1 class="page-title">記事</h1>
+        <p class="page-lede">現役の眼科医が書いている読みものです。患者さんに向けたやさしい解説、眼科の知識や論文の紹介、それに医療の現場でAIをどう使っているかの話を置いています。特定の患者さんの情報は一切扱いません。</p>
       </div>
     </div>
-    <h1 class="page-title">記事</h1>
-    <p class="page-lede">現役の眼科医が書いている読みものです。患者さんに向けたやさしい解説、眼科の知識や論文の紹介、それに医療の現場でAIをどう使っているかの話を置いています。特定の患者さんの情報は一切扱いません。</p>
   </header>
 
-  <nav class="filters" aria-label="分類で絞り込む">
-    <span class="filters-label">Filter</span>
-    <button class="chip" aria-pressed="true"  data-cat="all">すべて</button>
-    <button class="chip" aria-pressed="false" data-cat="patient">患者さん向け</button>
-    <button class="chip" aria-pressed="false" data-cat="know">眼科の知識</button>
-    <button class="chip" aria-pressed="false" data-cat="ai">AI・技術</button>
-    <button class="chip" aria-pressed="false" data-cat="misc">雑記</button>
-  </nav>
+  <!-- ══ 目の説明ページへの入り口 ══════════
+       本数・種類・新しい解説は eye/index.html の一覧がもと。開いたときに読みなおして自動でそろえる -->
+  <section class="eye-door" aria-labelledby="door-title">
+    <div class="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M49.875 22.5A25 25 0 1 0 49.875 27.5L45.851 27.5A21 21 0 1 1 45.851 22.5Z"/></svg><p><b data-eye-count>73</b><span>本</span></p></div>
+    <div class="door-main">
+      <h2 id="door-title">患者さん向けの目の説明ページ</h2>
+      <p>目の病気、検査、治療、目薬のこと。患者さんとご家族に向けて、やさしくまとめています。</p>
+      <div class="door-cats" id="doorCats">
+          <a class="chip" href="eye/#surface" data-id="surface">黒目・白目と目の表面<span class="n">11</span></a>
+          <a class="chip" href="eye/#lids" data-id="lids">まぶた・涙・目のまわり<span class="n">10</span></a>
+          <a class="chip" href="eye/#glaucoma" data-id="glaucoma">緑内障<span class="n">7</span></a>
+          <a class="chip" href="eye/#retina" data-id="retina">目の奥（網膜など）<span class="n">13</span></a>
+          <a class="chip" href="eye/#child" data-id="child">子どもの目と近視<span class="n">9</span></a>
+          <a class="chip" href="eye/#vision" data-id="vision">見え方の変化と目の疲れ<span class="n">6</span></a>
+          <a class="chip" href="eye/#exam" data-id="exam">検査を受けるとき<span class="n">6</span></a>
+          <a class="chip" href="eye/#other" data-id="other">そのほか<span class="n">11</span></a>
+      </div>
+      <a class="btn" href="eye/">すべての解説を見る</a>
+    </div>
+    <div class="door-new">
+      <h3>新しい解説</h3>
+      <ul id="doorNew">
+            <li><a href="https://glaucoma-migs-patient-guide.vercel.app/" target="_blank" rel="noopener">緑内障の小さな手術</a></li>
+            <li><a href="https://hypertension-eye-patient-guide.vercel.app/" target="_blank" rel="noopener">血圧が高いと、目も調べる？</a></li>
+            <li><a href="https://exercise-cataract-patient-guide.vercel.app/" target="_blank" rel="noopener">体を動かす習慣と、白内障の関係</a></li>
+            <li><a href="https://metamorphopsia-patient-guide.vercel.app/" target="_blank" rel="noopener">線がゆがんで見えるとき</a></li>
+            <li><a href="https://atropine-trial-patient-guide.vercel.app/" target="_blank" rel="noopener">子どもの近視、薄い目薬の試験から</a></li>
+            <li><a href="https://diabetes-eye-visit-patient-guide.vercel.app/" target="_blank" rel="noopener">糖尿病の人の眼科の通い方</a></li>
+            <li><a href="https://postop-eyedrops-patient-guide.vercel.app/" target="_blank" rel="noopener">手術のあとの目薬</a></li>
+            <li><a href="https://both-eyes-cataract-patient-guide.vercel.app/" target="_blank" rel="noopener">白内障の手術、両目は同じ日？</a></li>
+      </ul>
+    </div>
+  </section>
 
   <main>
 
@@ -61,6 +97,15 @@
       <div class="section-head">
         <h2>これまでの記事</h2><span class="count">1</span><span class="fill"></span>
       </div>
+
+      <nav class="filters" aria-label="分類で絞り込む">
+        <span class="filters-label">分類</span>
+        <button class="chip" aria-pressed="true"  data-cat="all">すべて</button>
+        <button class="chip" aria-pressed="false" data-cat="patient">患者さん向け</button>
+        <button class="chip" aria-pressed="false" data-cat="know">眼科の知識</button>
+        <button class="chip" aria-pressed="false" data-cat="ai">AI・技術</button>
+        <button class="chip" aria-pressed="false" data-cat="misc">雑記</button>
+      </nav>
 
       <article class="entry" data-cat="patient">
         <div class="entry-meta">
@@ -87,6 +132,24 @@
 
 </div>
 
+<script src="assets/eye-pages.js"></script>
+<script>
+  /* 目の説明ページの本数・種類・新しい解説を、いちばん新しい一覧にそろえる。読めなければ書いてある控えのまま */
+  EyePages.load('eye/index.html').then(function (list) {
+    document.querySelector('[data-eye-count]').textContent = list.length;
+    EyePages.cats.forEach(function (c) {
+      var n = document.querySelector('#doorCats [data-id="' + c.id + '"] .n');
+      if (n) n.textContent = list.filter(function (p) { return p.cat === c.id; }).length;
+    });
+    var ul = document.getElementById('doorNew');
+    ul.textContent = '';
+    list.slice(0, 8).forEach(function (p) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.name;
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }).catch(function () {});
+</script>
 <script>
   (function () {
     var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));

@@ -205,7 +205,33 @@
     @keyframes focus-in { from { filter: blur(18px); opacity: .25; } to { filter: blur(0); opacity: 1; } }
   }
 
-  /* ── いますぐ触れる5つ ── */
+  /* ── 目の説明ページ ── */
+  .eyes { background: var(--ground-sub); padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+  .eyes-head { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3.75rem); }
+  .eyes-head p { max-width: 40em; word-break: auto-phrase; }
+  .eyes-head h2 + p { margin-top: 1rem; color: var(--ink-soft); }
+  .ring { position: relative; width: clamp(10rem, 19vw, 16rem); aspect-ratio: 1; flex: none; }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--field); }
+  .ring p { position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; align-content: center; flex-wrap: wrap; font-weight: 800; line-height: 1; }
+  .ring b { font-size: clamp(3.4rem, 6.6vw, 5.5rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .ring span { font-size: clamp(1rem, 1.8vw, 1.5rem); margin-left: .15em; }
+  .eyes-cats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+  .eyes-cats .chip { text-decoration: none; line-height: 1.4; }
+  .chip .n { font-size: .88em; color: var(--slate); font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] .n { color: inherit; }
+  /* 名前の視力検査表。上ほど新しく、大きい */
+  .wall { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.6rem; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.45; letter-spacing: -.015em; }
+  .wall a { word-break: auto-phrase; text-decoration: none; transition: filter .3s, opacity .3s, color .16s; }
+  .wall a:hover { color: var(--cobalt); text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .2em; }
+  .wall .w-a { font-size: clamp(1.6rem, 3.6vw, 2.9rem); letter-spacing: -.03em; }
+  .wall .w-b { font-size: clamp(1.3rem, 2.4vw, 1.9rem); letter-spacing: -.025em; }
+  .wall .w-c { font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
+  .wall .w-d { font-size: 1.02rem; font-weight: 700; }
+  .wall .on { color: var(--cobalt); }
+  .wall .off { filter: blur(4px); opacity: .45; pointer-events: none; }
+  .eyes .actions { margin-top: clamp(2rem, 4vw, 3rem); }
+
+  /* ── まず見てほしい6つ ── */
   .sec-title { font-size: clamp(2.1rem, 5.2vw, 4rem); font-weight: 900; line-height: 1.2; letter-spacing: -.03em; }
   .cases { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
   .cases-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3.5rem, 6.5vw, 6rem) clamp(1.5rem, 3vw, 2.75rem); margin-top: clamp(2rem, 4vw, 3.25rem); }
@@ -219,8 +245,9 @@
   .case-pic img { position: absolute; left: 8%; top: 11%; width: 100%; height: auto; max-width: none; border-radius: 10px 0 0 0; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
   .case-pic.fit img { inset: 0; margin: auto; width: 86%; border-radius: 10px; }
   .case-pic.whole img { width: 92%; }
+  .case-pic.full img { inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
   .case-pic:hover img { transform: translate(-1.6%, -1.6%); }
-  .case-pic.fit:hover img { transform: scale(1.025); }
+  .case-pic:is(.fit, .full):hover img { transform: scale(1.025); }
 
   .case-state { display: flex; align-items: center; gap: .55em; font-size: .88rem; font-weight: 600; color: var(--live); line-height: 1.5; }
   .case h3 { margin-top: .5rem; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.3; letter-spacing: -.02em; }
@@ -230,6 +257,7 @@
   .price b { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.4; color: var(--ink); font-variant-numeric: tabular-nums; }
   .price b small { font-size: .55em; font-weight: 600; letter-spacing: 0; margin-left: .15em; }
   .case .actions { margin-top: 1.5rem; }
+  .price, .case-note { word-break: auto-phrase; }
   .case-note { margin-top: .9rem; font-size: .86rem; line-height: 1.75; color: var(--slate); }
 
   .points { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
@@ -335,6 +363,11 @@
   }
   @media (max-width: 44rem) {
     .case { grid-column: 1 / -1; }
+    .eyes-head { flex-direction: column; align-items: flex-start; }
+    .wall { gap: .3rem 1.1rem; }
+    /* スマホでは、選んだ種類だけを出す。「すべて」のときは新しい22本まで */
+    .js .wall .off, .js .wall:not(.is-picked) .w-d { display: none; }
+    .eyes .actions .btn { flex: 1 1 100%; }
     .notice .inner { flex-direction: column; }
     .notice-more { display: none; }
     .bar { gap: .75rem; font-size: .92rem; }
@@ -412,10 +445,116 @@
 </header>
 
 <main>
-  <!-- ══ 注目の5つ ══════════════════════════ -->
+  <!-- ══ 目の説明ページ ══════════════════════
+       名前・種類・本数は eye/index.html の一覧がもと。開いたときに読みなおして自動でそろえるので、
+       毎晩ページが増えても、ここは手で直さなくてよい（下の名前は、読めなかったときの控え）
+  ══════════════════════════════════════ -->
+  <section class="eyes" id="eyes" aria-labelledby="eyes-title">
+    <div class="inner">
+      <div class="eyes-head">
+        <div class="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M49.875 22.5A25 25 0 1 0 49.875 27.5L45.851 27.5A21 21 0 1 1 45.851 22.5Z"/></svg><p><b data-eye-count>73</b><span>本</span></p></div>
+        <div>
+          <h2 class="sec-title" id="eyes-title"><span class="nb">患者さん向けの</span><span class="nb">目の説明ページ</span></h2>
+          <p>目の病気、検査、治療、目薬のこと。患者さんとご家族に向けて、学会のガイドラインや研究をもとに、やさしくまとめています。</p>
+        </div>
+      </div>
+      <div class="eyes-cats" id="eyeCats" role="group" aria-label="種類を選ぶ">
+          <a class="chip" href="eye/#surface" data-id="surface">黒目・白目と目の表面<span class="n">11</span></a>
+          <a class="chip" href="eye/#lids" data-id="lids">まぶた・涙・目のまわり<span class="n">10</span></a>
+          <a class="chip" href="eye/#glaucoma" data-id="glaucoma">緑内障<span class="n">7</span></a>
+          <a class="chip" href="eye/#retina" data-id="retina">目の奥（網膜など）<span class="n">13</span></a>
+          <a class="chip" href="eye/#child" data-id="child">子どもの目と近視<span class="n">9</span></a>
+          <a class="chip" href="eye/#vision" data-id="vision">見え方の変化と目の疲れ<span class="n">6</span></a>
+          <a class="chip" href="eye/#exam" data-id="exam">検査を受けるとき<span class="n">6</span></a>
+          <a class="chip" href="eye/#other" data-id="other">そのほか<span class="n">11</span></a>
+      </div>
+      <div class="wall" id="eyeWall">
+          <a class="w-a" href="https://glaucoma-migs-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">緑内障の小さな手術</a>
+          <a class="w-a" href="https://hypertension-eye-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">血圧が高いと、目も調べる？</a>
+          <a class="w-a" href="https://exercise-cataract-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="vision">体を動かす習慣と、白内障の関係</a>
+          <a class="w-b" href="https://metamorphopsia-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">線がゆがんで見えるとき</a>
+          <a class="w-b" href="https://atropine-trial-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">子どもの近視、薄い目薬の試験から</a>
+          <a class="w-b" href="https://diabetes-eye-visit-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">糖尿病の人の眼科の通い方</a>
+          <a class="w-b" href="https://postop-eyedrops-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">手術のあとの目薬</a>
+          <a class="w-b" href="https://both-eyes-cataract-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="vision">白内障の手術、両目は同じ日？</a>
+          <a class="w-b" href="https://contact-lens-types-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">コンタクトの種類の選び方</a>
+          <a class="w-c" href="https://red-eye-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">目が赤いとき</a>
+          <a class="w-c" href="https://glaucoma-results-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">緑内障の検査結果の受けとめ方</a>
+          <a class="w-c" href="https://dryeye-drops-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">ドライアイの目薬、続ける？</a>
+          <a class="w-c" href="https://shingles-eye-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">帯状疱疹と目</a>
+          <a class="w-c" href="https://myopia-surgery-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">近視の手術</a>
+          <a class="w-c" href="https://photopsia-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">光視症</a>
+          <a class="w-c" href="https://hyperopia-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">遠視</a>
+          <a class="w-c" href="https://fundus-exam-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="exam">眼底検査の受け方</a>
+          <a class="w-c" href="https://after-cataract-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="vision">後発白内障とレーザー治療</a>
+          <a class="w-c" href="https://pinguecula-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">瞼裂斑</a>
+          <a class="w-c" href="https://glaucoma-surgery-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">緑内障の手術</a>
+          <a class="w-c" href="https://eye-drops-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">目薬の正しいさし方</a>
+          <a class="w-c" href="https://child-vision-test-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">子どもの視力検査の受け方</a>
+          <a class="w-d" href="https://conjunctivochalasis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">結膜弛緩症</a>
+          <a class="w-d" href="https://iol-choice-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="vision">白内障の眼内レンズの選び方</a>
+          <a class="w-d" href="https://macular-hole-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">黄斑円孔</a>
+          <a class="w-d" href="https://astigmatism-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">乱視</a>
+          <a class="w-d" href="https://scleritis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">強膜炎</a>
+          <a class="w-d" href="https://entropion-ectropion-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">眼瞼内反症・外反症</a>
+          <a class="w-d" href="https://punctal-plug-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">涙点プラグ</a>
+          <a class="w-d" href="https://glaucoma-laser-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">緑内障のレーザー治療</a>
+          <a class="w-d" href="https://diabetic-macular-edema-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">糖尿病黄斑浮腫</a>
+          <a class="w-d" href="https://retinal-artery-occlusion-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">網膜動脈閉塞症</a>
+          <a class="w-d" href="https://blepharospasm-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">眼瞼けいれん</a>
+          <a class="w-d" href="https://color-vision-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="exam">色覚異常</a>
+          <a class="w-d" href="https://eye-injury-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="other">目の外傷</a>
+          <a class="w-d" href="https://optic-neuritis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">視神経炎</a>
+          <a class="w-d" href="https://cscr-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">中心性漿液性脈絡網膜症</a>
+          <a class="w-d" href="https://thyroid-eye-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">甲状腺眼症</a>
+          <a class="w-d" href="https://eye-pressure-test-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="exam">眼圧検査の受け方</a>
+          <a class="w-d" href="https://oct-exam-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="exam">OCT検査の受け方</a>
+          <a class="w-d" href="https://keratoconus-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">円錐角膜</a>
+          <a class="w-d" href="https://uveitis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">ぶどう膜炎</a>
+          <a class="w-d" href="https://open-angle-glaucoma-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">開放隅角緑内障</a>
+          <a class="w-d" href="https://child-myopia-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">子どもの近視と進行抑制</a>
+          <a class="w-d" href="https://epiphora-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">涙道の病気（流涙症）</a>
+          <a class="w-d" href="https://pterygium-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">翼状片</a>
+          <a class="w-d" href="https://eye-strain-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="vision">眼精疲労</a>
+          <a class="w-d" href="https://contact-lens-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">コンタクトレンズの正しい使い方</a>
+          <a class="w-d" href="https://subconj-hemorrhage-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">白目の出血（結膜下出血）</a>
+          <a class="w-d" href="https://mydriasis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="exam">瞳を広げる目薬の検査</a>
+          <a class="w-d" href="https://epiretinal-membrane-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">黄斑上膜</a>
+          <a class="w-d" href="https://visual-field-test-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="exam">視野検査の受け方</a>
+          <a class="w-d" href="https://ptosis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">眼瞼下垂</a>
+          <a class="w-d" href="https://eye-allergy-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">アレルギー性結膜炎</a>
+          <a class="w-d" href="https://lattice-tear-rd-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">網膜格子状変性・網膜裂孔・網膜剥離</a>
+          <a class="w-d" href="https://meibomian-blockage-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">マイボーム腺詰まり</a>
+          <a class="w-d" href="https://meibomian-expression-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">マイボーム腺圧出</a>
+          <a class="w-d" href="https://meibomian-infarct-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">マイボーム腺梗塞</a>
+          <a class="w-d" href="https://amblyopia-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">弱視と子どもの視力の育ち</a>
+          <a class="w-d" href="https://child-strabismus-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">子どもの斜視</a>
+          <a class="w-d" href="https://anti-vegf-injection-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">目の中への注射（抗VEGF薬）</a>
+          <a class="w-d" href="https://myopia-control-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="child">近視の進行と対策</a>
+          <a class="w-d" href="https://glaucoma-drops-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">緑内障の点眼治療</a>
+          <a class="w-d" href="https://stye-chalazion-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="lids">ものもらい（麦粒腫・霰粒腫）</a>
+          <a class="w-d" href="https://retinal-vein-occlusion-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">網膜静脈閉塞症</a>
+          <a class="w-d" href="https://presbyopia-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="vision">老眼・老視</a>
+          <a class="w-d" href="https://conjunctivitis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">結膜炎・はやり目</a>
+          <a class="w-d" href="https://dry-eye-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">ドライアイ</a>
+          <a class="w-d" href="https://diabetic-retinopathy-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">糖尿病網膜症</a>
+          <a class="w-d" href="https://keratitis-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="surface">感染性角膜炎</a>
+          <a class="w-d" href="https://floaters-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="retina">飛蚊症</a>
+          <a class="w-d" href="https://angle-closure-patient-guide.vercel.app/" target="_blank" rel="noopener" data-cat="glaucoma">狭隅角と急性緑内障発作</a>
+          <a class="w-d" href="https://naion-patient-guide.vercel.app" target="_blank" rel="noopener" data-cat="retina">マンジャロと目のはなし</a>
+      </div>
+      <div class="actions">
+        <a class="btn btn-main" href="eye/">すべての解説を見る</a>
+        <a class="btn btn-line" href="https://eye-patient-guide.vercel.app/" target="_blank" rel="noopener">患者さんに渡せる種類別の一覧 <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <!-- ══ 目の説明ページ ここまで ══ -->
+
+  <!-- ══ 注目の6つ ══════════════════════════ -->
   <section class="cases" aria-labelledby="cases-title">
     <div class="inner">
-      <h2 class="sec-title" id="cases-title">まず見てほしい5つ</h2>
+      <h2 class="sec-title" id="cases-title">まず見てほしい6つ</h2>
       <div class="cases-grid">
         <article class="case wide" aria-labelledby="yosou-title">
           <a class="case-pic whole" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener" style="--p:#FF6A2B" tabindex="-1" aria-hidden="true"><img src="assets/top/yosou.webp" alt="" width="1300" height="967" loading="lazy" decoding="async"></a>
@@ -434,6 +573,30 @@
             <div class="actions">
               <a class="btn btn-main" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener">サイトを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
             </div>
+          </div>
+        </article>
+        <article class="case wide flip" aria-labelledby="kartepaste-title">
+          <a class="case-pic full" href="https://miyakonojohn.com/kartepaste/" target="_blank" rel="noopener" style="--p:#1838D8" tabindex="-1" aria-hidden="true"><img src="assets/top/kartepaste.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async"></a>
+          <div class="case-text">
+            <p class="case-state"><span class="dot live"></span>App Storeで配信中 — iPhoneアプリ</p>
+            <h3 id="kartepaste-title">KartePaste</h3>
+            <p class="case-lead">
+          医師・医療従事者のための、記録づくりを助けるアプリです。
+          診察の会話をiPhoneで録音して文字に起こし、「SOAPにする」を押すと、<strong><span class="nb">S・O・A・P</span>に分けた下書き</strong>になります。
+          できた下書きは、自分で確かめて直してからカルテへ。
+            </p>
+            <p class="price"><b>アプリ本体 無料</b>KartePaste Pro 月額 9,980円（税込） ／ 最初の3日間は無料、その後は自動更新<br>お試しパック 110円（税込・クラウドの処理用）<br>iPhoneの中だけで処理する無料モードは、課金なし</p>
+            <div class="points">
+            <details><summary>AIが作るのは、下書きまで<span class="plus" aria-hidden="true"></span></summary><p>音声認識や整形には、誤りや抜けが出ることがあります。内容の確認と修正、確定は、必ず自分で行ってください。</p></details>
+            <details><summary>iPhoneの中だけで処理する、無料モード<span class="plus" aria-hidden="true"></span></summary><p>文字起こしも整形もiPhoneの中で行い、AIの処理のためにデータを外部へ送りません。患者さんの情報を外に出したくないときは、こちらがおすすめです。初回にAIのモデル（約626MBと約2.6GB）をダウンロードします。iPhone 15 Pro 以降を推奨します。</p></details>
+            <details><summary>クラウドのAIへは、同意してから送る<span class="plus" aria-hidden="true"></span></summary><p>クラウドのモードでは、文字起こしと整形のために、音声や文章をGoogleやGroqなど外部の事業者へ送ります。送る前に、送る情報、送り先、処理される地域を画面に示し、同意していない送り先には送りません。日本国外で処理されることもあるので、どのモードを使うかは、所属先の規程に従って選んでください。</p></details>
+            <details><summary>できた文章を、PCのカルテ欄へ<span class="plus" aria-hidden="true"></span></summary><p>別売の受信デバイスを使うと、iPhoneから送った文章がWindows PCのカルテ欄に入力されます。同じWi-Fiの中なら、無料ソフト「ClipboardBridge」で、コピーした文章をPCへ送れます。PC側の設定が必要で、電子カルテの製品ごとの動作は保証していません。</p></details>
+            </div>
+            <div class="actions">
+              <a class="btn btn-main" href="https://apps.apple.com/jp/app/id6776861596" target="_blank" rel="noopener">App Storeで見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+              <a class="btn btn-line" href="https://miyakonojohn.com/kartepaste/" target="_blank" rel="noopener">KartePasteの専用ページ <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            </div>
+            <p class="case-note">iOS 17.0以上 ／ 医療機器ではありません ／ 患者さんなどの会話を録音するときは、事前に同意を得てください</p>
           </div>
         </article>
         <article class="case" aria-labelledby="drreply-title">
@@ -636,14 +799,17 @@
         <details class="entry" id="w-kartepaste" data-cat="med">
           <summary>
             <span class="entry-title">KartePaste</span>
-            <span class="entry-one">診察中の会話を録音して、カルテの形に整えて貼り付ける</span>
-            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.07.09</span></span>
+            <span class="entry-one">診察の会話を録音して、SOAPの下書きにするiPhoneアプリ</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>配信中</span><span class="date">2026.07.09</span></span>
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <div class="entry-body">
-          <p class="entry-sum">診察中の会話をiPhoneで録音し、文字起こしからSOAP形式への整形までを端末内で完結させ、PC側のカルテ画面へ貼り付ける仕組み。iOSアプリ・中継サーバ・BLE小型デバイス・Windows常駐ツールの4つで構成される。音声を外部に送らない設計。</p>
-          <div class="tags"><span class="tag">SwiftUI</span><span class="tag">MLX / Gemma</span><span class="tag">Cloudflare Workers</span><span class="tag">BLE</span><span class="tag">ESP32-S3</span></div>
+          <img class="entry-pic" src="assets/top/kartepaste.webp" alt="KartePasteの紹介の絵。S・O・A・Pの4つの文字" width="720" height="720" loading="lazy" decoding="async">
+          <p class="entry-sum">診察の会話をiPhoneで録音して文字に起こし、SOAP形式の下書きにする、記録づくりを助けるアプリ。iPhoneの中だけで処理する無料モードと、同意のうえで外部のクラウドのAIに送るモードがある。できた文章は、別売の受信デバイスなどでWindows PCへ送れる。App Storeで配信中（本体無料・アプリ内課金あり）。医療機器ではない。</p>
+          <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Whisper</span><span class="tag">Qwen3.5</span><span class="tag">Cloudflare Workers</span><span class="tag">BLE</span><span class="tag">ESP32-S3</span></div>
           <div class="entry-links">
+            <a class="entry-link" href="https://apps.apple.com/jp/app/id6776861596" target="_blank" rel="noopener">App Storeで見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-link" href="https://miyakonojohn.com/kartepaste/" target="_blank" rel="noopener">専用ページ <span role="img" aria-label="新しいタブで開きます">↗</span></a>
             <a class="entry-ask" href="contact.html?type=kartepaste#form">導入について相談する <span aria-hidden="true">→</span></a>
           </div>
           </div>
@@ -1149,6 +1315,7 @@
   </div>
 </footer>
 
+<script src="assets/eye-pages.js"></script>
 <script>
   (function () {
     var root = document.documentElement;
@@ -1389,6 +1556,58 @@
     if (window.ResizeObserver) new ResizeObserver(paint).observe(chart); else window.addEventListener('resize', paint);
 
     if (location.hash) openHash();
+  })();
+
+
+
+  /* ── 目の説明ページ：種類を選ぶと、そこだけピントが合う ── */
+  (function () {
+    var wall = document.getElementById('eyeWall'), cats = document.getElementById('eyeCats');
+    function size(i) { return i < 3 ? 'a' : i < 9 ? 'b' : i < 22 ? 'c' : 'd'; }
+    function pick(id) {
+      wall.classList.toggle('is-picked', id !== 'all');
+      Array.prototype.forEach.call(wall.children, function (a) {
+        var on = id === 'all' || a.dataset.cat === id;
+        a.classList.toggle('on', on && id !== 'all');
+        a.classList.toggle('off', !on);
+        if (on) { a.removeAttribute('tabindex'); a.removeAttribute('aria-hidden'); }
+        else { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+      });
+      Array.prototype.forEach.call(cats.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
+    }
+    function buttons(count) {
+      cats.textContent = '';
+      [{ id: 'all', name: 'すべて' }].concat(EyePages.cats).forEach(function (c) {
+        if (!count[c.id]) return;
+        var b = document.createElement('button'), n = document.createElement('span');
+        b.type = 'button'; b.className = 'chip'; b.dataset.id = c.id; b.textContent = c.name;
+        n.className = 'n'; n.textContent = count[c.id]; b.appendChild(n);
+        b.addEventListener('click', function () { pick(b.getAttribute('aria-pressed') === 'true' ? 'all' : c.id); });
+        cats.appendChild(b);
+      });
+    }
+    function tally(rows) {
+      var count = { all: rows.length };
+      rows.forEach(function (r) { count[r.cat] = (count[r.cat] || 0) + 1; });
+      return count;
+    }
+    buttons(tally(Array.prototype.map.call(wall.children, function (a) { return { cat: a.dataset.cat }; })));
+    pick('all');
+    // いちばん新しい一覧に読みなおす。読めなければ、書いてある控えのまま
+    EyePages.load('eye/index.html').then(function (list) {
+      var chosen = cats.querySelector('[aria-pressed="true"]').dataset.id;
+      var same = list.length === wall.children.length && list.every(function (p, i) { return wall.children[i].getAttribute('href') === p.url; });
+      if (same) return;
+      wall.textContent = '';
+      list.forEach(function (p, i) {
+        var a = document.createElement('a');
+        a.className = 'w-' + size(i); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.cat = p.cat; a.textContent = p.name;
+        wall.appendChild(a);
+      });
+      document.querySelector('[data-eye-count]').textContent = list.length;
+      var count = tally(list);
+      buttons(count); pick(count[chosen] ? chosen : 'all');
+    }).catch(function () {});
   })();
 </script>
 </body>
