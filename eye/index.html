@@ -836,7 +836,7 @@
     });
     var search = document.createElement('div');
     search.className = 'eye-search';
-    search.innerHTML = '<input type="search" id="eyeSearch" aria-label="病名や症状でさがす" placeholder="病名や症状でさがす（例：近視、見えにくい）" autocomplete="off">';
+    search.innerHTML = '<input type="search" id="eyeSearch" aria-label="病名や症状でさがす" placeholder="病名や症状でさがす（例：近視、充血）" autocomplete="off">';
     box.appendChild(search);
     var input = search.firstChild, chips = [];
     [{ id: 'all', name: 'すべて' }].concat(EyePages.cats).forEach(function (c) {
