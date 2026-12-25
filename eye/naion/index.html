@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マンジャロと目のはなし — 患者さま向け資料</title>
+  <meta name="description" content="マンジャロなどGLP-1のお薬と目の病気NAION（非動脈炎性前部虚血性視神経症）について、最新の研究と公的機関の判断をもとに、患者さん向けにやさしくまとめた説明資料です。">
+  <meta property="og:title" content="マンジャロと目のはなし">
+  <meta property="og:description" content="マンジャロなどGLP-1のお薬と目の病気NAIONについて、患者さん向けにやさしくまとめた説明資料">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://stvisualrevolution-sys.github.io/portfolio/eye/naion/">
+  <meta property="og:url" content="https://stvisualrevolution-sys.github.io/portfolio/eye/naion/">
+  <meta property="og:image" content="https://stvisualrevolution-sys.github.io/portfolio/eye/naion/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="マンジャロと目のはなし — GLP-1のお薬と目の病気NAIONについての患者さま向け資料">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="マンジャロと目のはなし — GLP-1のお薬と目の病気NAIONについての患者さま向け資料">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --surface-soft: #ECF2F0;
+      --ink: #24383A;
+      --muted: #5B6F6F;
+      --accent: #1E6E78;
+      --accent-ink: #175A63;
+      --accent-soft: #DFEBEA;
+      --alert: #A44A22;
+      --alert-ink: #8C3E1B;
+      --alert-bg: #FAEDE4;
+      --alert-border: #E7C9B2;
+      --line: #D9E2DF;
+      --ok: #3A7A4E;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131F1E;
+        --surface: #1B2A29;
+        --surface-soft: #203230;
+        --ink: #E3EEEC;
+        --muted: #9BB1AE;
+        --accent: #66BAB6;
+        --accent-ink: #8ACFCB;
+        --accent-soft: #1E3A3B;
+        --alert: #E09468;
+        --alert-ink: #ECAB84;
+        --alert-bg: #372317;
+        --alert-border: #5A3A28;
+        --line: #2E4340;
+        --ok: #7FBF95;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-size: 17px;
+      line-height: 1.95;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 41rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1, h2, h3 {
+      font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    h1 { font-size: 1.75rem; font-weight: 700; margin: 0.75rem 0 0; }
+    h2 {
+      font-size: 1.3rem; font-weight: 700;
+      margin: 3.25rem 0 1rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 0.6em; height: 0.6em;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 0.5em;
+    }
+    p { margin: 0.9em 0; }
+    strong { font-weight: 700; }
+
+    .eyebrow {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline;
+      font-size: 0.82rem; color: var(--muted); letter-spacing: 0.06em;
+    }
+    .eyebrow .tag {
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.05rem 0.7rem;
+      font-weight: 500;
+    }
+    .lead { color: var(--muted); margin-top: 1rem; }
+
+    .keypoints {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem;
+      margin: 1.75rem 0 0;
+    }
+    .keypoints .kp-title {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 700; color: var(--accent-ink);
+      font-size: 1rem; margin-bottom: 0.6rem;
+    }
+    .keypoints ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+    .keypoints li { padding-left: 1.6em; position: relative; }
+    .keypoints li::before {
+      content: "✓";
+      position: absolute; left: 0.2em; top: 0;
+      color: var(--ok); font-weight: 700;
+    }
+
+    .timeline { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+    .timeline li {
+      position: relative;
+      padding: 0 0 1.9rem 1.9rem;
+      border-left: 2px solid var(--line);
+      margin-left: 0.5rem;
+    }
+    .timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute; left: -8px; top: 0.4em;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+    .timeline .t-date {
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--accent-ink); letter-spacing: 0.05em;
+    }
+    .timeline .t-head {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 700; font-size: 1.05rem;
+      margin: 0.1rem 0 0.3rem;
+    }
+    .timeline p { margin: 0.3em 0; }
+
+    .figure {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.5rem 1.5rem 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .figure .f-title {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 700; font-size: 1.05rem;
+      margin-bottom: 1.1rem;
+    }
+    .f-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.8rem 0;
+    }
+    .f-row + .f-row { border-top: 1px dashed var(--line); }
+    .f-label { flex: 1 1 9rem; font-size: 0.95rem; }
+    .f-num {
+      font-size: 1.9rem; font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-ink);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .f-num small { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+    .f-dots { display: flex; gap: 5px; }
+    .f-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .f-note { font-size: 0.85rem; color: var(--muted); margin-top: 0.9rem; }
+
+    .callout {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.2rem 0;
+      font-size: 0.97rem;
+    }
+
+    .alert-card {
+      background: var(--alert-bg);
+      border: 1.5px solid var(--alert-border);
+      border-radius: 14px;
+      padding: 1.5rem 1.6rem;
+      margin: 1.5rem 0;
+    }
+    .alert-card h3 {
+      color: var(--alert-ink);
+      font-size: 1.2rem; margin: 0 0 0.8rem;
+    }
+    .alert-card ul { margin: 0.5rem 0; padding-left: 1.4em; }
+    .alert-card li { margin: 0.4rem 0; }
+    .alert-card .a-do {
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px dashed var(--alert-border);
+      font-weight: 700; color: var(--alert-ink);
+    }
+
+    .qa { margin: 1.5rem 0; }
+    .qa dt {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 700;
+      margin: 1.6rem 0 0.4rem;
+      padding-left: 2em;
+      position: relative;
+    }
+    .qa dt::before {
+      content: "Q";
+      position: absolute; left: 0; top: 0.1em;
+      width: 1.5em; height: 1.5em;
+      display: grid; place-items: center;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 50%;
+      font-size: 0.85em;
+      line-height: 1;
+    }
+    .qa dd { margin: 0 0 0 2em; }
+
+    .related {
+      margin: 3rem 0 0;
+    }
+    .related h2 { margin-top: 0; }
+    .related-list {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .related-list li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+    }
+    .related-list a {
+      color: var(--accent-ink);
+      font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      display: block;
+      line-height: 1.6;
+    }
+    .related-list a:hover,
+    .related-list a:focus-visible { text-decoration: underline; }
+    .related-list .r-desc {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .related-sub { font-size: 1rem; margin: 1.75rem 0 0.7rem; }
+    .related-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .related-chips a {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+      color: var(--accent-ink);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+    .related-chips a:hover,
+    .related-chips a:focus-visible { background: var(--accent-soft); }
+    .related-go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+    .related-all {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      padding: 0.65rem 1.15rem;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .related-all:hover,
+    .related-all:focus-visible { text-decoration: underline; }
+    .related-all.is-sub { background: transparent; color: var(--accent-ink); }
+
+    details.refs {
+      margin: 3rem 0 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 0.9rem 1.3rem;
+      font-size: 0.85rem;
+    }
+    details.refs summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    details.refs ol { padding-left: 1.4em; margin: 0.8rem 0 0.3rem; }
+    details.refs li { margin: 0.55rem 0; line-height: 1.7; }
+    details.refs a { color: var(--accent-ink); word-break: break-all; }
+
+    .foot {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      h1 { font-size: 1.5rem; }
+      .f-row { flex-wrap: wrap; }
+    }
+    @media print {
+      body { background: #fff; color: #1a2b2d; }
+      .page { max-width: none; padding: 0; }
+      details.refs, .related { display: none; }
+    }
+  </style>
+<!-- site-nav:style:start -->
+<style>
+  /* 説明ページどうしの案内（ほかの説明ページと同じ見た目。リンク先はポートフォリオ） */
+  .sn-top { position: relative; z-index: 10; background: var(--surface, #FFFFFF); border-bottom: 1px solid var(--line, #D9E2DF);
+    font-size: 0.95rem; line-height: 1.6; }
+  .sn-bar { max-width: 41rem; margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; align-items: center;
+    justify-content: space-between; gap: 0.75rem; }
+  .sn-home { color: var(--accent-ink, #175A63); font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-weight: 700;
+    text-decoration: none; }
+  .sn-home:hover, .sn-home:focus-visible { text-decoration: underline; }
+  .sn-menu > summary { list-style: none; cursor: pointer; white-space: nowrap; color: var(--accent-ink, #175A63);
+    border: 1px solid var(--accent, #1E6E78); border-radius: 999px; padding: 0.2rem 0.95rem; font-weight: 700; font-size: 0.9rem; }
+  .sn-menu > summary::-webkit-details-marker { display: none; }
+  .sn-menu > summary::after { content: " ▾"; }
+  .sn-menu[open] > summary { background: var(--accent-soft, #DFEBEA); }
+  .sn-menu[open] > summary::after { content: " ▴"; }
+  .sn-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface, #FFFFFF);
+    border-bottom: 1px solid var(--line, #D9E2DF); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14); max-height: 75vh; overflow-y: auto; }
+  .sn-in { max-width: 41rem; margin: 0 auto; padding: 0.9rem 1.25rem 1.2rem; }
+  .sn-h { margin: 1rem 0 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--muted, #5B6F6F); }
+  .sn-in > .sn-h:first-child { margin-top: 0; }
+  .sn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
+  .sn-list a, .sn-here { display: block; padding: 0.45rem 0.6rem; border-radius: 8px; }
+  .sn-list a { color: var(--accent-ink, #175A63); text-decoration: none; }
+  .sn-list a:hover, .sn-list a:focus-visible { background: var(--accent-soft, #DFEBEA); }
+  .sn-here { color: var(--muted, #5B6F6F); }
+  .sn-all { margin: 1rem 0 0; }
+  .sn-all a { color: var(--accent-ink, #175A63); font-weight: 700; }
+  .sn-links { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
+  @media print { .sn-top { display: none !important; } }
+</style>
+<!-- site-nav:style:end -->
+</head>
+<body>
+<!-- site-nav:top:start -->
+<nav class="sn-top" aria-label="サイトの案内">
+  <div class="sn-bar">
+    <div class="sn-links">
+      <a class="sn-home" href="https://stvisualrevolution-sys.github.io/portfolio/">トップページ</a>
+      <a class="sn-home" href="https://stvisualrevolution-sys.github.io/portfolio/eye/">目のはなし</a>
+    </div>
+    <details class="sn-menu" onkeydown="if(event.key==='Escape'&&this.open){this.open=false;this.querySelector('summary').focus();}">
+      <summary>メニュー</summary>
+      <div class="sn-panel"><div class="sn-in">
+        <p class="sn-h" id="sn-same">目の奥（網膜・視神経など）の病気と治療</p>
+        <ul class="sn-list" aria-labelledby="sn-same">
+          <li><span class="sn-here" aria-current="page">マンジャロと目のはなし（このページ）</span></li>
+          <li><a href="https://diabetic-retinopathy-patient-guide.vercel.app/">糖尿病網膜症</a></li>
+          <li><a href="https://retinal-vein-occlusion-patient-guide.vercel.app/">網膜静脈閉塞症</a></li>
+          <li><a href="https://anti-vegf-injection-patient-guide.vercel.app/">目の中への注射（抗VEGF薬）</a></li>
+          <li><a href="https://lattice-tear-rd-patient-guide.vercel.app/">網膜格子状変性・網膜裂孔・網膜剥離</a></li>
+          <li><a href="https://epiretinal-membrane-patient-guide.vercel.app/">黄斑上膜</a></li>
+          <li><a href="https://uveitis-patient-guide.vercel.app/">ぶどう膜炎</a></li>
+          <li><a href="https://cscr-patient-guide.vercel.app/">中心性漿液性脈絡網膜症</a></li>
+          <li><a href="https://optic-neuritis-patient-guide.vercel.app/">視神経炎</a></li>
+          <li><a href="https://retinal-artery-occlusion-patient-guide.vercel.app/">網膜動脈閉塞症</a></li>
+          <li><a href="https://diabetic-macular-edema-patient-guide.vercel.app/">糖尿病黄斑浮腫</a></li>
+          <li><a href="https://macular-hole-patient-guide.vercel.app/">黄斑円孔</a></li>
+        </ul>
+        <p class="sn-h" id="sn-kind">ほかの種類からさがす</p>
+        <ul class="sn-list" aria-labelledby="sn-kind">
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#surface">黒目・白目と目の表面</a></li>
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#lids">まぶた・涙・目のまわり</a></li>
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#glaucoma">緑内障</a></li>
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#child">子どもの目と近視</a></li>
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#vision">見え方の変化と目の疲れ</a></li>
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#exam">検査を受けるとき</a></li>
+          <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#other">そのほか</a></li>
+        </ul>
+        <p class="sn-all"><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/">すべての目の解説を見る</a></p>
+      </div></div>
+    </details>
+  </div>
+</nav>
+<!-- site-nav:top:end -->
+<div class="page">
+  <header>
+    <div class="eyebrow">
+      <span class="tag">患者さま向け資料</span>
+      <span>2026年8月30日時点の情報にもとづきます</span>
+    </div>
+    <h1>マンジャロと、目の病気「NAION（ナイオン）」のこと</h1>
+    <p class="lead">最近、「マンジャロなどのお薬と、目の病気との関連」を調べた研究がニュースで取り上げられています。ご心配な方のために、いま世界で分かっていることを整理しました。</p>
+  </header>
+
+  <div class="keypoints">
+    <div class="kp-title">さきに、いちばん大事な3つのこと</div>
+    <ul>
+      <li><strong>あわてて自己判断でお薬をやめる必要はありません。</strong>やめるかどうかは、診察のうえで一緒に決めましょう。</li>
+      <li>話題になっている目の病気は、もともと<strong>おおむね1万人に年1人いるかどうか</strong>という、とてもまれな病気です。</li>
+      <li>ただし、<strong>片方の目が急に見えにくくなったら</strong>、痛みがなくても、すぐに眼科を受診してください。</li>
+    </ul>
+  </div>
+
+  <h2>どうして話題になっているの？</h2>
+  <p>2024年にアメリカで、「<strong>セマグルチド</strong>（オゼンピック・ウゴービ・リベルサスという名前のお薬。マンジャロと同じ仲間です）を使っている人に、NAIONという目の病気が多いかもしれない」という研究が発表され、大きなニュースになりました。</p>
+  <p>その後、この結果を確かめるために、世界中で数十万人規模の調査が行われました。おかげで今は、当初の報道よりもずっと正確な全体像が分かってきています。</p>
+
+  <h2>NAION（ナイオン）って、どんな病気？</h2>
+  <p>目で見たものを脳に伝える神経（視神経）への血のめぐりが悪くなり、<strong>片方の目が急に見えにくくなる</strong>病気です。「非動脈炎性前部虚血性視神経症」という長い名前を略してNAIONと呼ばれます。</p>
+  <p>特徴は、<strong>痛みがないこと</strong>。ある朝起きたら片目がかすむ・視界の上半分や下半分が欠ける、といった形で気づくことが多い病気です。</p>
+  <p>お薬とは関係なく、もともと誰にでも起こりうる病気です。50歳以上の方全体では、<strong>1年間に10万人あたり数人</strong>ほど（1万人あたりにすると1人未満）。糖尿病・高血圧・睡眠時無呼吸症候群のある方に起こりやすいことが知られていて、糖尿病のある方では、北欧の調査で1万人あたり年1人ほどでした。</p>
+
+  <h2>研究で、ここまで分かっています</h2>
+  <ol class="timeline">
+    <li>
+      <span class="t-date">2024年7月</span>
+      <div class="t-head">最初の報告 —「4〜8倍」という数字が独り歩き</div>
+      <p>アメリカ・ボストンの目の専門病院の研究で、「セマグルチドを使う人はNAIONが約4〜8倍多い」と報告されました。ただしこの病院は、目の難しい病気の患者さんが全国から集まる専門施設です。<strong>数字が実際より大きく出すぎている</strong>と、のちに専門家たちから指摘されています。</p>
+    </li>
+    <li>
+      <span class="t-date">2025〜2026年</span>
+      <div class="t-head">各国の大規模調査 — リスクは「約2倍」という報告が中心、人数はごくわずか</div>
+      <p>デンマーク・ノルウェー・スウェーデン・アメリカなどで、数十万人規模の全国調査が行われました。リスクは<strong>約2倍</strong>という報告が中心ですが、研究によって幅があり、3倍近いという報告もあります。北欧の調査では、糖尿病のある方でも、もともと1万人に年1人ほどのまれな病気なので、2倍になっても増えるのは<strong>1万人あたり年に1人ほど</strong>です（下の図）。関連が見られなかった調査もあり、「くじ引き」方式の最も厳密な比較試験のまとめでは、差は確認されていません。</p>
+    </li>
+    <li>
+      <span class="t-date">2025年6月〜</span>
+      <div class="t-head">公的機関・学会の判断</div>
+      <p>ヨーロッパの医薬品当局（EMA）は、セマグルチドについて「<strong>1万人に1人以下の、ごくまれな副作用</strong>」として説明文書に記載することを決めました。あわせて、<strong>NAIONと診断された場合は、セマグルチドを中止する</strong>よう勧めています。日本でも2026年5月、セマグルチドのお薬の添付文書に参考情報として追記されています。アメリカの当局（FDA）は現時点で記載しておらず、調査を続けています。アメリカの眼科・神経眼科の学会は「<strong>一律にやめる必要はない。続けるかどうかは主治医と相談して決めるのがよい</strong>」との見解を出しています。</p>
+    </li>
+  </ol>
+
+  <h2>数字でみると</h2>
+  <div class="figure">
+    <div class="f-title">糖尿病のある方1万人を1年間みると、この病気になる人は…</div>
+    <div class="f-row">
+      <div class="f-label">セマグルチドを使って<strong>いない</strong>人たち</div>
+      <div class="f-dots"><span class="f-dot"></span></div>
+      <div class="f-num">約1人<small> / 1万人</small></div>
+    </div>
+    <div class="f-row">
+      <div class="f-label">セマグルチドを<strong>使っている</strong>人たち</div>
+      <div class="f-dots"><span class="f-dot"></span><span class="f-dot"></span></div>
+      <div class="f-num">約2人<small> / 1万人</small></div>
+    </div>
+    <div class="f-note">残りの9,998人ほどには起こりません。ヨーロッパ医薬品当局（EMA）の公式評価と、デンマーク・ノルウェーの全国調査にもとづく概数です。使っていない人たちには、ほかの糖尿病のお薬を使っている方も含まれます。年齢や持病によって人数は変わり、アメリカの退役軍人の調査では、1万人あたり年に、使っていない人で約7人、使っている人で約12人でした。</div>
+  </div>
+
+  <h2>マンジャロでは、どうなの？</h2>
+  <p>大事なポイントです。ここまでの研究のほとんどは、<strong>マンジャロではなくセマグルチド</strong>を調べたものです。</p>
+  <p>2026年2月には、アメリカの2型糖尿病のある方で、マンジャロ（成分名：チルゼパチド）を使う人とほかのGLP-1のお薬を使う人を約10万人ずつ比べた研究が発表され、NAIONはマンジャロのほうが少なかったと報告されました。ただし、お薬どうしを比べた結果なので、マンジャロでこの病気が増えるかどうかまでは分かりません。マンジャロを含めたほかの解析でも、「関連がありそう」というデータと「関連はみられない」というデータの<strong>両方があり、結論は出ていません</strong>。日本・アメリカ・ヨーロッパのいずれでも、マンジャロの添付文書にこの病気の記載はありません（2026年8月時点）。</p>
+  <div class="callout">同じ仲間のホルモンに働くお薬ですので、念のため、セマグルチドと同じ注意（下のサイン）をおすすめしています。「まだ分かっていないから用心はする、でも必要以上に怖がらない」が現時点のいちばん正確な姿勢です。</div>
+
+  <div class="alert-card">
+    <h3>こんなときは、すぐに受診してください</h3>
+    <ul>
+      <li>片方の目が、<strong>急に</strong>見えにくくなった・かすむ</li>
+      <li>視界の一部（とくに上半分・下半分）が欠けて見える</li>
+      <li>目の前に影やカーテンがかかったように感じる</li>
+    </ul>
+    <p>この病気は<strong>痛みがないことがほとんど</strong>です。「痛くないから大丈夫」と様子を見ないでください。</p>
+    <div class="a-do">→ すぐに眼科を受診してください。夜間や休日で眼科にかかれないときは、救急の窓口に相談してください。急いで治療が必要な、別の目の病気のこともあります。お薬を続けるかどうかは、診察のうえで主治医と一緒に決めましょう。</div>
+  </div>
+
+  <h2>よくあるご質問</h2>
+  <dl class="qa">
+    <dt>心配なので、やめたほうがいいですか？</dt>
+    <dd>自己判断でやめないでください。アメリカの眼科・神経眼科の学会も「一律に中止することは勧めない。相談して決めるべき」としています。肥満や糖尿病をそのままにしておくことにも健康上のリスクがあり、そのバランスで考えることが大切です。ただし、<strong>NAIONと診断された場合は、すぐに主治医へご相談ください</strong>（ヨーロッパの当局は、セマグルチドについては中止を勧めています）。</dd>
+    <dt>この病気になりやすい人はいますか？</dt>
+    <dd>糖尿病・高血圧・睡眠時無呼吸症候群のある方に起こりやすいことが知られています。これらの治療をきちんと続けることも、目を守ることにつながります。また、<strong>過去に片目でNAIONを起こしたことがある方</strong>は、必ず事前に主治医へお知らせください。</dd>
+    <dt>使っている間、目の検査は必要ですか？</dt>
+    <dd>症状がなければ、NAIONのための特別な検査は必要ないとされています。ただし、<strong>糖尿病のある方は、見え方に変わりがなくても、年に1回は眼科で網膜症の検査を受けてください</strong>。そのほかの方も、上のようなリスクがあって気になる場合は、眼科でご相談ください。</dd>
+  </dl>
+
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">ほかの目の解説</h2>
+    <p>このページと関わりの深い、目の病気や検査のやさしい解説です。</p>
+    <ul class="related-list">
+      <li>
+        <a href="https://retinal-artery-occlusion-patient-guide.vercel.app/">網膜動脈閉塞症（もうまくどうみゃくへいそくしょう）</a>
+        <span class="r-desc">片方の目が急に見えにくくなる、別の病気の解説です。</span>
+      </li>
+      <li>
+        <a href="https://optic-neuritis-patient-guide.vercel.app/">視神経炎（ししんけいえん）</a>
+        <span class="r-desc">視神経に炎症が起きて見えにくくなる病気の解説です。</span>
+      </li>
+      <li>
+        <a href="https://diabetic-retinopathy-patient-guide.vercel.app/">糖尿病網膜症（とうにょうびょうもうまくしょう）</a>
+        <span class="r-desc">糖尿病のある方に起こる目の合併症の解説です。</span>
+      </li>
+      <li>
+        <a href="https://diabetic-macular-edema-patient-guide.vercel.app/">糖尿病黄斑浮腫（とうにょうびょうおうはんふしゅ）</a>
+        <span class="r-desc">糖尿病のある方で、見る中心の「黄斑」がむくむ病気の解説です。</span>
+      </li>
+      <li>
+        <a href="https://fundus-exam-patient-guide.vercel.app/">眼底検査の受け方（がんていけんさのうけかた）</a>
+        <span class="r-desc">視神経や網膜を調べる眼底検査の流れをまとめています。</span>
+      </li>
+      <li>
+        <a href="https://photopsia-patient-guide.vercel.app/">光視症（こうししょう）</a>
+        <span class="r-desc">視界に光が走って見えるときの解説です。</span>
+      </li>
+    </ul>
+    <h3 class="related-sub">目の奥の、ほかの病気と治療</h3>
+    <ul class="related-chips">
+      <li><a href="https://retinal-vein-occlusion-patient-guide.vercel.app/">網膜静脈閉塞症</a></li>
+      <li><a href="https://anti-vegf-injection-patient-guide.vercel.app/">目の中への注射（抗VEGF薬）</a></li>
+      <li><a href="https://lattice-tear-rd-patient-guide.vercel.app/">網膜格子状変性・網膜裂孔・網膜剥離</a></li>
+      <li><a href="https://epiretinal-membrane-patient-guide.vercel.app/">黄斑上膜</a></li>
+      <li><a href="https://uveitis-patient-guide.vercel.app/">ぶどう膜炎</a></li>
+      <li><a href="https://cscr-patient-guide.vercel.app/">中心性漿液性脈絡網膜症</a></li>
+      <li><a href="https://macular-hole-patient-guide.vercel.app/">黄斑円孔</a></li>
+    </ul>
+    <h3 class="related-sub">種類からさがす</h3>
+    <ul class="related-chips">
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#surface">黒目・白目と目の表面</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#lids">まぶた・涙・目のまわり</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#glaucoma">緑内障</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#retina">目の奥（網膜など）</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#child">子どもの目と近視</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#vision">見え方の変化と目の疲れ</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#exam">検査を受けるとき</a></li>
+      <li><a href="https://stvisualrevolution-sys.github.io/portfolio/eye/#other">そのほか</a></li>
+    </ul>
+    <div class="related-go">
+      <a class="related-all" href="https://stvisualrevolution-sys.github.io/portfolio/eye/">すべての目の解説を見る</a>
+      <a class="related-all is-sub" href="https://stvisualrevolution-sys.github.io/portfolio/">トップページへ</a>
+    </div>
+  </section>
+
+  <details class="refs">
+    <summary>参考にした主な文献・公的発表（医療者向け／2026年8月30日時点）</summary>
+    <ol>
+      <li>Hathaway JT, et al. JAMA Ophthalmol. 2024;142(8):732-739.（最初の報告。糖尿病群HR 4.28、肥満群HR 7.64）</li>
+      <li>Grauslund J, et al. Int J Retin Vitr. 2024;10:97.（デンマーク全国、糖尿病42万人。HR 2.19、発症率0.228 vs 0.093/1,000人年）</li>
+      <li>Simonsen, et al. Diabetes Obes Metab. 2025.（デンマーク＋ノルウェー全国。HR 2.81、絶対リスク増 +1.41/1万人年）</li>
+      <li>Heberer K, et al. JAMA Ophthalmol. 2026.（米国退役軍人10万人。HR 2.33、123 vs 67/10万人年）</li>
+      <li>Ueda P, et al. Ann Intern Med. 2026.（スウェーデン全国。RR 1.93で境界的、残余交絡の可能性を指摘）</li>
+      <li>Chrzanowski, et al. PLOS Med. 2026.（メタ解析5研究・セマグルチド群38.6万人 vs 比較群62.6万人。HR 2.17、絶対リスク増 +0.014%/年 ≒ 約7,000人の治療で年1件の追加）</li>
+      <li>Nogueira A, et al. Diabetes Care. 2026.（メタ解析15研究・150万人超。OR 1.70、NAION症例の86.5%はセマグルチド）</li>
+      <li>Silverii GA, et al. Diabetes Obes Metab. 2025. / Li HY, et al. Diabetes Care. 2026;49(3):526-535.（RCTメタ解析2件、いずれも有意差なし）</li>
+      <li>Wang L, et al. JAMA Netw Open. 2025.（セマグルチド／チルゼパチド合算でHR 1.76。チルゼパチド単独は曝露の4.6%で結論不能）</li>
+      <li>Hong AT, et al. Ophthalmol Retina. 2026;10(6):625-632.（米国、2型糖尿病。チルゼパチド vs 他のGLP-1受容体作動薬、各102,590人。NAION HR 0.45［95%CI 0.27-0.86］。非使用者との比較ではない）</li>
+      <li>EMA PRAC 発表 2025年6月6日.（NAIONをセマグルチドの"very rare"（≤1/10,000）の副作用と結論。NAION確定時は投与中止を推奨）<br><a href="https://www.ema.europa.eu/en/news/prac-concludes-eye-condition-naion-very-rare-side-effect-semaglutide-medicines-ozempic-rybelsus-wegovy" target="_blank" rel="noopener">ema.europa.eu</a></li>
+      <li>DeParis SW, et al.（NANOS/AAO合同コンセンサス声明）Ophthalmology. 2026.（中止勧告せず、共同意思決定を推奨。チルゼパチドは「研究が少なく要調査」）</li>
+      <li>国内電子添文：オゼンピック／リベルサス／ウゴービ 2026年5月改訂（15.1にNAIONを参考情報として追記）。マンジャロ電子添文（2026年5月改訂 第10版）に記載なし。米FDAラベル（2026年1月改訂）にも記載なし。</li>
+    </ol>
+  </details>
+
+  <div class="foot">
+    <p>この資料は2026年8月30日時点で公表されている研究・公的発表にもとづく一般的な説明であり、個々の患者さまの診断や治療方針に代わるものではありません。気になる症状がある場合は、必ず医療機関にご相談ください。</p>
+  </div>
+</div>
+</body>
+</html>

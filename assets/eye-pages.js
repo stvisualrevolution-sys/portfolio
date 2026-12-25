@@ -22,7 +22,12 @@
     'naion': 'retina'
   };
 
-  function slug(url) { return (url || '').replace(/^https?:\/\//, '').split('/')[0].replace(/(-patient-guide)?\.vercel\.app$/, ''); }
+  // このサイトの中に置いたページ（…/portfolio/eye/naion/ など）は、フォルダの名前を短い名前として使う
+  function slug(url) {
+    var own = (url || '').match(/\/portfolio\/eye\/([a-z-]+)\//);
+    if (own) return own[1];
+    return (url || '').replace(/^https?:\/\//, '').split('/')[0].replace(/(-patient-guide)?\.vercel\.app$/, '');
+  }
   function classify(title, url) {
     var s = slug(url);
     if (Object.prototype.hasOwnProperty.call(PICK, s)) return PICK[s];
