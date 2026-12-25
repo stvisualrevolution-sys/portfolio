@@ -9,7 +9,11 @@
   （架空のチャンネルで動く見本。YouTube にも AI にもつながらない。相談フォームの受け口は `contact.html` と同じ URL）
 - `index.html`（一覧）、`progress.html`（ガントチャート）、`contact.html`（依頼フォーム）。
   ビルド不要、外部依存なし。
-- `ogp.png` はSNSカード用の画像（1200x630）。
+- `index.html` は、視力検査のランドルト環をもとにした組み（2026-12-25 に作り直し）。
+  環ひとつが作ったもの1件で、冒頭の図と一覧横のレンズは、一覧（`<details class="entry">`）から
+  script が自動で作る。1件増やすときの手順は、`index.html` の一覧のすぐ上のコメントに書いてある。
+- `assets/top/` はトップページの画面写真（.webp）。すでに公開しているサイト・デモ・App Store の画面だけを使う。
+- `ogp.png` はSNSカード用の画像（1200x630）。件数は入れていない（増えるたびに古くなるため）。
 - `apps-script/` は問い合わせフォームの受け口（Google Apps Script）。
   GitHub Pages は静的ホスティングでサーバー処理が動かないため、ここだけ外に置いている。
   セットアップ手順は `apps-script/README.md`。

@@ -7,6 +7,7 @@
 <title>医療 × AI 実装事例 — 現役眼科医がつくった34のプロダクト</title>
 <meta name="description" content="現役眼科医が、自院の「一番めんどくさい作業」からAIと自動化を入れてきた実装事例34件。院内システム、業務効率化ツール、生成AIの組み込みまで。">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1838D8">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stvisualrevolution-sys.github.io/portfolio/">
 <meta property="og:site_name" content="医療 × AI 実装事例">
@@ -21,1679 +22,1373 @@
 <meta name="twitter:description" content="「AIは良さそうだけど、何から手を付ければ？」答えは、自院で一番めんどくさい作業から。実際に病院で動かしてきた34件の記録。">
 <meta name="twitter:image" content="https://stvisualrevolution-sys.github.io/portfolio/ogp.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%230B1220'/%3E%3Cpath%20d='M7%2035h9.5l4.5-14%206.5%2027%205.5-18%203.5%205h15'%20fill='none'%20stroke='%234C7BFF'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; }
-  img, svg { max-width: 100%; }
-  button { font: inherit; color: inherit; }
-
-  /* ── Featured: Dr. Reply ───────────────────────────── */
-  .featured {
-    border: 2px solid var(--cobalt);
-    border-radius: 4px;
-    background: linear-gradient(180deg, var(--cobalt-soft), transparent 62%);
-    padding: var(--s6) var(--s5) var(--s5);
-    margin: var(--s6) 0 var(--s5);
-  }
-  .featured-flag {
-    display: inline-flex;
-    align-items: center;
-    gap: .5em;
-    font-family: var(--f-data);
-    font-size: .68rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--cobalt);
-    border: 1px solid var(--cobalt);
-    border-radius: 999px;
-    padding: .34em .9em;
-    margin-bottom: var(--s4);
-  }
-  .featured-flag .dot {
-    width: .45em; height: .45em; border-radius: 50%;
-    background: var(--fluor); display: inline-block;
-  }
-  .featured h2 {
-    font-family: var(--f-display);
-    font-size: clamp(2rem, 5.2vw, 3rem);
-    font-weight: 600;
-    letter-spacing: .01em;
-    line-height: 1.15;
-    margin: 0 0 var(--s2);
-  }
-  .featured .featured-url {
-    font-family: var(--f-data);
-    font-size: .78rem;
-    color: var(--cobalt);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  .featured-lead {
-    font-size: 1.06rem;
-    line-height: 1.85;
-    color: var(--ink-soft);
-    max-width: var(--measure);
-    margin: var(--s4) 0 var(--s5);
-  }
-  .featured-points {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: var(--s4);
-    margin-bottom: var(--s5);
-    padding: 0;
-    list-style: none;
-  }
-  .featured-points li {
-    border-top: 1px solid var(--rule);
-    padding-top: var(--s3);
-  }
-  .featured-points b {
-    display: block;
-    font-size: .95rem;
-    margin-bottom: .35em;
-    color: var(--ink);
-  }
-  .featured-points span {
-    font-size: .84rem;
-    line-height: 1.75;
-    color: var(--slate);
-  }
-  .featured-who {
-    font-family: var(--f-data);
-    font-size: .74rem;
-    line-height: 2;
-    color: var(--slate);
-    letter-spacing: .02em;
-    margin-bottom: var(--s5);
-  }
-  .featured-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s4);
-  }
-  .featured-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: .5em;
-    background: var(--cobalt);
-    color: var(--ground);
-    font-size: .95rem;
-    font-weight: 600;
-    text-decoration: none;
-    padding: .95em 1.9em;
-    border-radius: 3px;
-    transition: opacity .15s;
-  }
-  .featured-cta:hover { opacity: .88; }
-  .featured-cta:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
-  /* 併記する2番目の導線。相談ボタンと張り合わないよう、面を持たせず枠線だけにする */
-  .featured-cta-ghost {
-    background: transparent;
-    color: var(--cobalt);
-    border: 1px solid var(--cobalt);
-    padding: calc(.95em - 1px) calc(1.9em - 1px);
-    transition: background .15s, color .15s;
-  }
-  .featured-cta-ghost:hover { background: var(--cobalt); color: var(--ground); opacity: 1; }
-  .featured-demo-note {
-    margin: var(--s4) 0 0;
-    font-size: .84rem;
-    line-height: 1.75;
-    color: var(--slate);
-  }
-  .featured-price {
-    font-family: var(--f-data);
-    font-size: .78rem;
-    color: var(--slate);
-  }
-
-  /* 2番手の掲載。1番手と同じ組みのまま、面と枠だけ一段落とす */
-  .featured.featured-sub {
-    border-width: 1px;
-    background: var(--ground-sub);
-  }
-  .featured.featured-sub h2 { font-size: clamp(1.7rem, 4.4vw, 2.5rem); }
-
-  .featured-amount {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--s2) var(--s3);
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: var(--s4) 0;
-    margin-bottom: var(--s5);
-  }
-  .featured-amount .figure {
-    font-family: var(--f-data);
-    font-size: clamp(1.35rem, 3.6vw, 1.8rem);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: .01em;
-    color: var(--ink);
-  }
-  .featured-amount .unit { font-size: .62em; }
-  .featured-amount .tax {
-    font-size: .5em;
-    letter-spacing: .1em;
-    color: var(--slate);
-    margin-left: .6em;
-    vertical-align: .25em;
-  }
-  .featured-amount .gross {
-    font-family: var(--f-data);
-    font-size: .72rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--slate);
-    letter-spacing: .02em;
-  }
-  .featured-amount .terms {
-    font-size: .82rem;
-    line-height: 1.7;
-    color: var(--slate);
-    flex-basis: 100%;
-  }
-
-  /* ── 主力商品の1枠だけ、他より一段強く見せる ─────── */
-  .featured.featured-hero { margin-top: var(--s5); }
-  .featured-hero .featured-flag {
-    background: var(--cobalt);
-    color: var(--ground);
-    border-color: var(--cobalt);
-  }
-  .featured-hero .featured-flag .dot { background: var(--ground); }
-  .featured-kicker {
-    font-family: var(--f-display);
-    font-size: clamp(1.05rem, 2.7vw, 1.4rem);
-    font-weight: 600;
-    line-height: 1.6;
-    color: var(--cobalt);
-    margin: var(--s2) 0 0;
-  }
-
-  /* パックの中身。伝票の封入物のように番号で並べる */
-  .pack-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--s5);
-    border-top: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: 0 var(--s5);
-  }
-  .pack-list li {
-    display: flex;
-    gap: var(--s3);
-    align-items: baseline;
-    border-bottom: 1px solid var(--rule-soft);
-    padding: var(--s3) 0;
-    font-size: .92rem;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-  .pack-list .no {
-    font-family: var(--f-data);
-    font-size: .72rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--cobalt);
-    flex-shrink: 0;
-  }
-  .pack-list .plus {
-    color: var(--fluor);
-    font-family: var(--f-data);
-    font-size: .72rem;
-    flex-shrink: 0;
-  }
-  .pack-list li:last-child { color: var(--ink); font-weight: 600; }
-
-  /* 相談する前に、何が起きるかを見せておく */
-  .pack-flow {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--s5);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: var(--s4);
-  }
-  .pack-flow li { border-top: 2px solid var(--cobalt); padding-top: var(--s3); }
-  .pack-flow b {
-    display: block;
-    font-family: var(--f-data);
-    font-size: .66rem;
-    letter-spacing: .12em;
-    color: var(--cobalt);
-    margin-bottom: .5em;
-  }
-  .pack-flow span { display: block; font-size: .84rem; line-height: 1.75; color: var(--slate); }
-
-  /* 一番聞かれること（患者情報）への答えを、価格の手前に置く */
-  .pack-safety {
-    border-left: 3px solid var(--fluor);
-    background: var(--ground-sub);
-    padding: var(--s4) var(--s4) var(--s4) var(--s5);
-    margin: 0 0 var(--s5);
-    font-size: .9rem;
-    line-height: 1.9;
-    color: var(--ink-soft);
-  }
-  .pack-safety b { color: var(--ink); }
-
-  @media (max-width: 560px) {
-    .featured { padding: var(--s5) var(--s4) var(--s4); }
-    .pack-list { gap: 0; }
-  }
-
-  </style>
-
-<style>
-  .topline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--s3) var(--s4);
-  }
-
-  .top-actions { display: flex; flex-wrap: wrap; gap: var(--s3); flex-shrink: 0; }
-
-  .theme-toggle {
-    flex-shrink: 0;
-    background: var(--ground);
-    border: 1px solid var(--rule);
-    color: var(--ink-soft);
-    font-family: var(--f-data);
-    font-size: .68rem;
-    letter-spacing: .1em;
-    padding: .4rem .7rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    transition: border-color .15s, color .15s;
-  }
-  .theme-toggle:hover { border-color: var(--cobalt); color: var(--cobalt); }
-  .theme-toggle:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-
-  .theme-toggle.cta { border-color: var(--cobalt); color: var(--cobalt); }
-  .theme-toggle.cta:hover { background: var(--cobalt); color: var(--ground); }
-
-  /* ── ページ最上部のお知らせバー ── */
-  .notice-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--s2) var(--s3);
-    padding: var(--s3) 0;
-    margin-top: var(--s4);
-    border-bottom: 1px solid var(--rule);
-    text-decoration: none;
-    color: var(--ink-soft);
-    font-size: .85rem;
-    transition: color .15s;
-  }
-  .notice-bar:hover { color: var(--cobalt); }
-  .notice-tag {
-    font-family: var(--f-data);
-    font-size: .62rem;
-    letter-spacing: .14em;
-    color: var(--cobalt);
-    border: 1px solid var(--cobalt);
-    border-radius: 999px;
-    padding: .2em .8em;
-    flex-shrink: 0;
-  }
-  .notice-date {
-    font-family: var(--f-data);
-    font-size: .72rem;
-    color: var(--slate);
-    flex-shrink: 0;
-  }
-  .notice-arrow { font-family: var(--f-data); color: var(--cobalt); }
-</style>
+<script>
+  /* 表示がちらつかないよう、保存した配色は描く前に当てる */
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('ledger-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 <style>
   /* ─────────────────────────────────────────────
-     医療 × AI 実装事例 / Clinical AI Implementation
-     色: 細隙灯顕微鏡のコバルトブルーフィルタ由来
-     字: 明朝(見出し) × ゴシック(本文) × 等幅(数値)
-     組: カードを使わない、罫線だけの診療録組み
+     医療 × AI 実装事例 — トップページ
+     題材: 視力検査。ランドルト環ひとつが、作ったもの1件
+     色  : 細隙灯のコバルト光（--field）と、フルオレセインの黄緑（--fluor）
+     字  : 端末に入っているゴシックだけ（外部のフォントは読み込まない）
      ───────────────────────────────────────────── */
-
   :root {
-    --ground:      #F4F6F8;
-    --ground-sub:  #E9EDF1;
-    --ink:         #0F1620;
-    --ink-soft:    #3C4654;
-    --slate:       #63707F;
-    --rule:        #C9D2DB;
-    --rule-soft:   #DDE4EA;
-    --cobalt:      #1A46C8;
-    --cobalt-soft: #E4EAFA;
-    --fluor:       #7A9410;
-    --amber:       #A56A00;
+    --field:      #1838D8;
+    --field-deep: #102AB0;
+    --fluor:      #D8FA45;
+    --on-field:   #FFFFFF;
+    --on-field-2: #D3DBFF;
 
-    --f-display: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Songti SC", serif;
-    --f-body:    "Hiragino Sans", "Yu Gothic", "YuGothic", system-ui, -apple-system, sans-serif;
-    --f-data:    ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+    --ground:     #FFFFFF;
+    --ground-sub: #EEF1FB;
+    --ink:        #0B1033;
+    --ink-soft:   #363D63;
+    --slate:      #5B6388;
+    --rule:       #D3D9EC;
+    --cobalt:     #1838D8;
+    --on-cobalt:  #FFFFFF;
+    --live:       #5E7A00;
+    --dev:        #1838D8;
+    --proto:      #9A5B00;
 
-    --s1: .25rem;  --s2: .5rem;   --s3: .75rem;  --s4: 1rem;
-    --s5: 1.5rem;  --s6: 2.25rem; --s7: 3.5rem;  --s8: 5.5rem;
-
-    --measure: 34rem;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP",
+            "Yu Gothic UI", "Yu Gothic", "BIZ UDPGothic", system-ui, sans-serif;
+    --edge: clamp(1.25rem, 4.4vw, 4rem);
+    --wide: 86rem;
   }
-
   @media (prefers-color-scheme: dark) {
-    :root {
-      --ground:      #0C1219;
-      --ground-sub:  #131C26;
-      --ink:         #E7EDF3;
-      --ink-soft:    #B4C0CD;
-      --slate:       #8593A2;
-      --rule:        #27333F;
-      --rule-soft:   #1B242E;
-      --cobalt:      #7D9CFF;
-      --cobalt-soft: #16233F;
-      --fluor:       #B9D93F;
-      --amber:       #D9A03C;
+    :root:not([data-theme="light"]) {
+      --field:      #1A35C6;
+      --field-deep: #12268F;
+      --ground:     #080C22;
+      --ground-sub: #121838;
+      --ink:        #EEF1FF;
+      --ink-soft:   #C6CDEC;
+      --slate:      #98A2CB;
+      --rule:       #283158;
+      --cobalt:     #93A6FF;
+      --on-cobalt:  #080C22;
+      --live:       #D8FA45;
+      --dev:        #93A6FF;
+      --proto:      #F0B45C;
     }
   }
-
   :root[data-theme="dark"] {
-    --ground:      #0C1219;
-    --ground-sub:  #131C26;
-    --ink:         #E7EDF3;
-    --ink-soft:    #B4C0CD;
-    --slate:       #8593A2;
-    --rule:        #27333F;
-    --rule-soft:   #1B242E;
-    --cobalt:      #7D9CFF;
-    --cobalt-soft: #16233F;
-    --fluor:       #B9D93F;
-    --amber:       #D9A03C;
+    --field:      #1A35C6;
+    --field-deep: #12268F;
+    --ground:     #080C22;
+    --ground-sub: #121838;
+    --ink:        #EEF1FF;
+    --ink-soft:   #C6CDEC;
+    --slate:      #98A2CB;
+    --rule:       #283158;
+    --cobalt:     #93A6FF;
+    --on-cobalt:  #080C22;
+    --live:       #D8FA45;
+    --dev:        #93A6FF;
+    --proto:      #F0B45C;
   }
 
-  :root[data-theme="light"] {
-    --ground:      #F4F6F8;
-    --ground-sub:  #E9EDF1;
-    --ink:         #0F1620;
-    --ink-soft:    #3C4654;
-    --slate:       #63707F;
-    --rule:        #C9D2DB;
-    --rule-soft:   #DDE4EA;
-    --cobalt:      #1A46C8;
-    --cobalt-soft: #E4EAFA;
-    --fluor:       #7A9410;
-    --amber:       #A56A00;
-  }
-
-  * { box-sizing: border-box; }
-
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--ground);
     color: var(--ink);
-    font-family: var(--f-body);
-    font-size: 16px;
-    line-height: 1.75;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "palt" 1;
+    line-break: strict;
+  }
+  /* 対応しているブラウザでは、文節の切れ目で折り返す */
+  h1, h2, h3, .hero-lead, .hero-sub, .case-lead, .ask p, .entry-title, .entry-one { word-break: auto-phrase; }
+  img, svg { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, p, ul { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+  .on-field :focus-visible { outline-color: var(--fluor); }
+  .inner { max-width: var(--wide); margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+  .nb { display: inline-block; }
+  .sec-title, .case h3, .points summary, .entry-title, .foot .status { text-wrap: balance; }
+  .skip { position: absolute; left: -999rem; top: 0; z-index: 20; background: var(--fluor); color: #0B1033; padding: .8rem 1.2rem; font-weight: 700; }
+  .skip:focus { left: 0; }
+
+  .c-mark { width: 1em; height: 1em; fill: currentColor; flex: none; }
+  .d-med  { transform: rotate(0deg); }
+  .d-tool { transform: rotate(90deg); }
+  .d-web  { transform: rotate(180deg); }
+  .d-game { transform: rotate(270deg); }
+  .d-hw   { transform: rotate(315deg); }
+
+  /* ── ボタン ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+    min-height: 3.25rem; padding: .7rem 1.6rem;
+    border-radius: 999px; border: 2px solid transparent;
+    font-size: 1rem; font-weight: 700; line-height: 1.4; text-decoration: none;
+    transition: background-color .16s, color .16s, border-color .16s;
+  }
+  .btn-main  { background: var(--cobalt); color: var(--on-cobalt); }
+  .btn-main:hover { background: var(--ink); color: var(--ground); }
+  .btn-line  { border-color: currentColor; color: var(--cobalt); }
+  .btn-line:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
+  .on-field .btn-main { background: var(--fluor); color: #0B1033; }
+  .on-field .btn-main:hover { background: #FFFFFF; }
+  .on-field .btn-line { color: #FFFFFF; }
+  .on-field .btn-line:hover { background: #FFFFFF; border-color: #FFFFFF; color: var(--field); }
+
+  /* ── 冒頭 ── */
+  .hero { background: var(--field); color: var(--on-field); overflow: hidden; }
+  .notice { display: block; background: var(--field-deep); color: var(--on-field-2); text-decoration: none; font-size: .84rem; line-height: 1.6; }
+  .notice .inner { display: flex; gap: .2rem 1rem; padding-top: .6rem; padding-bottom: .6rem; }
+  .notice time { flex: none; font-variant-numeric: tabular-nums; }
+  .notice:hover .notice-text { text-decoration: underline; text-underline-offset: .25em; color: #FFFFFF; }
+
+  .bar { display: flex; align-items: center; gap: 1rem 1.75rem; padding-top: .8rem; padding-bottom: .8rem; font-size: .95rem; font-weight: 600; }
+  .bar .home { margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; }
+  .bar .home .c-mark { font-size: 1.7rem; color: var(--fluor); }
+  .bar a { text-decoration: none; padding: .5rem 0; white-space: nowrap; }
+  .bar nav { display: flex; align-items: center; gap: 1.75rem; }
+  .bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+  .theme-toggle { width: 2.75rem; height: 2.75rem; margin-right: -.6rem; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .theme-toggle svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+  .theme-toggle:hover { background: var(--field-deep); }
+
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(31rem, 34vw));
+    gap: 2rem clamp(1.5rem, 4vw, 4.5rem); align-items: center;
+    padding-top: clamp(1rem, 1.6vw, 2rem); padding-bottom: clamp(2.25rem, 3vw, 3.25rem);
+  }
+  .hero h1 {
+    font-size: clamp(4rem, 10.4vw, 10rem); font-weight: 800; line-height: 1.08;
+    letter-spacing: -.045em; margin-left: -.045em; white-space: nowrap;
+  }
+  .hero h1 .x { color: var(--fluor); font-weight: 700; margin: 0 .03em; }
+  .hero-lead { margin-top: 1.6rem; max-width: 34em; font-size: clamp(1.05rem, 1.4vw, 1.2rem); font-weight: 600; line-height: 1.85; }
+  .hero-sub  { margin-top: .8rem; max-width: 38em; font-size: .95rem; color: var(--on-field-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hero .actions { margin-top: 1.7rem; }
+
+  .chart-box { min-width: 0; }
+  .chart { position: relative; width: 100%; aspect-ratio: 480 / 560; touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+  .chart .far { filter: blur(3.5px); }
+  .chart .s-live  { fill: var(--fluor); }
+  .chart .s-dev   { fill: #FFFFFF; }
+  .chart .s-proto { fill: #8FA2FF; }
+  .lens {
+    position: absolute; left: 0; top: 0; width: 10.5rem; height: 10.5rem; border-radius: 50%;
+    overflow: hidden; background: var(--field-deep); pointer-events: none; will-change: transform;
+    box-shadow: 0 0 0 5px #FFFFFF, 0 18px 40px rgba(4, 10, 60, .45);
+  }
+  .lens svg { inset: auto; left: 0; top: 0; }
+  .chart-now { display: flex; align-items: baseline; gap: .8rem; margin-top: 1.1rem; min-height: 2.9rem; text-decoration: none; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+  .chart-now .st { flex: none; font-size: .84rem; color: var(--fluor); }
+  .chart-now .nm { border-bottom: 2px solid rgba(255, 255, 255, .45); min-width: 0; }
+  .chart-now:hover .nm { border-color: var(--fluor); }
+  .chart-key { margin-top: .5rem; font-size: .84rem; line-height: 1.75; color: var(--on-field-2); }
+  .chart-key .c-mark { display: inline-block; font-size: .95em; vertical-align: -.1em; margin-right: .3em; }
+  .chart-key b { font-weight: 600; color: #FFFFFF; }
+
+  .tally { list-style: none; padding: 1.4rem 0 1.6rem; display: flex; flex-wrap: wrap; gap: .5rem 3rem; border-top: 1px solid rgba(255, 255, 255, .28); }
+  .tally li { display: flex; align-items: baseline; gap: .6rem; font-size: .92rem; color: var(--on-field-2); }
+  .tally b { font-size: 2rem; font-weight: 800; line-height: 1; color: #FFFFFF; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero h1, .js .hero-lead { animation: focus-in 1s cubic-bezier(.2, .7, .2, 1) both; }
+    .js .hero-lead { animation-delay: .12s; }
+    @keyframes focus-in { from { filter: blur(18px); opacity: .25; } to { filter: blur(0); opacity: 1; } }
   }
 
-  .wrap {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 0 var(--s5) var(--s8);
+  /* ── いますぐ触れる5つ ── */
+  .sec-title { font-size: clamp(2.1rem, 5.2vw, 4rem); font-weight: 900; line-height: 1.2; letter-spacing: -.03em; }
+  .cases { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .cases-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3.5rem, 6.5vw, 6rem) clamp(1.5rem, 3vw, 2.75rem); margin-top: clamp(2rem, 4vw, 3.25rem); }
+  .case { grid-column: span 6; display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+  .case.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.75rem, 4vw, 3.75rem); align-items: start; }
+  .case.wide.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .case.wide.flip .case-pic { order: 2; }
+
+  .case-pic { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--p); aspect-ratio: 4 / 3; }
+  .case.wide .case-pic { aspect-ratio: 3 / 2; }
+  .case-pic img { position: absolute; left: 8%; top: 11%; width: 100%; height: auto; max-width: none; border-radius: 10px 0 0 0; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .case-pic.fit img { inset: 0; margin: auto; width: 86%; border-radius: 10px; }
+  .case-pic.whole img { width: 92%; }
+  .case-pic:hover img { transform: translate(-1.6%, -1.6%); }
+  .case-pic.fit:hover img { transform: scale(1.025); }
+
+  .case-state { display: flex; align-items: center; gap: .55em; font-size: .88rem; font-weight: 600; color: var(--live); line-height: 1.5; }
+  .case h3 { margin-top: .5rem; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.3; letter-spacing: -.02em; }
+  .case-lead { margin-top: 1rem; color: var(--ink-soft); }
+  .case-lead strong { color: var(--ink); font-weight: 700; }
+  .price { margin-top: 1.5rem; font-size: .88rem; color: var(--slate); line-height: 1.75; }
+  .price b { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.4; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .price b small { font-size: .55em; font-weight: 600; letter-spacing: 0; margin-left: .15em; }
+  .case .actions { margin-top: 1.5rem; }
+  .case-note { margin-top: .9rem; font-size: .86rem; line-height: 1.75; color: var(--slate); }
+
+  .points { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .points details { border-bottom: 1px solid var(--rule); }
+  .points summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; font-weight: 700; font-size: .98rem; line-height: 1.55; cursor: pointer; list-style: none; }
+  .points summary:hover { color: var(--cobalt); }
+  .points p { padding: 0 2rem 1.1rem 0; font-size: .93rem; color: var(--ink-soft); }
+  summary::-webkit-details-marker { display: none; }
+  .plus { position: relative; flex: none; width: .9rem; height: .9rem; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: 100%; height: 2px; background: currentColor; transition: transform .2s; }
+  .plus::after { transform: rotate(90deg); }
+  details[open] > summary .plus::after { transform: rotate(0deg); }
+
+  /* ── 一覧 ── */
+  .works { background: var(--ground-sub); padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+  .works-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; }
+  .works-head p { color: var(--slate); font-size: .95rem; }
+  .filter-set { display: contents; }
+  .filters { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem 0; margin-top: 1rem; background: var(--ground-sub); }
+  .chip { display: inline-flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .3rem 1rem; border: 0; border-radius: 999px; background: var(--ground); color: var(--ink); font-size: .92rem; font-weight: 600; cursor: pointer; transition: background-color .16s, color .16s; }
+  .chip .c-mark { font-size: 1.05em; }
+  .chip:hover { color: var(--cobalt); }
+  .chip[aria-pressed="true"] { background: var(--cobalt); color: var(--on-cobalt); }
+  .open-all { margin-left: auto; min-height: 2.75rem; padding: .3rem .2rem; background: none; border: 0; font-size: .88rem; font-weight: 600; color: var(--slate); text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+  .open-all:hover { color: var(--cobalt); }
+
+  .works-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(20rem, 32vw, 27rem); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
+  .group { padding-top: 2.25rem; }
+  .group:first-child { padding-top: .75rem; }
+  .group-head { display: flex; align-items: center; gap: .6rem; padding-bottom: .8rem; border-bottom: 2px solid var(--ink); }
+  .group-head .c-mark { font-size: 1.3rem; }
+  .group-head h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.4; }
+  .group-head .count { font-size: .95rem; font-weight: 600; color: var(--slate); font-variant-numeric: tabular-nums; }
+
+  .entry { border-bottom: 1px solid var(--rule); }
+  .entry > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 1rem; gap: .1rem 1.25rem; align-items: center; padding: 1rem .25rem 1rem 0; cursor: pointer; list-style: none; }
+  .entry-title { grid-column: 1; font-size: 1.12rem; font-weight: 700; line-height: 1.5; letter-spacing: -.005em; }
+  .entry-one { grid-column: 1; font-size: .92rem; line-height: 1.65; color: var(--slate); }
+  .entry-meta { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.6; }
+  .entry .plus { grid-column: 3; grid-row: 1 / span 2; color: var(--slate); }
+  .date { font-size: .84rem; color: var(--slate); font-variant-numeric: tabular-nums; }
+  .status { display: inline-flex; align-items: center; gap: .45em; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+  .dot { width: .6em; height: .6em; border-radius: 50%; background: var(--slate); flex: none; }
+  .dot.live { background: var(--live); } .dot.dev { background: var(--dev); } .dot.proto { background: var(--proto); }
+  .entry > summary:hover .entry-title, .entry.is-now .entry-title { color: var(--cobalt); }
+  .entry-body { padding: 0 2.25rem 1.75rem 0; display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; }
+  .entry-sum { color: var(--ink-soft); font-size: .97rem; }
+  .entry-pic { display: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: .1rem .9rem; font-size: .84rem; color: var(--slate); }
+  .redacted { font-size: .84rem; font-weight: 600; color: var(--proto); }
+  .entry-links { display: flex; flex-wrap: wrap; gap: .6rem; padding-top: .3rem; }
+  .entry-links a { display: inline-flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .4rem 1.15rem; border-radius: 999px; font-size: .92rem; font-weight: 700; line-height: 1.4; text-decoration: none; transition: background-color .16s, color .16s; }
+  .entry-link { background: var(--cobalt); color: var(--on-cobalt); }
+  .entry-ask  { background: var(--ground); color: var(--cobalt); }
+  .entry-links a:hover { background: var(--ink); color: var(--ground); }
+
+  /* 横で映すレンズ。環の切れ目は、いま見ている分野の向き */
+  .stage { position: sticky; top: 6.5rem; }
+  .scope { position: relative; width: 100%; aspect-ratio: 1; }
+  .scope-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--field); }
+  .scope-ring path { transform-origin: 25px 25px; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+  .scope-glass { position: absolute; inset: 9.5%; border-radius: 50%; overflow: hidden; background: #0B1033; color: #FFFFFF; }
+  .scope-view { position: absolute; inset: 0; display: grid; place-items: center; background: #0B1033; }
+  .scope-view img { width: 100%; height: 100%; object-fit: cover; }
+  .scope-view span { padding: 0 10%; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; text-align: center; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+  .stage-name { margin-top: 1.2rem; text-align: center; font-weight: 700; line-height: 1.5; min-height: 3em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scope-view { animation: focus-view .42s ease-out both; }
+    @keyframes focus-view { from { filter: blur(16px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
   }
 
-  /* ── 視力表のように段階的に小さくなる導入部 ────────── */
+  /* ── 相談 ── */
+  .ask { position: relative; overflow: hidden; background: var(--fluor); color: #0B1033; }
+  .ask .inner { position: relative; padding-top: clamp(4.5rem, 10vw, 8.5rem); padding-bottom: clamp(4.5rem, 10vw, 8.5rem); }
+  .ask .big-c { position: absolute; right: -9rem; top: 50%; width: 38rem; height: 38rem; max-width: none; margin-top: -19rem; fill: #C6EA2C; transform: rotate(180deg); }
+  .ask h2 { position: relative; font-size: clamp(2.3rem, 6.6vw, 5.4rem); font-weight: 900; line-height: 1.18; letter-spacing: -.04em; }
+  .ask p { position: relative; margin-top: 1.5rem; max-width: 38em; font-weight: 500; color: #1D2550; }
+  .ask p + p { margin-top: .7rem; }
+  .ask .btn { position: relative; margin-top: 2.2rem; min-height: 4rem; padding: 1rem 2.4rem; font-size: 1.15rem; background: #1838D8; color: #FFFFFF; }
+  .ask .btn:hover { background: #0B1033; }
+  .ask :focus-visible { outline-color: #0B1033; }
 
-  .masthead {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s5);
-    padding: var(--s8) 0 var(--s7);
-    border-bottom: 2px solid var(--ink);
+  /* ── 末尾 ── */
+  .foot { padding-top: 3.5rem; padding-bottom: 4rem; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); font-size: .92rem; }
+  .foot h2 { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+  .foot p, .foot li { color: var(--slate); }
+  .foot p { margin-top: .7rem; }
+  .foot ul { list-style: none; padding: 0; margin-top: .7rem; display: grid; gap: .35rem; }
+  .foot .status { white-space: normal; font-weight: 500; color: var(--slate); }
+  .foot a { color: var(--ink); font-weight: 700; text-underline-offset: .3em; }
+  .foot a:hover { color: var(--cobalt); }
+
+  /* ── 画面の幅ごとの組みかえ ── */
+  @media (max-width: 62rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero h1 { font-size: clamp(3.6rem, 20.4vw, 10rem); }
+    .chart-box { width: 100%; max-width: 32rem; margin: 1rem auto 0; }
+    .works-grid { grid-template-columns: minmax(0, 1fr); }
+    .stage { display: none; }
+    .entry-pic { display: block; width: 100%; height: auto; max-width: 26rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--rule); }
+    .case.wide, .case.wide.flip { grid-template-columns: minmax(0, 1fr); }
+    .case.wide.flip .case-pic { order: 0; }
   }
-
-  .eyebrow {
-    font-family: var(--f-data);
-    font-size: .7rem;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--cobalt);
-    margin: 0;
-  }
-
-  .chart {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s3);
-  }
-
-  .chart-1 {
-    font-family: var(--f-display);
-    font-size: clamp(2.75rem, 9vw, 5.25rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: .04em;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .chart-2 {
-    font-family: var(--f-display);
-    font-size: clamp(1.15rem, 3vw, 1.6rem);
-    font-weight: 400;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: var(--measure);
-    text-wrap: balance;
-  }
-
-  .chart-3 {
-    font-size: .9rem;
-    line-height: 1.9;
-    color: var(--slate);
-    margin: 0;
-    max-width: var(--measure);
-  }
-
-  /* ── 集計 ──────────────────────────────────── */
-
-  .tally {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s6);
-    padding-top: var(--s2);
-  }
-
-  .tally-item {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .tally-n {
-    font-family: var(--f-data);
-    font-size: 1.75rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    color: var(--ink);
-  }
-
-  .tally-l {
-    font-family: var(--f-data);
-    font-size: .68rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--slate);
-  }
-
-  /* ── 絞り込み ───────────────────────────────── */
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2);
-    align-items: center;
-    padding: var(--s5) 0;
-    border-bottom: 1px solid var(--rule);
-    position: sticky;
-    top: 0;
-    background: var(--ground);
-    z-index: 5;
-  }
-
-  .filters-label {
-    font-family: var(--f-data);
-    font-size: .68rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--slate);
-    margin-right: var(--s2);
-  }
-
-  .chip {
-    font-family: var(--f-body);
-    font-size: .82rem;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 1px solid var(--rule);
-    padding: var(--s1) var(--s3);
-    cursor: pointer;
-    transition: border-color .15s, color .15s, background .15s;
-  }
-
-  .chip:hover { border-color: var(--cobalt); color: var(--cobalt); }
-
-  .chip:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 2px;
-  }
-
-  .chip[aria-pressed="true"] {
-    background: var(--cobalt);
-    border-color: var(--cobalt);
-    color: var(--ground);
-  }
-
-  /* ── 台帳本体 ───────────────────────────────── */
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--s3);
-    padding: var(--s7) 0 var(--s4);
-  }
-
-  .section-head h2 {
-    font-family: var(--f-display);
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    margin: 0;
-  }
-
-  .section-head .count {
-    font-family: var(--f-data);
-    font-size: .72rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--slate);
-  }
-
-  .section-head .fill {
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  .entry {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 0 var(--s5);
-    padding: var(--s5) 0;
-    border-bottom: 1px solid var(--rule-soft);
-    transition: background .15s;
-  }
-
-  .entry:hover { background: var(--ground-sub); }
-
-  .entry-meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s2);
-    padding-top: 4px;
-  }
-
-  .date {
-    font-family: var(--f-data);
-    font-size: .72rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--slate);
-    letter-spacing: .02em;
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s2);
-    font-family: var(--f-data);
-    font-size: .68rem;
-    letter-spacing: .04em;
-    color: var(--ink-soft);
-  }
-
-  .dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: var(--slate);
-  }
-
-  .dot.live  { background: var(--fluor); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fluor) 22%, transparent); }
-  .dot.dev   { background: var(--cobalt); }
-  .dot.proto { background: var(--amber); }
-  .dot.idea  { background: transparent; border: 1px solid var(--slate); }
-
-  .entry-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s3);
-    min-width: 0;
-  }
-
-  .entry-title {
-    font-family: var(--f-display);
-    font-size: 1.22rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 0;
-    letter-spacing: .02em;
-  }
-
-  .entry-sum {
-    font-size: .92rem;
-    line-height: 1.85;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 42rem;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2);
-  }
-
-  .tag {
-    font-family: var(--f-data);
-    font-size: .68rem;
-    letter-spacing: .02em;
-    color: var(--slate);
-    border: 1px solid var(--rule);
-    padding: 1px var(--s2);
-  }
-
-  .redacted {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s2);
-    font-family: var(--f-data);
-    font-size: .68rem;
-    color: var(--cobalt);
-    background: var(--cobalt-soft);
-    padding: 2px var(--s2);
-    align-self: flex-start;
-  }
-
-  .entry-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .4em;
-    font-family: var(--f-data);
-    font-size: .72rem;
-    letter-spacing: .03em;
-    color: var(--cobalt);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1px;
-    align-self: flex-start;
-    transition: border-color .15s;
-  }
-  .entry-link:hover { border-color: var(--cobalt); }
-  .entry-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-  .entry-link .arrow { font-size: .85em; }
-
-  /* 各項目からフォームへ。種類と本文が入った状態で開く */
-  .entry-ask {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: .45em;
-    font-family: var(--f-data);
-    font-size: .7rem;
-    letter-spacing: .06em;
-    color: var(--cobalt);
-    text-decoration: none;
-    border: 1px solid var(--rule);
-    padding: .3em .85em;
-    transition: border-color .15s, background .15s, color .15s;
-  }
-  .entry-ask:hover { border-color: var(--cobalt); background: var(--cobalt); color: var(--ground); }
-  .entry-ask:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-  .entry-ask .arrow { font-size: .85em; }
-
-  /* ── 依頼への導線 ───────────────────────────── */
-
-  .cta-band {
-    margin-top: var(--s8);
-    padding: var(--s7) 0;
-    border-top: 2px solid var(--ink);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s3);
-  }
-
-  .cta-band h2 {
-    font-family: var(--f-display);
-    font-size: clamp(1.5rem, 4vw, 2.1rem);
-    font-weight: 600;
-    letter-spacing: .04em;
-    line-height: 1.3;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .cta-band p {
-    font-size: .9rem;
-    line-height: 1.9;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 40rem;
-  }
-
-  .cta-link {
-    align-self: flex-start;
-    margin-top: var(--s3);
-    font-family: var(--f-data);
-    font-size: .78rem;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--ground);
-    background: var(--cobalt);
-    border: 1px solid var(--cobalt);
-    padding: var(--s3) var(--s6);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: .5em;
-    transition: opacity .15s;
-  }
-  .cta-link:hover { opacity: .85; }
-  .cta-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
-
-  /* ── そのほかの提供サービス（一行ずつの控えめな表記） ── */
-
-  .services-min {
-    margin-top: var(--s6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s3);
-  }
-
-  .services-min h2 {
-    font-family: var(--f-data);
-    font-size: .7rem;
-    font-weight: 400;
-    letter-spacing: .12em;
-    color: var(--slate);
-    margin: 0;
-  }
-
-  .services-min ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s2);
-  }
-
-  .services-min li {
-    font-size: .8rem;
-    line-height: 1.8;
-    color: var(--slate);
-  }
-
-  .services-min a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  .services-min a:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
-  .services-min a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-
-  .services-min li span { margin-left: .6em; }
-
-  /* ── 注記 ──────────────────────────────────── */
-
-  .note {
-    margin-top: var(--s8);
-    padding: var(--s5) 0 0;
-    border-top: 2px solid var(--ink);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s3);
-  }
-
-  .note h2 {
-    font-family: var(--f-display);
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: .06em;
-    margin: 0;
-  }
-
-  .note p {
-    font-size: .86rem;
-    line-height: 1.9;
-    color: var(--slate);
-    margin: 0;
-    max-width: 44rem;
-  }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s5);
-    padding-top: var(--s2);
-  }
-
-  .legend .status { font-size: .72rem; }
-
-  @media (max-width: 40rem) {
-    .entry { grid-template-columns: 1fr; gap: var(--s3); }
-    .entry-meta { flex-direction: row; align-items: center; gap: var(--s4); padding-top: 0; }
+  @media (max-width: 44rem) {
+    .case { grid-column: 1 / -1; }
+    .notice .inner { flex-direction: column; }
+    .notice-more { display: none; }
+    .bar { gap: .75rem; font-size: .92rem; }
+    .bar nav { gap: 1rem; }
+    .lens { width: 8.25rem; height: 8.25rem; }
+    .hero .actions .btn { flex: 1 1 100%; }
+    .case .actions .btn { flex: 1 1 100%; }
+    .tally { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+    .tally li { flex-direction: column; gap: .3rem; }
     .filters { position: static; }
+    .open-all { margin-left: 0; }
+    html { scroll-padding-top: 1rem; }
+    .entry > summary { grid-template-columns: minmax(0, 1fr) 1rem; }
+    .entry-meta { grid-column: 1; grid-row: auto; flex-direction: row; gap: 1rem; align-items: center; margin-top: .2rem; }
+    .entry .plus { grid-column: 2; grid-row: 1 / span 3; }
+    .entry-body { padding-right: 0; }
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    .ask .big-c { width: 24rem; height: 24rem; margin-top: -4rem; right: -8rem; }
+    .ask .btn { width: 100%; }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+  @media (max-width: 22.5rem) { .bar nav { gap: .7rem; font-size: .84rem; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  @media print { .chart-box, .stage, .filters { display: none; } }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="c" viewBox="0 0 50 50"><path d="M49.495 20A25 25 0 1 0 49.495 30L39.142 30A15 15 0 1 1 39.142 20Z"/></symbol></svg>
+<a class="skip" href="#works">作ったものの一覧へ</a>
 
-  <a class="notice-bar" href="https://naion-patient-guide.vercel.app" target="_blank" rel="noopener">
-    <span class="notice-tag">NEW</span>
-    <span class="notice-date">2026.08.30</span>
-    <span class="notice-text">患者さん向け資料「マンジャロと目のはなし」を公開しました — GLP-1薬と目の病気NAION、最新エビデンスのやさしい解説</span>
-    <span class="notice-arrow">↗</span>
+<header class="hero on-field">
+  <a class="notice" href="https://naion-patient-guide.vercel.app" target="_blank" rel="noopener">
+    <span class="inner">
+      <time datetime="2026-08-30">2026.08.30</time>
+      <span class="notice-text">患者さん向け資料「マンジャロと目のはなし」を公開しました<span class="notice-more"> — GLP-1薬と目の病気NAION、最新エビデンスのやさしい解説</span> <span role="img" aria-label="新しいタブで開きます">↗</span></span>
+    </span>
   </a>
 
-  <header class="masthead">
-    <div class="topline">
-      <p class="eyebrow">Clinical AI Implementation — 2026</p>
-      <div class="top-actions">
-        <a class="theme-toggle" href="articles.html">記事 →</a>
-        <a class="theme-toggle" href="eye/">眼科 →</a>
-        <a class="theme-toggle" href="progress.html">進捗 →</a>
-        <a class="theme-toggle" href="contact.html">仕事の相談 →</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える">◐ THEME</button>
-      </div>
-    </div>
-    <div class="chart">
-      <h1 class="chart-1">医療 × AI 実装事例</h1>
-      <p class="chart-2">現役の眼科医が、自分の現場の困りごとをそのままシステムにしてきた記録です。要件を決めるところから実装・運用まで、診療の合間に一人で回しています。</p>
-      <p class="chart-3">「AIは良さそうだけど、何から手を付ければ？」——答えは、自院で一番めんどくさい作業から。ここに並ぶ34件は、その考え方で実際につくって、いくつかは今も病院の中で動いているものです。</p>
-    </div>
-    <div class="tally">
-      <div class="tally-item"><span class="tally-n">34</span><span class="tally-l">実装したもの</span></div>
-      <div class="tally-item"><span class="tally-n">12</span><span class="tally-l">現場で稼働中</span></div>
-      <div class="tally-item"><span class="tally-n">9</span><span class="tally-l">医療・臨床</span></div>
-      <div class="tally-item"><span class="tally-n">9</span><span class="tally-l">iOS / ネイティブ</span></div>
-    </div>
-  </header>
+  <div class="inner bar">
+    <span class="home"><svg class="c-mark d-med" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg></span>
+    <nav aria-label="ページの案内">
+      <a href="articles.html">記事</a>
+      <a href="eye/">眼科</a>
+      <a href="progress.html">進捗</a>
+      <a href="contact.html">仕事の相談</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色を切り替える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button>
+  </div>
 
-  <nav class="filters" aria-label="分野で絞り込む">
-    <span class="filters-label">Filter</span>
-    <button class="chip" aria-pressed="true"  data-cat="all">すべて</button>
-    <button class="chip" aria-pressed="false" data-cat="med">医療・臨床</button>
-    <button class="chip" aria-pressed="false" data-cat="game">ゲーム</button>
-    <button class="chip" aria-pressed="false" data-cat="tool">アプリ・ツール</button>
-    <button class="chip" aria-pressed="false" data-cat="hw">ハードウェア</button>
-    <button class="chip" aria-pressed="false" data-cat="web">Web・文書</button>
-  </nav>
-
-  <main>
-
-    <!-- ══ 注目（1番手）：あの予想、どうなった？ ══════ -->
-    <section class="featured" aria-labelledby="yosou-title">
-      <span class="featured-flag"><span class="dot"></span>公開中 — 無料・登録不要</span>
-      <h2 id="yosou-title">あの予想、どうなった？</h2>
-      <a class="featured-url" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener">yosou-kotaeawase.vercel.app</a>
-
-      <p class="featured-lead">
-        「〇〇年までにこうなる」——あの日の予想は当たったのか。
-        専門家・経営者・政府などが<strong>公に出した予想を記録し、出典つきで答え合わせする</strong>サイトです。
-      </p>
-
-      <ul class="featured-points">
-        <li>
-          <b>年末の株価・為替予想を、実際の値と照合</b>
-          <span>証券会社や銀行のストラテジストが毎年出す日経平均・ドル円の年末予想を、実際の値と並べてグラフで比べます。点にカーソルを合わせると、誰の予想かがわかります。</span>
-        </li>
-        <li>
-          <b>予想した人・機関ごとの通算成績</b>
-          <span>年をまたいで、予想と実際の「平均のズレ」を集計します。予想した方の能力を評価するものではなく、記録として残すことが目的です。</span>
-        </li>
-        <li>
-          <b>毎日の答え合わせ</b>
-          <span>政府目標や業界の見通しなど、過去に公表された予想を1件ずつ取り上げて検証します。誤りがあれば訂正依頼を受け付けています。</span>
-        </li>
-      </ul>
-
-      <div class="featured-actions">
-        <a class="featured-cta" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener">サイトを見る <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <!-- ══ 注目：Dr. Reply（X運用支援・運用中） ══════ -->
-    <section class="featured featured-sub" aria-labelledby="drreply-title">
-      <span class="featured-flag"><span class="dot"></span>サービス公開中</span>
-      <h2 id="drreply-title">Dr. Reply</h2>
-      <a class="featured-url" href="https://drreply.jp" target="_blank" rel="noopener">drreply.jp</a>
-
-      <p class="featured-lead">
-        X（旧Twitter）の運用を、<strong>送信の前に必ず人が確認する形</strong>に組み替えるサービスです。
-        業種と専門領域を設定しておくと、X上の実在する公開投稿から
-        <strong>「返信する価値が高い相手」をAIが採点して並べます。</strong>
-        あわせて、自分用の投稿案とトレンド要約も用意します。
-      </p>
-
-      <ul class="featured-points">
-        <li>
-          <b>返信する相手を、AIが選んで並べる</b>
-          <span>業種と専門領域を設定しておくと、X上の実在する公開投稿から「返信する価値が高い相手」をAIが採点して並べます。あわせて自分用の投稿案とトレンド要約も用意します。</span>
-        </li>
-        <li>
-          <b>自動では送らない</b>
-          <span>自動フォロー・自動DM・無差別返信は行いません。送信は必ず人の確認を挟む承認型です。</span>
-        </li>
-        <li>
-          <b>複数の業種に対応</b>
-          <span>医療・美容・士業・クリエイターなど複数の業種に対応し、業種ごとに検索する母集団と、AIへの表現上の注意を切り替えます。</span>
-        </li>
-      </ul>
-
-      <div class="featured-amount">
-        <span class="figure">月額 5,478<span class="unit">円</span><span class="tax">税込</span> 〜</span>
-      </div>
-
-      <p class="featured-who">
-        Cloudflare Workers + D1 上で動作 ／ 認証はパスワードなしのマジックリンク ／ 決済はStripeのサブスクリプション
-      </p>
-
-      <div class="featured-actions">
-        <a class="featured-cta" href="https://drreply.jp" target="_blank" rel="noopener">サービスを見る <span aria-hidden="true">↗</span></a>
-        <a class="featured-cta featured-cta-ghost" href="contact.html?type=dr-reply#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
-        <span class="featured-price">フォームは「Dr. Reply」で開きます ／ 氏名と連絡先だけで送信できます</span>
-      </div>
-    </section>
-
-    <!-- ══ 注目：YouTube動画の自動運用（デモ公開・相談受付） ══ -->
-    <section class="featured featured-sub" aria-labelledby="ytauto-title">
-      <span class="featured-flag"><span class="dot"></span>デモ公開中 — 導入相談 受付中</span>
-      <h2 id="ytauto-title">YouTube動画の自動運用</h2>
-      <a class="featured-url" href="youtube-auto.html">デモは登録不要・架空のチャンネルで動きます</a>
-
-      <p class="featured-lead">
-        <strong>テーマを決めて、チャンネルをつなぐ。人が最初にするのは、それだけです。</strong>
-        企画、下調べ、台本、声、映像、サムネイル、アップロードまでを、仕組みが毎日進めます。
-        いま自分の3つのチャンネルで動かしているものを、だれでも触れるデモにしました。
-      </p>
-
-      <ul class="featured-points">
-        <li>
-          <b>決めるのは、だれに何を話すか</b>
-          <span>テーマ、話し方、1日の本数、公開の時刻を画面で選びます。題材の候補はAIが出して予定に並べ、順番はいつでも変えられます。</span>
-        </li>
-        <li>
-          <b>点検に通らない動画は、公開せずに止まる</b>
-          <span>台本を資料と突き合わせ、声と字幕まで確かめてからアップロードします。引っかかったものは止めて、メールで知らせます。</span>
-        </li>
-        <li>
-          <b>公開のしかたを選べる</b>
-          <span>決めた時刻に予約公開するか、限定公開で上げておいて人が見てから公開するかを、チャンネルごとに決められます。</span>
-        </li>
-      </ul>
-
-      <div class="featured-actions">
-        <a class="featured-cta" href="youtube-auto.html#demo">デモを触ってみる <span aria-hidden="true">→</span></a>
-        <a class="featured-cta featured-cta-ghost" href="youtube-auto.html#ask">使ってみたい方はご相談ください <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <!-- ══ 注目：クリニックのAI、最初の3段階（無料教材） ══ -->
-    <section class="featured featured-sub" aria-labelledby="guide-title">
-      <span class="featured-flag"><span class="dot"></span>無料公開中 — 登録不要</span>
-      <h2 id="guide-title">クリニックのAI、最初の3段階</h2>
-      <a class="featured-url" href="https://stvisualrevolution-sys.github.io/clinic-ai-guide/">stvisualrevolution-sys.github.io/clinic-ai-guide</a>
-
-      <p class="featured-lead">
-        「うちにAI、どう入れたらいい？」というご相談が増えました。ただ、
-        <strong>相談する側がAIを一度も触っていないと、話が噛み合いません。</strong>
-        AIが何を間違えるかを知らないままでは、任せていい範囲の判断ができないからです。
-        そこで、<strong>相談の前に読んでもらうための教材</strong>を無料で公開しました。
-        費用はかかりません。必要なのは無料のAIサービスひとつと、数時間です。
-      </p>
-
-      <ul class="featured-points">
-        <li>
-          <b>段階0 ── AIの当たり外れがわかる</b>
-          <span>まずAIにわざと間違えてもらう演習から始めます。そのうえで自院の業務を「任せていい／絶対に渡さない」に仕分けします。医療で使うなら、ここを飛ばすと事故になります。</span>
-        </li>
-        <li>
-          <b>段階1 ── 毎日の仕事をAIと回せる</b>
-          <span>患者さん向けの説明文、院内掲示、求人原稿、議事録。実務でそのまま使える頼み方を、悪い例と良い例を並べて載せています。コピーしてすぐ試せます。</span>
-        </li>
-        <li>
-          <b>段階2 ── 指示書が書ける</b>
-          <span>毎回ゼロから説明するのをやめて、使い回せる1枚にまとめます。ここを越えると「AIを使う人」から「AIに仕事を渡せる人」に変わります。</span>
-        </li>
-      </ul>
-
-      <p class="featured-who">
-        全8段階のうち、0〜2を公開しています。<strong>運営の判断ができるようになるのは段階2まで。</strong>
-        多くの院にとって必要なのはここまでで、それ以上は1院に1人いれば足ります。<br>
-        院長・事務長 ／ 開業準備中の方 ／ 院内のDX担当者 ／ 何から手を付けるか決めかねている方
-      </p>
-
-      <div class="featured-actions">
-        <a class="featured-cta" href="https://stvisualrevolution-sys.github.io/clinic-ai-guide/">教材を読む（無料） <span aria-hidden="true">→</span></a>
-        <span class="featured-price">全編無料 ／ 登録不要 ／ 院内研修にそのまま使っていただいて構いません</span>
-      </div>
-    </section>
-
-    <!-- ══ 注目：電子手術台帳（導入受付） ══════════ -->
-    <section class="featured featured-sub" aria-labelledby="ledger-title">
-      <span class="featured-flag"><span class="dot"></span>導入相談 受付中</span>
-      <h2 id="ledger-title">電子手術台帳</h2>
-
-      <p class="featured-lead">
-        手術予定の管理を、ホワイトボードとExcelから引き上げるための院内Webシステムです。
-        週間タイムライン上で枠をつかんで動かし、決まった予定はそのまま<strong>申込書として出力</strong>できます。
-        いま実際の病院内サーバーで動いているものを、<strong>そちらの運用に合わせて仕立て直す形</strong>でお渡しします。
-      </p>
-
-      <ul class="featured-points">
-        <li>
-          <b>枠の調整を画面の上で終わらせる</b>
-          <span>週間タイムラインで手術枠をドラッグして動かせます。既存のExcel台帳は取り込めるので、これまでの記録を捨てずに移行できます。</span>
-        </li>
-        <li>
-          <b>作って終わりではないものを渡す</b>
-          <span>本体は約18,000行、リリースは48版を重ねています。実際の現場で回しながら直し続けてきたものが土台です。</span>
-        </li>
-        <li>
-          <b>操作を人に聞かなくて済む</b>
-          <span>「この画面で何ができるか」をAIが日本語で答えるヘルプボットが付属します。スタッフへの説明にかかる手間を減らせます。</span>
-        </li>
-      </ul>
-
-      <div class="featured-amount">
-        <span class="figure">9.8<span class="unit">万円</span> 〜 99.8<span class="unit">万円</span><span class="tax">税別</span></span>
-        <span class="gross">税込 107,800円 〜 1,097,800円</span>
-        <span class="terms">施設の規模と、どこまで作り込むかによって変わります。まずは現状をうかがったうえでお見積りします。</span>
-      </div>
-
-      <p class="featured-who">
-        単科クリニック ／ 有床診療所 ／ 中小規模の病院 ／ 手術室を複数持つ施設<br>
-        既存の電子カルテはそのままで、手術予定の管理だけを切り出して導入できます
-      </p>
-
-      <div class="featured-actions">
-        <a class="featured-cta" href="contact.html?type=surgical-ledger#form">導入について相談する <span aria-hidden="true">→</span></a>
-        <a class="featured-cta featured-cta-ghost" href="https://surgery-registry-demo-wine.vercel.app" target="_blank" rel="noopener">デモを触ってみる <span aria-hidden="true">↗</span></a>
-        <span class="featured-price">フォームは「電子手術台帳の導入相談」で開きます ／ 氏名と連絡先だけで送信できます</span>
-      </div>
-
-      <p class="featured-demo-note">
-        デモは実際に病院で動いているものと同じシステムに、架空の患者データを入れたものです。
-        ログインは要りません。登録も並べ替えも削除も、遠慮なく触ってみてください。
-        入力した内容はどこにも保存されず、しばらく置くと元の状態に戻ります。
-      </p>
-
-      <p style="margin: var(--s5) 0 0;"><span class="redacted">導入先の医療機関名は非公開</span></p>
-    </section>
-
-    <!-- ══ 医療・臨床 ══════════════════════════ -->
-    <section data-sec="med">
-      <div class="section-head">
-        <h2>医療・臨床</h2><span class="count">9</span><span class="fill"></span>
-      </div>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.09.03</span>
-          <span class="status"><span class="dot dev"></span>開発中</span>
+  <div class="inner">
+    <div class="hero-grid">
+      <div>
+        <h1>医療<span class="x">×</span>AI<br>実装事例</h1>
+        <p class="hero-lead">現役の眼科医が、自分の現場の困りごとをそのままシステムにしてきた記録です。要件を決めるところから実装・運用まで、診療の合間に一人で回しています。</p>
+        <p class="hero-sub">「AIは良さそうだけど、何から手を付ければ？」——答えは、自院で一番めんどくさい作業から。ここに並ぶ34件は、その考え方で実際につくって、いくつかは今も病院の中で動いているものです。</p>
+        <div class="actions">
+          <a class="btn btn-main" href="contact.html">仕事の相談をする</a>
+          <a class="btn btn-line" href="#works">作ったものを見る</a>
         </div>
-        <div class="entry-body">
-          <h3 class="entry-title">手術同意サービス（OpeConsent）</h3>
+      </div>
+      <!-- 視力検査表。環は、下の一覧（.entry）から script が並べる。手で直すところはない -->
+      <div class="chart-box">
+        <div class="chart" id="chart"></div>
+        <a class="chart-now" id="chartNow" href="#works"><span class="st"></span><span class="nm">作ったものの一覧へ</span></a>
+        <p class="chart-key">環ひとつが、作ったもの1件。新しいものほど大きく、<b>黄色はいま動いているもの</b>です。切れ目の向きが分野を表します。</p>
+      </div>
+    </div>
+    <ul class="tally">
+      <li><b>34</b>実装したもの</li>
+      <li><b>12</b>現場で稼働中</li>
+      <li><b>9</b>医療・臨床</li>
+      <li><b>9</b>iOS / ネイティブ</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- ══ 注目の5つ ══════════════════════════ -->
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="inner">
+      <h2 class="sec-title" id="cases-title">まず見てほしい5つ</h2>
+      <div class="cases-grid">
+        <article class="case wide" aria-labelledby="yosou-title">
+          <a class="case-pic whole" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener" style="--p:#FF6A2B" tabindex="-1" aria-hidden="true"><img src="assets/top/yosou.webp" alt="" width="1300" height="967" loading="lazy" decoding="async"></a>
+          <div class="case-text">
+            <p class="case-state"><span class="dot live"></span>公開中 — 無料・登録不要</p>
+            <h3 id="yosou-title">あの予想、どうなった？</h3>
+            <p class="case-lead">
+          「〇〇年までにこうなる」——あの日の予想は当たったのか。
+          専門家・経営者・政府などが<strong>公に出した予想を記録し、出典つきで答え合わせする</strong>サイトです。
+            </p>
+            <div class="points">
+            <details><summary>年末の株価・為替予想を、実際の値と照合<span class="plus" aria-hidden="true"></span></summary><p>証券会社や銀行のストラテジストが毎年出す日経平均・ドル円の年末予想を、実際の値と並べてグラフで比べます。点にカーソルを合わせると、誰の予想かがわかります。</p></details>
+            <details><summary>予想した人・機関ごとの通算成績<span class="plus" aria-hidden="true"></span></summary><p>年をまたいで、予想と実際の「平均のズレ」を集計します。予想した方の能力を評価するものではなく、記録として残すことが目的です。</p></details>
+            <details><summary>毎日の答え合わせ<span class="plus" aria-hidden="true"></span></summary><p>政府目標や業界の見通しなど、過去に公表された予想を1件ずつ取り上げて検証します。誤りがあれば訂正依頼を受け付けています。</p></details>
+            </div>
+            <div class="actions">
+              <a class="btn btn-main" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener">サイトを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="case" aria-labelledby="drreply-title">
+          <a class="case-pic fit" href="https://drreply.jp" target="_blank" rel="noopener" style="--p:#FF7D66" tabindex="-1" aria-hidden="true"><img src="assets/top/dr-reply.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+          <div class="case-text">
+            <p class="case-state"><span class="dot live"></span>サービス公開中</p>
+            <h3 id="drreply-title">Dr. Reply</h3>
+            <p class="case-lead">
+          X（旧Twitter）の運用を、<strong>送信の前に必ず人が確認する形</strong>に組み替えるサービスです。
+          業種と専門領域を設定しておくと、X上の実在する公開投稿から
+          <strong>「返信する価値が高い相手」をAIが採点して並べます。</strong>
+          あわせて、自分用の投稿案とトレンド要約も用意します。
+            </p>
+            <p class="price"><b>月額 5,478円<small>（税込）</small> 〜</b></p>
+            <div class="points">
+            <details><summary>返信する相手を、AIが選んで並べる<span class="plus" aria-hidden="true"></span></summary><p>業種と専門領域を設定しておくと、X上の実在する公開投稿から「返信する価値が高い相手」をAIが採点して並べます。あわせて自分用の投稿案とトレンド要約も用意します。</p></details>
+            <details><summary>自動では送らない<span class="plus" aria-hidden="true"></span></summary><p>自動フォロー・自動DM・無差別返信は行いません。送信は必ず人の確認を挟む承認型です。</p></details>
+            <details><summary>複数の業種に対応<span class="plus" aria-hidden="true"></span></summary><p>医療・美容・士業・クリエイターなど複数の業種に対応し、業種ごとに検索する母集団と、AIへの表現上の注意を切り替えます。</p></details>
+            <details><summary>動いているしくみ<span class="plus" aria-hidden="true"></span></summary><p>Cloudflare Workers + D1 上で動作 ／ 認証はパスワードなしのマジックリンク ／ 決済はStripeのサブスクリプション</p></details>
+            </div>
+            <div class="actions">
+              <a class="btn btn-main" href="https://drreply.jp" target="_blank" rel="noopener">サービスを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+              <a class="btn btn-line" href="contact.html?type=dr-reply#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="case-note">フォームは「Dr. Reply」で開きます ／ 氏名と連絡先だけで送信できます</p>
+          </div>
+        </article>
+        <article class="case" aria-labelledby="ytauto-title">
+          <a class="case-pic" href="youtube-auto.html#demo" style="--p:#0B1033" tabindex="-1" aria-hidden="true"><img src="assets/top/youtube-auto.webp" alt="" width="1200" height="1013" loading="lazy" decoding="async"></a>
+          <div class="case-text">
+            <p class="case-state"><span class="dot live"></span>デモ公開中 — 導入相談 受付中</p>
+            <h3 id="ytauto-title">YouTube動画の自動運用</h3>
+            <p class="case-lead">
+          <strong>テーマを決めて、チャンネルをつなぐ。人が最初にするのは、それだけです。</strong>
+          企画、下調べ、台本、声、映像、サムネイル、アップロードまでを、仕組みが毎日進めます。
+          いま自分の3つのチャンネルで動かしているものを、だれでも触れるデモにしました。
+            </p>
+            <div class="points">
+            <details><summary>決めるのは、だれに何を話すか<span class="plus" aria-hidden="true"></span></summary><p>テーマ、話し方、1日の本数、公開の時刻を画面で選びます。題材の候補はAIが出して予定に並べ、順番はいつでも変えられます。</p></details>
+            <details><summary>点検に通らない動画は、公開せずに止まる<span class="plus" aria-hidden="true"></span></summary><p>台本を資料と突き合わせ、声と字幕まで確かめてからアップロードします。引っかかったものは止めて、メールで知らせます。</p></details>
+            <details><summary>公開のしかたを選べる<span class="plus" aria-hidden="true"></span></summary><p>決めた時刻に予約公開するか、限定公開で上げておいて人が見てから公開するかを、チャンネルごとに決められます。</p></details>
+            </div>
+            <div class="actions">
+              <a class="btn btn-main" href="youtube-auto.html#demo">デモを触ってみる <span aria-hidden="true">→</span></a>
+              <a class="btn btn-line" href="youtube-auto.html#ask">使ってみたい方はご相談ください <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="case-note"><a href="youtube-auto.html">デモは登録不要・架空のチャンネルで動きます</a></p>
+          </div>
+        </article>
+        <article class="case wide flip" aria-labelledby="guide-title">
+          <a class="case-pic" href="https://stvisualrevolution-sys.github.io/clinic-ai-guide/" style="--p:#0E7A6E" tabindex="-1" aria-hidden="true"><img src="assets/top/clinic-ai-guide.webp" alt="" width="1100" height="819" loading="lazy" decoding="async"></a>
+          <div class="case-text">
+            <p class="case-state"><span class="dot live"></span>無料公開中 — 登録不要</p>
+            <h3 id="guide-title">クリニックのAI、最初の3段階</h3>
+            <p class="case-lead">
+          「うちにAI、どう入れたらいい？」というご相談が増えました。ただ、
+          <strong>相談する側がAIを一度も触っていないと、話が噛み合いません。</strong>
+          AIが何を間違えるかを知らないままでは、任せていい範囲の判断ができないからです。
+          そこで、<strong>相談の前に読んでもらうための教材</strong>を無料で公開しました。
+          費用はかかりません。必要なのは無料のAIサービスひとつと、数時間です。
+            </p>
+            <div class="points">
+            <details><summary>段階0 ── AIの当たり外れがわかる<span class="plus" aria-hidden="true"></span></summary><p>まずAIにわざと間違えてもらう演習から始めます。そのうえで自院の業務を「任せていい／絶対に渡さない」に仕分けします。医療で使うなら、ここを飛ばすと事故になります。</p></details>
+            <details><summary>段階1 ── 毎日の仕事をAIと回せる<span class="plus" aria-hidden="true"></span></summary><p>患者さん向けの説明文、院内掲示、求人原稿、議事録。実務でそのまま使える頼み方を、悪い例と良い例を並べて載せています。コピーしてすぐ試せます。</p></details>
+            <details><summary>段階2 ── 指示書が書ける<span class="plus" aria-hidden="true"></span></summary><p>毎回ゼロから説明するのをやめて、使い回せる1枚にまとめます。ここを越えると「AIを使う人」から「AIに仕事を渡せる人」に変わります。</p></details>
+            <details><summary>どこまで読めばいいか<span class="plus" aria-hidden="true"></span></summary><p>全8段階のうち、0〜2を公開しています。<strong>運営の判断ができるようになるのは段階2まで。</strong>
+多くの院にとって必要なのはここまでで、それ以上は1院に1人いれば足ります。<br>
+院長・事務長 ／ 開業準備中の方 ／ 院内のDX担当者 ／ 何から手を付けるか決めかねている方</p></details>
+            </div>
+            <div class="actions">
+              <a class="btn btn-main" href="https://stvisualrevolution-sys.github.io/clinic-ai-guide/">教材を読む（無料） <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="case-note">全編無料 ／ 登録不要 ／ 院内研修にそのまま使っていただいて構いません</p>
+          </div>
+        </article>
+        <article class="case wide" aria-labelledby="ledger-title">
+          <a class="case-pic" href="https://surgery-registry-demo-wine.vercel.app" target="_blank" rel="noopener" style="--p:#D8FA45" tabindex="-1" aria-hidden="true"><img src="assets/top/surgical-ledger.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></a>
+          <div class="case-text">
+            <p class="case-state"><span class="dot live"></span>導入相談 受付中</p>
+            <h3 id="ledger-title">電子手術台帳</h3>
+            <p class="case-lead">
+          手術予定の管理を、ホワイトボードとExcelから引き上げるための院内Webシステムです。
+          週間タイムライン上で枠をつかんで動かし、決まった予定はそのまま<strong>申込書として出力</strong>できます。
+          いま実際の病院内サーバーで動いているものを、<strong>そちらの運用に合わせて仕立て直す形</strong>でお渡しします。
+            </p>
+            <p class="price"><b>9.8<small>万円</small> 〜 99.8<small>万円（税別）</small></b>税込 107,800円 〜 1,097,800円<br>施設の規模と、どこまで作り込むかによって変わります。まずは現状をうかがったうえでお見積りします。</p>
+            <div class="points">
+            <details><summary>枠の調整を画面の上で終わらせる<span class="plus" aria-hidden="true"></span></summary><p>週間タイムラインで手術枠をドラッグして動かせます。既存のExcel台帳は取り込めるので、これまでの記録を捨てずに移行できます。</p></details>
+            <details><summary>作って終わりではないものを渡す<span class="plus" aria-hidden="true"></span></summary><p>本体は約18,000行、リリースは48版を重ねています。実際の現場で回しながら直し続けてきたものが土台です。</p></details>
+            <details><summary>操作を人に聞かなくて済む<span class="plus" aria-hidden="true"></span></summary><p>「この画面で何ができるか」をAIが日本語で答えるヘルプボットが付属します。スタッフへの説明にかかる手間を減らせます。</p></details>
+            <details><summary>どんな施設に向いているか<span class="plus" aria-hidden="true"></span></summary><p>単科クリニック ／ 有床診療所 ／ 中小規模の病院 ／ 手術室を複数持つ施設<br>
+既存の電子カルテはそのままで、手術予定の管理だけを切り出して導入できます</p></details>
+            <details><summary>デモについて<span class="plus" aria-hidden="true"></span></summary><p>デモは実際に病院で動いているものと同じシステムに、架空の患者データを入れたものです。
+ログインは要りません。登録も並べ替えも削除も、遠慮なく触ってみてください。
+入力した内容はどこにも保存されず、しばらく置くと元の状態に戻ります。</p></details>
+            </div>
+            <div class="actions">
+              <a class="btn btn-main" href="contact.html?type=surgical-ledger#form">導入について相談する <span aria-hidden="true">→</span></a>
+              <a class="btn btn-line" href="https://surgery-registry-demo-wine.vercel.app" target="_blank" rel="noopener">デモを触ってみる <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            </div>
+            <p class="case-note">フォームは「電子手術台帳の導入相談」で開きます ／ 氏名と連絡先だけで送信できます ／ 導入先の医療機関名は非公開</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 一覧 ══════════════════════════════
+       1件増やすとき: 同じ分野の <details class="entry"> をまるごと写して、中身を書き換える。
+       ・id は w- で始まる、ほかと重ならない名前にする
+       ・画面の写真があれば assets/top/ に正方形の .webp を置き、entry-pic で指す（なければその行ごと消す）
+       ・冒頭の視力検査表と、横のレンズには自動で出る
+       ・分野の件数（count）、冒頭の件数（tally）、<title> と og: の件数は手で直す
+  ══════════════════════════════════════ -->
+  <section class="works" id="works" aria-labelledby="works-title">
+    <div class="inner">
+      <div class="works-head">
+        <h2 class="sec-title" id="works-title">作ったもの、全34件</h2>
+        <p>押すと、くわしい説明が開きます。</p>
+      </div>
+      <div class="filters">
+        <div class="filter-set" role="group" aria-label="分野で絞り込む">
+        <button class="chip" type="button" aria-pressed="true" data-cat="all">すべて</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="med"><svg class="c-mark d-med" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg>医療・臨床</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="game"><svg class="c-mark d-game" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg>ゲーム</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="tool"><svg class="c-mark d-tool" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg>アプリ・ツール</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="hw"><svg class="c-mark d-hw" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg>ハードウェア</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="web"><svg class="c-mark d-web" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg>Web・文書</button>
+        </div>
+        <button class="open-all" id="openAll" type="button" aria-pressed="false">すべて開く</button>
+      </div>
+      <div class="works-grid">
+        <div id="worksList">
+      <section class="group" data-sec="med">
+        <div class="group-head"><svg class="c-mark d-med" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg><h3>医療・臨床</h3><span class="count">9件</span></div>
+
+        <details class="entry" id="w-ope-consent" data-cat="med" data-short="手術同意サービス">
+          <summary>
+            <span class="entry-title">手術同意サービス（OpeConsent）</span>
+            <span class="entry-one">白内障手術の説明を、動画・クイズ・電子サインの一本道に</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.09.03</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">白内障手術の説明を「動画を見る → 理解度クイズに答える → 電子サインする」の一本道にそろえ、視聴した秒数とクイズの回答を記録として残す院内向けサービス。説明のばらつきと「聞いていない」のすれ違いを減らすのが狙い。複数施設での運用を見据えて、スタッフ認証と運営者コンソールまで実装済み。MVPとして開発中。</p>
           <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Firebase</span></div>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.08.30</span>
-          <span class="status"><span class="dot live"></span>公開中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">マンジャロと目のはなし — 患者さま向け資料</h3>
+          </div>
+        </details>
+        <details class="entry" id="w-naion-guide" data-cat="med" data-short="マンジャロと目のはなし">
+          <summary>
+            <span class="entry-title">マンジャロと目のはなし — 患者さま向け資料</span>
+            <span class="entry-one">GLP-1薬と、まれな目の病気 NAION の関係を1枚でやさしく</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>公開中</span><span class="date">2026.08.30</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/naion-guide.webp" alt="マンジャロと目のはなしの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">GLP-1受容体作動薬と、まれな目の病気 NAION（非動脈炎性前部虚血性視神経症）の関係について、最新の研究と公的機関の判断をもとに患者さま向けにやさしくまとめた1枚の説明ページ。診察室での口頭説明を補うために作り、スマホで読める形で公開している。</p>
           <div class="tags"><span class="tag">HTML</span><span class="tag">Vercel</span></div>
-          <a class="entry-link" href="https://naion-patient-guide.vercel.app" target="_blank" rel="noopener">資料を読む <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.07.28</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">院内体制チェック</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://naion-patient-guide.vercel.app" target="_blank" rel="noopener">資料を読む <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-innai-check" data-cat="med">
+          <summary>
+            <span class="entry-title">院内体制チェック</span>
+            <span class="entry-one">無床診療所に義務づけられた指針・研修・記録を、1か所で管理</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.07.28</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/innai-check.webp" alt="院内体制チェックの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">無床診療所が医療法で義務づけられている指針・研修・記録（医療法6条の12／施行規則1条の11）を1か所で管理し、年度ごとに1枚の実施記録として印刷・PDF保存できる道具。データは端末内にのみ保存しサーバーへは一切送らない設計で、患者情報は扱わない前提。ビルド不要・外部ライブラリなしの静的アプリ。</p>
           <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
-          <a class="entry-link" href="https://stvisualrevolution-sys.github.io/innai-taisei-check/" target="_blank" rel="noopener">アプリを使ってみる <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=innai-check#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.07.25</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">電子手術台帳</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://stvisualrevolution-sys.github.io/innai-taisei-check/" target="_blank" rel="noopener">アプリを使ってみる <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=innai-check#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-surgical-ledger" data-cat="med">
+          <summary>
+            <span class="entry-title">電子手術台帳</span>
+            <span class="entry-one">手術予定の登録から、枠の調整、申込書の出力まで</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.07.25</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/surgical-ledger.webp" alt="電子手術台帳の画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">手術予定の登録・枠調整・申込書出力までを一手に引き受ける院内Webシステム。週間タイムライン上で枠を動かし、Excel取込とバックアップにも対応する。本体は約18,000行、リリースは48版を数え、実際の病院内サーバーで稼働中。操作方法をAIが日本語で答えるヘルプボットも付属する。</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Next.js</span><span class="tag">Gemini</span></div>
           <span class="redacted">導入先の医療機関名は非公開</span>
-          <a class="entry-link" href="https://surgery-registry-demo-wine.vercel.app" target="_blank" rel="noopener">デモを触ってみる（架空データ・ログイン不要） <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=surgical-ledger#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.07.09</span>
-          <span class="status"><span class="dot dev"></span>開発中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">KartePaste</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://surgery-registry-demo-wine.vercel.app" target="_blank" rel="noopener">デモを触ってみる（架空データ・ログイン不要） <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=surgical-ledger#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-kartepaste" data-cat="med">
+          <summary>
+            <span class="entry-title">KartePaste</span>
+            <span class="entry-one">診察中の会話を録音して、カルテの形に整えて貼り付ける</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.07.09</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">診察中の会話をiPhoneで録音し、文字起こしからSOAP形式への整形までを端末内で完結させ、PC側のカルテ画面へ貼り付ける仕組み。iOSアプリ・中継サーバ・BLE小型デバイス・Windows常駐ツールの4つで構成される。音声を外部に送らない設計。</p>
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">MLX / Gemma</span><span class="tag">Cloudflare Workers</span><span class="tag">BLE</span><span class="tag">ESP32-S3</span></div>
-          <a class="entry-ask" href="contact.html?type=kartepaste#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med tool">
-        <div class="entry-meta">
-          <span class="date">2026.07.08</span>
-          <span class="status"><span class="dot live"></span>配信中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">自分のオペ台帳</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=kartepaste#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-my-op-ledger" data-cat="med tool">
+          <summary>
+            <span class="entry-title">自分のオペ台帳</span>
+            <span class="entry-one">自分の手術件数を、カレンダーに記録するiOSアプリ</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>配信中</span><span class="date">2026.07.08</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/my-op-ledger.webp" alt="自分のオペ台帳の画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">医師が自分の1日あたりの手術件数をカレンダーに記録するiOSアプリ。共有ダッシュボードで全員の累計・当月件数が一覧できるが、書き込めるのは自分の分だけ。扱うのは件数のみで、患者情報は持たない。App Storeで配信中（無料）。</p>
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span><span class="tag">XcodeGen</span></div>
-          <a class="entry-link" href="https://apps.apple.com/jp/app/id6795844176" target="_blank" rel="noopener">App Storeで見る <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=my-op-ledger#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.07.02</span>
-          <span class="status"><span class="dot proto"></span>試作</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Web電子カルテ（web-emr）</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://apps.apple.com/jp/app/id6795844176" target="_blank" rel="noopener">App Storeで見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=my-op-ledger#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-web-emr" data-cat="med" data-short="Web電子カルテ">
+          <summary>
+            <span class="entry-title">Web電子カルテ（web-emr）</span>
+            <span class="entry-one">上書きせず、版を重ねて残すクラウド型カルテの土台</span>
+            <span class="entry-meta"><span class="status"><span class="dot proto"></span>試作</span><span class="date">2026.07.02</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">医療機関と非医療業種の両方に対応するクラウド型電子カルテSaaSの土台。カルテの改ざんを防ぐため、記録は上書きせず版を追記し、ハッシュチェーンで連結する設計を採った。国内の医療情報ガイドライン準拠を前提に、テナント分離の方針を固めたところで、現在は基盤を構築中。認証・監査ログは未実装。</p>
           <div class="tags"><span class="tag">Next.js 15</span><span class="tag">Hono</span><span class="tag">Drizzle ORM</span><span class="tag">Supabase</span><span class="tag">Zod</span></div>
-          <a class="entry-ask" href="contact.html?type=web-emr#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.06.05</span>
-          <span class="status"><span class="dot live"></span>公開中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Wakoto — AI音声カルテ 紹介ページ</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=web-emr#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-wakoto" data-cat="med" data-short="Wakoto">
+          <summary>
+            <span class="entry-title">Wakoto — AI音声カルテ 紹介ページ</span>
+            <span class="entry-one">話した言葉を、そのままカルテの文面にするサービスの紹介ページ</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>公開中</span><span class="date">2026.06.05</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">話した言葉をそのままカルテ文面にするサービスの紹介ページ。利用規約とプライバシーポリシーまで含めて公開済み。</p>
           <div class="tags"><span class="tag">HTML / CSS</span><span class="tag">Vercel</span></div>
-          <a class="entry-ask" href="contact.html?type=wakoto#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="med">
-        <div class="entry-meta">
-          <span class="date">2026.06.06</span>
-          <span class="status"><span class="dot proto"></span>制作</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">歯科矯正 ランディングページ</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=wakoto#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-ortho-lp" data-cat="med" data-short="歯科矯正の&#8203;紹介ページ">
+          <summary>
+            <span class="entry-title">歯科矯正 ランディングページ</span>
+            <span class="entry-one">小児・成人の歯列矯正を紹介する、1ページ完結のサイト</span>
+            <span class="entry-meta"><span class="status"><span class="dot proto"></span>制作</span><span class="date">2026.06.06</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">小児・成人の歯列矯正をテーマにした1ページ完結の紹介ページ。WordPressにそのまま貼り付けられる形式も用意した。</p>
           <div class="tags"><span class="tag">HTML / CSS</span><span class="tag">WordPress</span></div>
           <span class="redacted">依頼元の医院名は非公開</span>
-          <a class="entry-ask" href="contact.html?type=ortho-lp#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-    </section>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=ortho-lp#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+      </section>
 
-    <!-- ══ ゲーム ══════════════════════════════ -->
-    <section data-sec="game">
-      <div class="section-head">
-        <h2>ゲーム</h2><span class="count">4</span><span class="fill"></span>
-      </div>
+      <section class="group" data-sec="game">
+        <div class="group-head"><svg class="c-mark d-game" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg><h3>ゲーム</h3><span class="count">4件</span></div>
 
-      <article class="entry" data-cat="game">
-        <div class="entry-meta">
-          <span class="date">2026.07.17</span>
-          <span class="status"><span class="dot dev"></span>提出準備</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">百鬼夜空 — 和風弾幕シューティング</h3>
+        <details class="entry" id="w-hyakki-yazora" data-cat="game" data-short="百鬼夜空">
+          <summary>
+            <span class="entry-title">百鬼夜空 — 和風弾幕シューティング</span>
+            <span class="entry-one">敵を倒すほど夜空に色が戻る、浮世絵風のシューティング</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>提出準備</span><span class="date">2026.07.17</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">浮世絵風のビジュアルで妖怪を撃ち祓う縦スクロールシューティング。敵を倒すほど墨一色の夜空に色が戻る「浄化彩色」が核の仕掛け。図鑑・恒久強化・機体4種を備え、v1.5まで到達。</p>
           <div class="tags"><span class="tag">SpriteKit</span><span class="tag">SwiftUI</span><span class="tag">StoreKit 2</span><span class="tag">XcodeGen</span></div>
-          <a class="entry-ask" href="contact.html?type=hyakki-yazora#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="game">
-        <div class="entry-meta">
-          <span class="date">2026.06.07</span>
-          <span class="status"><span class="dot live"></span>配信中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">封印デッキ — ローグライク・デッキ構築</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=hyakki-yazora#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-fuin-deck" data-cat="game" data-short="封印デッキ">
+          <summary>
+            <span class="entry-title">封印デッキ — ローグライク・デッキ構築</span>
+            <span class="entry-one">妖怪を倒さず封印して、カードにするデッキ構築ゲーム</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>配信中</span><span class="date">2026.06.07</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/fuin-deck.webp" alt="封印デッキの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">敵の妖怪を「倒す」のではなく「封印してカードにする」独自システムを核にした1人用デッキ構築ゲーム。分岐マップ・ショップ・レリック・難易度解放まで実装済み。アートと効果音は生成ツールを自作して用意した。App Storeで配信中（無料）。</p>
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">StoreKit 2</span><span class="tag">Supabase</span><span class="tag">Python</span></div>
-          <a class="entry-link" href="https://apps.apple.com/jp/app/id6775309819" target="_blank" rel="noopener">App Storeで見る <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=fuin-deck#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="game">
-        <div class="entry-meta">
-          <span class="date">2026.07.05</span>
-          <span class="status"><span class="dot dev"></span>開発中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">チャリ走</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://apps.apple.com/jp/app/id6775309819" target="_blank" rel="noopener">App Storeで見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=fuin-deck#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-chari-sou" data-cat="game">
+          <summary>
+            <span class="entry-title">チャリ走</span>
+            <span class="entry-one">自分でコースも組める、横スクロールアクション</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.07.05</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">Canvas製の横スクロールアクションを、ネイティブの殻でくるんだiPhoneアプリ。ステージ制エンジンと組み込み10ステージに加え、自分でコースを組めるステージエディタを備える。</p>
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">WKWebView</span><span class="tag">HTML5 Canvas</span></div>
-          <a class="entry-ask" href="contact.html?type=chari-sou#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="game">
-        <div class="entry-meta">
-          <span class="date">2026.07.06</span>
-          <span class="status"><span class="dot proto"></span>試作</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">アラームダンジョン 〜寝起きの勇者〜</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=chari-sou#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-alarm-dungeon" data-cat="game" data-short="アラームダンジョン">
+          <summary>
+            <span class="entry-title">アラームダンジョン 〜寝起きの勇者〜</span>
+            <span class="entry-one">時計の針が光るゾーンに入った瞬間、タップして戦う</span>
+            <span class="entry-meta"><span class="status"><span class="dot proto"></span>試作</span><span class="date">2026.07.06</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">時計の針が光るゾーンに入った瞬間にタップして戦う、縦画面のタイミングアクション。階層ごとのボス戦、コンボとフィーバー、加護カードの選択を1枚のHTMLに収めた。</p>
           <div class="tags"><span class="tag">HTML5 Canvas</span><span class="tag">JavaScript</span></div>
-          <a class="entry-ask" href="contact.html?type=alarm-dungeon#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-    </section>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=alarm-dungeon#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+      </section>
 
-    <!-- ══ アプリ・ツール ═══════════════════════ -->
-    <section data-sec="tool">
-      <div class="section-head">
-        <h2>アプリ・ツール</h2><span class="count">13</span><span class="fill"></span>
-      </div>
+      <section class="group" data-sec="tool">
+        <div class="group-head"><svg class="c-mark d-tool" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg><h3>アプリ・ツール</h3><span class="count">13件</span></div>
 
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.12.24</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">YouTube動画の自動運用</h3>
+        <details class="entry" id="w-youtube-auto" data-cat="tool">
+          <summary>
+            <span class="entry-title">YouTube動画の自動運用</span>
+            <span class="entry-one">決めるのは方針だけ。題材えらびから予約公開までを毎晩進める</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.12.24</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/youtube-auto.webp" alt="YouTube動画の自動運用の画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">チャンネルごとに「だれに、何を、どう話すか」を設定画面で決めておくと、題材えらび、下調べ、台本、点検、音声、映像、サムネイル、説明欄、予約公開までを毎晩進める仕組み。台本は資料と突き合わせ、点検に通らない動画は公開せずに止めてメールで知らせる。自分の3つのチャンネルで毎日動いている。</p>
           <div class="tags"><span class="tag">Claude Code</span><span class="tag">Gemini TTS</span><span class="tag">Remotion</span><span class="tag">whisper.cpp</span><span class="tag">YouTube Data API</span><span class="tag">Python</span></div>
-          <a class="entry-link" href="youtube-auto.html#demo">デモを触ってみる（架空のチャンネル・登録不要） <span class="arrow">→</span></a>
-          <a class="entry-ask" href="youtube-auto.html#ask">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.12.16</span>
-          <span class="status"><span class="dot dev"></span>開発中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">ローカルAI動画生成（LTX-2.5 MLX）</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="youtube-auto.html#demo">デモを触ってみる（架空のチャンネル・登録不要） <span aria-hidden="true">→</span></a>
+            <a class="entry-ask" href="youtube-auto.html#ask">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-local-video" data-cat="tool" data-short="ローカルAI動画生成">
+          <summary>
+            <span class="entry-title">ローカルAI動画生成（LTX-2.5 MLX）</span>
+            <span class="entry-one">音声つきの動画を、手元のMacだけで生成</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.12.16</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">Apple SiliconのMac（M5 Pro / 64GB）上で、テキストや画像から音声付きの動画を生成するローカル実行環境。LTX-2.5を8bit量子化して動かし、コマンド1本のラッパーとTailscale内限定のジョブサーバーを整備した。プロンプトや素材を外部のクラウドへ送らず、手元のMacだけで動画生成が完結する。</p>
           <div class="tags"><span class="tag">LTX-2.5</span><span class="tag">MLX</span><span class="tag">8bit量子化</span><span class="tag">Python</span><span class="tag">Tailscale</span><span class="tag">音声同時生成</span></div>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.08.27</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Claude Code の自作拡張（進捗の可視化・Codex連携）</h3>
+          </div>
+        </details>
+        <details class="entry" id="w-claude-code-ext" data-cat="tool" data-short="Claude Code の自作拡張">
+          <summary>
+            <span class="entry-title">Claude Code の自作拡張（進捗の可視化・Codex連携）</span>
+            <span class="entry-one">AIに任せた仕事が止まっていないかを、一目でわかるように</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.08.27</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">AIエージェントに仕事を任せている間、経過時間・トークン消費・活動の推移をステータスラインに表示して「止まっていないか」を一目で分かるようにするツールと、Claude Code から Codex CLI を呼び出して相談・レビュー・実装分担をさせる連携の2本。このサイトを含む全プロジェクトの開発で毎日使っている。</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Claude Code</span><span class="tag">Codex CLI</span><span class="tag">bash</span></div>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.08.17</span>
-          <span class="status"><span class="dot dev"></span>提出済み</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">30分筋トレ — 記録と重量アップ提案</h3>
+          </div>
+        </details>
+        <details class="entry" id="w-kintore" data-cat="tool" data-short="30分筋トレ">
+          <summary>
+            <span class="entry-title">30分筋トレ — 記録と重量アップ提案</span>
+            <span class="entry-one">記録をもとに、次に上げる重量を提案する筋トレアプリ</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>提出済み</span><span class="date">2026.08.17</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">筋トレ未経験者向けの記録アプリ。重量・回数・セット、週平均の体重、1日のタンパク質量を記録し、ダブルプログレッション方式で次に上げる重量を提案する。完全オフラインで、ログインも課金もなし。1.0 を App Store に提出済み。</p>
           <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span></div>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.08.05</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">動画制作の自動化ツール（解説動画生成・字幕焼き込み）</h3>
+          </div>
+        </details>
+        <details class="entry" id="w-video-tools" data-cat="tool" data-short="動画制作の&#8203;自動化ツール">
+          <summary>
+            <span class="entry-title">動画制作の自動化ツール（解説動画生成・字幕焼き込み）</span>
+            <span class="entry-one">台本から解説動画を丸ごと生成。字幕の焼き込みも自動</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.08.05</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">台本のMarkdownから、ナレーション音声・スライド映像・字幕を組み立てて1080pの解説動画を丸ごと生成するパイプラインと、撮った動画に字幕を自動で付けて焼き込むツールの2本。字幕側は縦横を自動判定し、強調ワードは赤字とズームで目立たせる。YouTubeとショート動画の制作に実際に使っている。</p>
           <div class="tags"><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">ffmpeg</span><span class="tag">ElevenLabs</span><span class="tag">Gemini</span></div>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.08.02</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Dr. Reply</h3>
+          </div>
+        </details>
+        <details class="entry" id="w-dr-reply" data-cat="tool">
+          <summary>
+            <span class="entry-title">Dr. Reply</span>
+            <span class="entry-one">返信する価値が高い相手をAIが選び、人が確認してから送る</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.08.02</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/dr-reply.webp" alt="Dr. Replyの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">業種と専門領域を設定しておくと、X上の実在する公開投稿から「返信する価値が高い相手」をAIが採点して並べ、あわせて自分用の投稿案とトレンド要約を用意する承認型のX運用サービス。自動フォロー・自動DM・無差別返信は行わず、送信は必ず人の確認を挟む。医療・美容・士業・クリエイターなど複数の業種に対応し、業種ごとに検索する母集団とAIへの表現上の注意を切り替える。Cloudflare Workers + D1 上で動き、認証はパスワードなしのマジックリンク、決済はStripeのサブスクリプション。</p>
           <div class="tags"><span class="tag">Next.js</span><span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">Stripe</span><span class="tag">X API</span><span class="tag">Grok</span></div>
-          <a class="entry-link" href="https://drreply.jp" target="_blank" rel="noopener">サービスを見る <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=dr-reply#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.07.31</span>
-          <span class="status"><span class="dot proto"></span>試作</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">介護シフト作成エンジン</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://drreply.jp" target="_blank" rel="noopener">サービスを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=dr-reply#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-kaigo-shift" data-cat="tool" data-short="介護シフト&#8203;作成エンジン">
+          <summary>
+            <span class="entry-title">介護シフト作成エンジン</span>
+            <span class="entry-one">人員配置の基準を満たす翌月のシフトを、計算で組み立てる</span>
+            <span class="entry-meta"><span class="status"><span class="dot proto"></span>試作</span><span class="date">2026.07.31</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">介護施設の勤務形態一覧表（厚労省様式）を読み取り、人員配置基準と加算要件を満たす翌月のシフトを数理最適化（CP-SAT）で組み立てるエンジン。自然言語の要望と制約モデルの相互変換にLLMを使う設計。現在は最適化エンジン部分を実装・テスト済みで、前後の読み取り・出力工程は実装予定。</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">OR-Tools</span><span class="tag">LLM</span></div>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.07.27</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">封筒宛名ラベル印刷</h3>
+          </div>
+        </details>
+        <details class="entry" id="w-envelope-label" data-cat="tool">
+          <summary>
+            <span class="entry-title">封筒宛名ラベル印刷</span>
+            <span class="entry-one">A4・21面のラベルシールに、位置ずれなく宛名を刷る</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.07.27</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">A4・21面のラベルシールに、位置ずれなく宛名を刷るためのアプリ。HTMLファイル1つで動くので、インターネットに繋がっていない事務用PCでもそのまま使える。日々の発送業務で稼働中。</p>
           <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
-          <a class="entry-ask" href="contact.html?type=envelope-label#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.07.03</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Clipboard Bridge</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=envelope-label#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-clipboard-bridge" data-cat="tool">
+          <summary>
+            <span class="entry-title">Clipboard Bridge</span>
+            <span class="entry-one">コピーした内容を、同じWi-Fi内のiPhoneとPCで行き来させる</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.07.03</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">同じWi-Fi内のiPhoneとPCで、コピーした内容を双方向にやり取りするツール。PCでコピーするとiPhoneの画面にすぐ出て、iPhoneからは背面タップで送れる。クラウドを一切経由しない。</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">SSE</span><span class="tag">iOSショートカット</span></div>
-          <a class="entry-ask" href="contact.html?type=clipboard-bridge#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.06.29</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">daily-review — 毎朝の自動レビュー</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=clipboard-bridge#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-daily-review" data-cat="tool" data-short="daily-review">
+          <summary>
+            <span class="entry-title">daily-review — 毎朝の自動レビュー</span>
+            <span class="entry-one">手がけているプロジェクトを、毎朝AIがレビュー</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.06.29</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">毎朝、手がけている複数のプロジェクトをAIに自動でレビューさせ、改善提案のレポートを生成する仕組み。Macの定時実行で回り続け、これまでに193件のレポートが溜まった。記事の自動投稿系もこの一式に含まれる。</p>
           <div class="tags"><span class="tag">zsh</span><span class="tag">Python</span><span class="tag">Claude Code CLI</span><span class="tag">launchd</span></div>
-          <a class="entry-ask" href="contact.html?type=daily-review#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.06.12</span>
-          <span class="status"><span class="dot dev"></span>審査対応中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">AI占い — 完全オフライン</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=daily-review#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-ai-uranai" data-cat="tool" data-short="AI占い">
+          <summary>
+            <span class="entry-title">AI占い — 完全オフライン</span>
+            <span class="entry-one">5人の占い師と会話できる、端末内で動くAI占い</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>審査対応中</span><span class="date">2026.06.12</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">5人のキャラクター占い師と会話しながらタロットや相性を見るiPhoneアプリ。AIが端末内で動くので、生年月日も相談内容も外に出ない。ウィジェットと月額課金に対応。App Store提出済みで、初回審査の指摘に対応中。</p>
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">MLX</span><span class="tag">Whisper</span><span class="tag">WidgetKit</span></div>
-          <a class="entry-ask" href="contact.html?type=ai-uranai#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.06.11</span>
-          <span class="status"><span class="dot live"></span>配信中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">SimpleTranscriber（シンプル録音文字起こし）</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=ai-uranai#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-simple-transcriber" data-cat="tool" data-short="シンプル録音文字起こし">
+          <summary>
+            <span class="entry-title">SimpleTranscriber（シンプル録音文字起こし）</span>
+            <span class="entry-one">録音ボタンを押すだけで、声がテキストに</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>配信中</span><span class="date">2026.06.11</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/simple-transcriber.webp" alt="シンプル録音文字起こしの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">録音ボタンを押すだけで音声をテキストにするiPhoneアプリ。文字起こしは端末内で行い、音声を外部サーバーへ送らない。履歴保存・共有・画面ロック中の録音継続に対応。「シンプル録音文字起こし」としてApp Storeで配信中。</p>
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Whisper large-v3-turbo</span><span class="tag">端末内LLM</span></div>
-          <a class="entry-link" href="https://apps.apple.com/jp/app/id6762348161" target="_blank" rel="noopener">App Storeで見る <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=simple-transcriber#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="tool">
-        <div class="entry-meta">
-          <span class="date">2026.05.18</span>
-          <span class="status"><span class="dot live"></span>配信中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">最強ジャーナリングアプリ — 音声入力AI・完全オフライン</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://apps.apple.com/jp/app/id6762348161" target="_blank" rel="noopener">App Storeで見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=simple-transcriber#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-journaling" data-cat="tool" data-short="最強ジャーナリングアプリ">
+          <summary>
+            <span class="entry-title">最強ジャーナリングアプリ — 音声入力AI・完全オフライン</span>
+            <span class="entry-one">話すだけで残せる、端末内で完結するジャーナリング</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>配信中</span><span class="date">2026.05.18</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/journaling.webp" alt="最強ジャーナリングアプリの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">大きなマイクボタンをワンタップして話すだけで、音声とテキストが端末内に保存されるジャーナリングアプリ。「書くまでの手間」をなくして日記の三日坊主を防ぐ。文字起こしと整形は端末内で完結し、外部サーバーへは送らない。買い切りでApp Storeで配信中。</p>
           <div class="tags"><span class="tag">iOS</span><span class="tag">音声認識</span><span class="tag">オンデバイスAI</span><span class="tag">買い切り</span></div>
-          <a class="entry-link" href="https://apps.apple.com/jp/app/id6769603544" target="_blank" rel="noopener">App Storeで見る <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=journaling#form">同じようなものを相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-    </section>
+          <div class="entry-links">
+            <a class="entry-link" href="https://apps.apple.com/jp/app/id6769603544" target="_blank" rel="noopener">App Storeで見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=journaling#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+      </section>
 
-    <!-- ══ ハードウェア ═════════════════════════ -->
-    <section data-sec="hw">
-      <div class="section-head">
-        <h2>ハードウェア</h2><span class="count">1</span><span class="fill"></span>
-      </div>
+      <section class="group" data-sec="hw">
+        <div class="group-head"><svg class="c-mark d-hw" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg><h3>ハードウェア</h3><span class="count">1件</span></div>
 
-      <article class="entry" data-cat="hw">
-        <div class="entry-meta">
-          <span class="date">2026.07.13</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">ピンポンボタン</h3>
+        <details class="entry" id="w-pingpong-button" data-cat="hw">
+          <summary>
+            <span class="entry-title">ピンポンボタン</span>
+            <span class="entry-one">画面を押すとiPhoneに通知が飛ぶ、手のひらサイズの呼び鈴</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.07.13</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">手のひらサイズのマイコンの画面を押すと、Wi-Fi経由でiPhoneにプッシュ通知が飛ぶ呼び鈴デバイス。ナースコールや来客の合図を想定して作り、実機での書き込みから動作確認までの手順を残してある。</p>
           <div class="tags"><span class="tag">Arduino</span><span class="tag">M5Stack AtomS3</span><span class="tag">M5Unified</span><span class="tag">ntfy</span></div>
-          <a class="entry-ask" href="contact.html?type=pingpong-button#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-    </section>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=pingpong-button#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+      </section>
 
-    <!-- ══ Web・文書 ═══════════════════════════ -->
-    <section data-sec="web">
-      <div class="section-head">
-        <h2>Web・文書</h2><span class="count">6</span><span class="fill"></span>
-      </div>
+      <section class="group" data-sec="web">
+        <div class="group-head"><svg class="c-mark d-web" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg><h3>Web・文書</h3><span class="count">7件</span></div>
 
-      <article class="entry" data-cat="web">
-        <div class="entry-meta">
-          <span class="date">2026.12</span>
-          <span class="status"><span class="dot live"></span>β版公開中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">銘柄分析ノート</h3>
+        <details class="entry" id="w-yosou" data-cat="web">
+          <summary>
+            <span class="entry-title">あの予想、どうなった？</span>
+            <span class="entry-one">専門家・経営者・政府などが公に出した予想を、出典つきで答え合わせ</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>公開中</span><span class="date">2026.12</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/yosou.webp" alt="あの予想、どうなった？の画面" width="720" height="720" loading="lazy" decoding="async">
+          <p class="entry-sum">専門家・経営者・政府などが公に出した予想を記録し、出典つきで答え合わせするサイト。証券会社や銀行のストラテジストが毎年出す日経平均・ドル円の年末予想を、実際の値と並べてグラフで比べる。予想した方の能力を評価するものではなく、記録として残すことが目的。</p>
+          <div class="tags"><span class="tag">Vercel</span></div>
+          <div class="entry-links">
+            <a class="entry-link" href="https://yosou-kotaeawase.vercel.app" target="_blank" rel="noopener">サイトを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-meigara-note" data-cat="web">
+          <summary>
+            <span class="entry-title">銘柄分析ノート</span>
+            <span class="entry-one">決算書などの一次資料をもとに、AIが銘柄の論点を整理</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>β版公開中</span><span class="date">2026.12</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/meigara-note.webp" alt="銘柄分析ノートの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">株の知識をデータと研究で確かめて学べる無料知識ベース（全15章）と、決算書などの一次資料をもとにAIが個別銘柄を分析するWebサービス。第12章「銘柄分析チェックリスト」（全122項目）の主要カテゴリに沿って重要論点を照合し、想定ブレ幅の試算や分岐条件をレポートにまとめる。投資を勧めるものではなく、自分の目で確かめるための道具として作っている。</p>
           <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Stripe</span><span class="tag">EDINET</span><span class="tag">生成AI</span></div>
-          <a class="entry-link" href="https://meigara-note.com/" target="_blank" rel="noopener">サイトを見る <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="web">
-        <div class="entry-meta">
-          <span class="date">2026.12</span>
-          <span class="status"><span class="dot dev"></span>開発中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">ローカルグルメガイド</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://meigara-note.com/" target="_blank" rel="noopener">サイトを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-local-gourmet" data-cat="web">
+          <summary>
+            <span class="entry-title">ローカルグルメガイド</span>
+            <span class="entry-one">公式ホームページがない地元の店を、出典つきで紹介</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.12</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/local-gourmet.webp" alt="ローカルグルメガイドの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">Googleマップで見つけた「口コミは高いのに公式ホームページがない」地元のお店の情報を出典つきで集め、文章や画像を手元のMac上のローカルAI（Ollama・Ideogram）で作って、店舗ページとエリアごとのグルメガイドにまとめる仕組み。浅草・築地・上野・新宿・京都などの飲食店約180軒を掲載し、英語ページや店頭用QRカード、オーナー様の掲載取り下げ窓口も用意している。</p>
           <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Google Places API</span><span class="tag">Ollama</span><span class="tag">Ideogram</span><span class="tag">Cloudflare Pages</span></div>
-          <a class="entry-link" href="https://webpage-create.com/guide/" target="_blank" rel="noopener">ガイドを見る <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="web">
-        <div class="entry-meta">
-          <span class="date">2026.08.31</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">ブログ自動投稿ツール</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://webpage-create.com/guide/" target="_blank" rel="noopener">ガイドを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-blog-auto" data-cat="web" data-short="ブログ&#8203;自動投稿ツール">
+          <summary>
+            <span class="entry-title">ブログ自動投稿ツール</span>
+            <span class="entry-one">Claudeとの雑談を記事に整えて、WordPressに公開</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.08.31</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">Claudeとの雑談を第三者向けの記事に整え、WordPress REST API 経由でブログに公開するスクリプト。「ネタ探しはしない、喋ったことしか記事にしない」を運用ルールにしている。画像付きの投稿にも対応。</p>
           <div class="tags"><span class="tag">Node.js</span><span class="tag">WordPress</span></div>
-          <a class="entry-link" href="https://miyakonojohn.com" target="_blank" rel="noopener">ブログを見る <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="web">
-        <div class="entry-meta">
-          <span class="date">2026.07.22</span>
-          <span class="status"><span class="dot dev"></span>開発中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">LINE AI Bot Factory</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://miyakonojohn.com" target="_blank" rel="noopener">ブログを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-line-bot-factory" data-cat="web">
+          <summary>
+            <span class="entry-title">LINE AI Bot Factory</span>
+            <span class="entry-one">LINEで質問に答えるだけで、お店の自動応答Botができる</span>
+            <span class="entry-meta"><span class="status"><span class="dot dev"></span>開発中</span><span class="date">2026.07.22</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
+          <img class="entry-pic" src="assets/top/line-bot-factory.webp" alt="LINE AI Bot Factoryの画面" width="720" height="720" loading="lazy" decoding="async">
           <p class="entry-sum">LINEで質問に答えていくだけで、店舗向けの自動応答Bot（問い合わせ対応・予約受付）が作れるサービス。営業用の親Botが、顧客のLINE公式アカウントに繋がる子Botを生み出す多店舗対応の構成。</p>
           <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">Hono</span><span class="tag">Claude API</span><span class="tag">Stripe</span></div>
-          <a class="entry-link" href="https://line-bot-factory.stvisualrevolution.workers.dev/" target="_blank" rel="noopener">紹介ページを見る <span class="arrow">↗</span></a>
-          <a class="entry-ask" href="contact.html?type=line-bot-factory#form">導入について相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="web">
-        <div class="entry-meta">
-          <span class="date">2026.07.15</span>
-          <span class="status"><span class="dot live"></span>運用中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">AIツールの使い方リポジトリ</h3>
+          <div class="entry-links">
+            <a class="entry-link" href="https://line-bot-factory.stvisualrevolution.workers.dev/" target="_blank" rel="noopener">紹介ページを見る <span role="img" aria-label="新しいタブで開きます">↗</span></a>
+            <a class="entry-ask" href="contact.html?type=line-bot-factory#form">導入について相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-ai-tools-repo" data-cat="web" data-short="AIツールの&#8203;使い方リポジトリ">
+          <summary>
+            <span class="entry-title">AIツールの使い方リポジトリ</span>
+            <span class="entry-one">AIツールとGitの使い方を、非エンジニアの立場から整理</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>運用中</span><span class="date">2026.07.15</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">AIコーディングツールとGitの使い方を、非エンジニアの立場から整理した練習用リポジトリ。「個人情報は置かない」「危険なコマンドは設定で物理的に止める」といった運用ルールを、共通指示書の規格に沿ってまとめてある。</p>
           <div class="tags"><span class="tag">Markdown</span><span class="tag">Git / GitHub</span><span class="tag">AGENTS.md</span></div>
-          <a class="entry-ask" href="contact.html?type=ai-tools-repo#form">講演・執筆を相談する <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="entry" data-cat="web">
-        <div class="entry-meta">
-          <span class="date">2026.06–07</span>
-          <span class="status"><span class="dot live"></span>公開中</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">アプリ法務ページ 一式（4サイト）</h3>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=ai-tools-repo#form">講演・執筆を相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+        <details class="entry" id="w-legal-pages" data-cat="web" data-short="アプリ法務ページ">
+          <summary>
+            <span class="entry-title">アプリ法務ページ 一式（4サイト）</span>
+            <span class="entry-one">アプリごとに必要な、規約・ポリシー・サポート窓口のサイト</span>
+            <span class="entry-meta"><span class="status"><span class="dot live"></span>公開中</span><span class="date">2026.06–07</span></span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="entry-body">
           <p class="entry-sum">リリースするアプリごとに必要な、利用規約・プライバシーポリシー・特定商取引法表記・サポート窓口の静的サイト。KartePaste／百鬼夜空／封印デッキ／Kotodama Studio の4本ぶんを公開している。</p>
           <div class="tags"><span class="tag">HTML / CSS</span><span class="tag">GitHub Pages</span></div>
-          <a class="entry-ask" href="contact.html?type=legal-pages#form">同じようなものを相談する <span class="arrow">→</span></a>
+          <div class="entry-links">
+            <a class="entry-ask" href="contact.html?type=legal-pages#form">同じようなものを相談する <span aria-hidden="true">→</span></a>
+          </div>
+          </div>
+        </details>
+      </section>
+
         </div>
-      </article>
-    </section>
-
-  </main>
-
-  <section class="cta-band">
-    <h2>同じことを、あなたの現場でも。</h2>
-    <p>ここに並んでいるものは、どれも「自院の一番めんどくさい作業」から始まっています。要件が固まっていない、そもそも何から手を付けるか分からない——その段階からご相談ください。医療現場の言葉がそのまま通じます。</p>
-    <p>新規開発のご依頼、既存システムの改修、単発の相談・壁打ち、講演や執筆まで。</p>
-    <a class="cta-link" href="contact.html">仕事の相談をする <span aria-hidden="true">→</span></a>
+        <div class="stage" aria-hidden="true">
+          <div class="scope">
+            <svg class="scope-ring" id="scopeRing" viewBox="0 0 50 50"><path d="M49.875 22.5A25 25 0 1 0 49.875 27.5L45.851 27.5A21 21 0 1 1 45.851 22.5Z"/></svg>
+            <div class="scope-glass" id="scopeGlass"></div>
+          </div>
+          <p class="stage-name" id="stageName"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ══ そのほかの提供サービス（控えめな一行表記） ══ -->
-  <section class="services-min" aria-labelledby="services-min-title">
-    <h2 id="services-min-title">そのほかの提供サービス</h2>
-    <ul>
-      <li>
-        <a href="clinic-ai-pack.html">クリニックAI化パック</a>
-        <span>院内AI導入の設計・研修・伴走（初期 298,000円 税別）</span>
-      </li>
-    </ul>
+  <!-- ══ 相談 ══════════════════════════════ -->
+  <section class="ask" aria-labelledby="ask-title">
+    <div class="inner">
+      <svg class="big-c" viewBox="0 0 50 50" aria-hidden="true"><use href="#c"/></svg>
+      <h2 id="ask-title"><span class="nb">同じことを、</span><span class="nb">あなたの現場でも。</span></h2>
+      <p>ここに並んでいるものは、どれも「自院の一番めんどくさい作業」から始まっています。要件が固まっていない、そもそも何から手を付けるか分からない——その段階からご相談ください。医療現場の言葉がそのまま通じます。</p>
+      <p>新規開発のご依頼、既存システムの改修、単発の相談・壁打ち、講演や執筆まで。</p>
+      <a class="btn" href="contact.html">仕事の相談をする</a>
+    </div>
   </section>
+</main>
 
-  <footer class="note">
+<footer class="inner foot">
+  <div>
     <h2>掲載にあたって</h2>
     <p>医療・臨床に関わるプロジェクトは、導入先の医療機関名、患者データ、契約に関する情報を一切掲載していません。技術構成と、何を解決するものかだけを記載しています。同様の理由で、契約書類のみのフォルダと、着手前の構想フォルダは一覧から外しました。</p>
-    <div class="legend">
-      <span class="status"><span class="dot live"></span>運用中・配信中 — 現場やストアで公開されている</span>
-      <span class="status"><span class="dot dev"></span>開発中 — 動くが未完</span>
-      <span class="status"><span class="dot proto"></span>試作 — 単発の実験</span>
-    </div>
+  </div>
+  <div>
+    <h2>状態の見かた</h2>
+    <ul>
+      <li><span class="status"><span class="dot live"></span>運用中・配信中 — 現場やストアで公開されている</span></li>
+      <li><span class="status"><span class="dot dev"></span>開発中 — 動くが未完</span></li>
+      <li><span class="status"><span class="dot proto"></span>試作 — 単発の実験</span></li>
+    </ul>
+    <h2 style="margin-top:2rem">そのほかの提供サービス</h2>
+    <p><a href="clinic-ai-pack.html">クリニックAI化パック</a><br>院内AI導入の設計・研修・伴走（初期 298,000円 税別）</p>
+  </div>
 </footer>
-
-</div>
 
 <script>
   (function () {
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-    var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-sec]'));
+    var root = document.documentElement;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function all(sel, from) { return Array.prototype.slice.call((from || document).querySelectorAll(sel)); }
+
+    /* ── 配色の切り替え（ほかのページと同じ保存先を使う） ── */
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ledger-theme', next); } catch (e) {}
+    });
+
+    /* ── 一覧を読み取る。環の図も件数も、下の一覧がもと ── */
+    var ANGLE = { med: 0, tool: 90, web: 180, game: 270, hw: 315 };
+    var entries = all('.entry');
+    var items = entries.map(function (el, i) {
+      var dot = el.querySelector('.dot');
+      var title = el.querySelector('.entry-title').textContent.trim();
+      return {
+        el: el, order: i, title: title,
+        short: el.dataset.short || title.split(/\s—\s|（/)[0],
+        cat: el.dataset.cat.split(' ')[0],
+        state: dot.classList.contains('live') ? 'live' : dot.classList.contains('dev') ? 'dev' : 'proto',
+        stateText: el.querySelector('.status').textContent.trim(),
+        // "2026.12" のように日がないものは、その月の初めとして並べる
+        when: (el.querySelector('.date').textContent.match(/\d+/g) || []).slice(0, 3).join('.').replace(/^(\d+)\.(\d+)$/, '$1.$2.00'),
+        img: (el.querySelector('.entry-pic') || {}).getAttribute ? el.querySelector('.entry-pic').getAttribute('src') : ''
+      };
+    });
+
+    /* ── 絞り込み ── */
+    var chips = all('.chip');
+    var groups = all('section[data-sec]');
     var bar = document.querySelector('.filters');
 
     // data-cat は空白区切りで複数持てる（例 "med tool"）。
     // 両方の分類に顔を出すものがあるので、節の件数はそのつど数え直す。
     function apply(cat) {
-      sections.forEach(function (sec) {
+      groups.forEach(function (sec) {
         var shown = 0;
-        Array.prototype.forEach.call(sec.querySelectorAll('.entry'), function (el) {
+        all('.entry', sec).forEach(function (el) {
           var hit = cat === 'all' || el.dataset.cat.split(' ').indexOf(cat) !== -1;
-          el.style.display = hit ? '' : 'none';
+          el.hidden = !hit;
           if (hit) shown++;
         });
-        sec.style.display = shown ? '' : 'none';
-        var count = sec.querySelector('.section-head .count');
-        if (count) count.textContent = shown;
+        sec.hidden = !shown;
+        sec.querySelector('.count').textContent = shown + '件';
       });
+      var first = items.filter(function (it) { return !it.el.hidden; })[0];
+      if (first) show(first);
     }
-
-    // 絞り込んだ結果の先頭へ滑らかに移動する。
-    // 注目枠が縦に長いので、押しただけでは変化が見えないため。
-    function reveal() {
-      var target = null;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].style.display !== 'none') { target = sections[i]; break; }
-      }
-      if (!target) return;
-      var y = target.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 8;
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      try {
-        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-      } catch (e) {
-        window.scrollTo(0, y);
-      }
-    }
-
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
         apply(chip.dataset.cat);
-        reveal();
+        // 下のほうで押したときは、絞り込んだ結果の先頭まで戻す
+        var top = document.querySelector('.works-grid').getBoundingClientRect().top;
+        if (top < 0) window.scrollBy({ top: top - bar.offsetHeight, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
-  })();
-</script>
-<script>
-  (function () {
-    var root = document.documentElement;
-    var btn  = document.getElementById('themeToggle');
-    var saved = null;
-    try { saved = localStorage.getItem('ledger-theme'); } catch (e) {}
-    if (saved) root.setAttribute('data-theme', saved);
-    btn.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme');
-      if (!cur) {
-        cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      var next = cur === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('ledger-theme', next); } catch (e) {}
+
+    var openAll = document.getElementById('openAll');
+    openAll.addEventListener('click', function () {
+      var open = openAll.getAttribute('aria-pressed') !== 'true';
+      entries.forEach(function (el) { el.open = open; });
+      openAll.setAttribute('aria-pressed', String(open));
+      openAll.textContent = open ? 'すべて閉じる' : 'すべて開く';
     });
+
+    /* ── 一覧の横のレンズ ── */
+    var glass = document.getElementById('scopeGlass');
+    var ring  = document.querySelector('#scopeRing path');
+    var name  = document.getElementById('stageName');
+    var now = null, turn = 0;
+    function show(it) {
+      if (!it || now === it) return;
+      if (now) now.el.classList.remove('is-now');
+      now = it;
+      it.el.classList.add('is-now');
+      // 遠回りせず、近いほうへ回す
+      var diff = ((ANGLE[it.cat] - turn) % 360 + 540) % 360 - 180;
+      turn += diff;
+      ring.style.transform = 'rotate(' + turn + 'deg)';
+      name.textContent = it.title;
+      var view = document.createElement('div');
+      view.className = 'scope-view';
+      if (it.img) {
+        var img = new Image();
+        img.alt = '';
+        img.src = it.img;
+        view.appendChild(img);
+      } else {
+        var t = document.createElement('span');
+        t.textContent = it.short;
+        view.appendChild(t);
+      }
+      glass.appendChild(view);
+      while (glass.children.length > 2) glass.removeChild(glass.firstChild);
+    }
+    var list = document.getElementById('worksList');
+    var wide = window.matchMedia('(min-width: 62.01rem)');
+    var over = false, wait = 0;
+    function itemOf(node) {
+      var el = node.closest && node.closest('.entry');
+      return el ? items[entries.indexOf(el)] : null;
+    }
+    list.addEventListener('pointerover', function (e) {
+      var it = itemOf(e.target);
+      over = true;
+      clearTimeout(wait);
+      if (it) wait = setTimeout(function () { show(it); }, 70);
+    });
+    list.addEventListener('pointerleave', function () { over = false; });
+    list.addEventListener('focusin', function (e) { var it = itemOf(e.target); if (it) show(it); });
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || over || !wide.matches) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var box = list.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) return;
+        var line = window.innerHeight * .42, best = null, gap = Infinity;
+        items.forEach(function (it) {
+          if (it.el.hidden) return;
+          // 開いている行は背が高い。線がその中にあれば、その行を映す
+          var r = it.el.getBoundingClientRect();
+          var d = r.top <= line && r.bottom >= line ? 0 : Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
+          if (d < gap) { gap = d; best = it; }
+        });
+        show(best);
+      });
+    }, { passive: true });
+    show(items.filter(function (it) { return it.img; })[0] || items[0]);
+
+    /* ── 住所の # から、その1件を開く ── */
+    function openHash() {
+      var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!el || !el.classList.contains('entry')) return;
+      if (el.hidden) { chips[0].click(); }
+      el.open = true;
+      show(items[entries.indexOf(el)]);
+      el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    window.addEventListener('hashchange', openHash);
+
+    /* ── 冒頭の視力検査表。新しいものほど大きい ── */
+    var chart = document.getElementById('chart');
+    var link  = document.getElementById('chartNow');
+    var W = 480, H = 560;
+    function rowsFor(n) {
+      var rows = [1, 2, 3, 5, 6, 8, 9], sum = 34, k = rows.length - 1;
+      while (sum < n) { rows[k]++; sum++; k = k > 3 ? k - 1 : rows.length - 1; }
+      while (sum > n) { rows[rows.length - 1]--; sum--; if (!rows[rows.length - 1]) rows.pop(); }
+      return rows;
+    }
+    var sorted = items.slice().sort(function (a, b) { return a.when < b.when ? 1 : a.when > b.when ? -1 : a.order - b.order; });
+    var SIZE = [138, 88, 63, 46, 35, 27, 20], marks = [], y = 0, at = 0;
+    rowsFor(sorted.length).forEach(function (n, r) {
+      var s = SIZE[r], gap = Math.min(s * .95, (W - n * s) / Math.max(1, n - 1));
+      var x = (W - (n * s + (n - 1) * gap)) / 2;
+      for (var i = 0; i < n; i++) {
+        var it = sorted[at++];
+        marks.push({ it: it, x: x + s / 2, y: y + s / 2, s: s });
+        x += s + gap;
+      }
+      y += s + 23.5;
+    });
+    var parts = marks.map(function (m) {
+      return '<use href="#c" class="s-' + m.it.state + '" width="50" height="50" transform="translate(' + m.x + ' ' + m.y + ') rotate(' + ANGLE[m.it.cat] + ') scale(' + (m.s / 50) + ') translate(-25 -25)"/>';
+    }).join('');
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + parts + '</svg>';
+    chart.innerHTML = svg.replace('<svg', '<svg class="far"') + '<div class="lens">' + svg + '</div>';
+    var lens = chart.querySelector('.lens'), near = lens.firstChild, ZOOM = 1.5;
+    var pos = { x: W / 2, y: H * .3 }, goal = { x: pos.x, y: pos.y }, running = false, focused = null;
+
+    function nearest(p) {
+      var best = marks[0], gap = Infinity;
+      marks.forEach(function (m) {
+        var d = Math.hypot(m.x - p.x, m.y - p.y) - m.s / 2;
+        if (d < gap) { gap = d; best = m; }
+      });
+      return best;
+    }
+    function label(m) {
+      if (focused === m) return;
+      focused = m;
+      link.href = '#' + m.it.el.id;
+      link.querySelector('.st').textContent = m.it.stateText;
+      link.querySelector('.nm').textContent = m.it.short;
+    }
+    function paint() {
+      var k = chart.clientWidth / W, r = lens.offsetWidth / 2;
+      lens.style.transform = 'translate(' + (pos.x * k - r) + 'px,' + (pos.y * k - r) + 'px)';
+      near.style.width = W * k * ZOOM + 'px';
+      near.style.height = H * k * ZOOM + 'px';
+      near.style.transform = 'translate(' + (r - pos.x * k * ZOOM) + 'px,' + (r - pos.y * k * ZOOM) + 'px)';
+      label(nearest(pos));
+    }
+    function step() {
+      pos.x += (goal.x - pos.x) * .16;
+      pos.y += (goal.y - pos.y) * .16;
+      if (Math.abs(goal.x - pos.x) + Math.abs(goal.y - pos.y) < .3) { pos.x = goal.x; pos.y = goal.y; running = false; }
+      paint();
+      if (running) requestAnimationFrame(step);
+    }
+    function moveTo(p) {
+      goal.x = p.x; goal.y = p.y;
+      if (reduce) { pos.x = p.x; pos.y = p.y; paint(); return; }
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }
+    function pointOf(e) {
+      var b = chart.getBoundingClientRect(), k = b.width / W;
+      return { x: Math.max(0, Math.min(W, (e.clientX - b.left) / k)), y: Math.max(0, Math.min(H, (e.clientY - b.top) / k)) };
+    }
+    var tour = [];
+    function endTour() { tour.forEach(clearTimeout); tour = []; }
+    chart.addEventListener('pointermove', function (e) { endTour(); moveTo(pointOf(e)); });
+    chart.addEventListener('pointerdown', function (e) { endTour(); moveTo(pointOf(e)); });
+    chart.addEventListener('click', function (e) {
+      // 指で触ったときはピントを合わせるだけ。移動は下の名前から
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      var m = nearest(pointOf(e));
+      if (location.hash === '#' + m.it.el.id) openHash(); else location.hash = m.it.el.id;
+    });
+    // 名前をもう一度押したときも、同じ場所へ動く
+    link.addEventListener('click', function () { if (location.hash === link.getAttribute('href')) openHash(); });
+
+    var rest = marks.filter(function (m) { return m.it.el.id === 'w-surgical-ledger'; })[0] || marks[Math.min(12, marks.length - 1)];
+    paint();
+    if (reduce) moveTo(rest);
+    else [marks[0], marks[4] || marks[0], marks[marks.length - 3] || marks[0], rest].forEach(function (m, i) {
+      tour.push(setTimeout(function () { moveTo(m); }, 900 + i * 1100));
+    });
+    if (window.ResizeObserver) new ResizeObserver(paint).observe(chart); else window.addEventListener('resize', paint);
+
+    if (location.hash) openHash();
   })();
 </script>
 </body>
